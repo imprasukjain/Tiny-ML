@@ -18,6 +18,10 @@ We use the original 32 × 32 bitmaps, combining tra and wdep for training, cv fo
 
 The [LIBSVM mirror](https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#usps) distributes 7,291 training images and 2,007 test images. Source credited by LIBSVM to J. J. Hull, *A Database for Handwritten Text Recognition Research*, 1994. The mirror does not state redistribution terms for this dataset, so the two compressed files are fetched directly from the source and ignored by Git.
 
+## Pen-and-paper digits
+
+[kensanata/numbers](https://github.com/kensanata/numbers), by Alex Schroeder and contributors, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). We use the manual collection: scans of digits written by 29 people. The first ten writers helped to fit Model Alpha. The other 19 are the test in [handwriting.py](../tests/handwriting.py). [pen.py](../search/alpha/pen.py) downloads commit `fb1f8fb` into .cache on the first run.
+
 ## Input preparation
 
 MNIST uses its original grayscale pixels. USPS and UCI images are converted to grayscale, cropped around ink above intensity 25 and bilinearly resized to fit a 20-pixel square. The loader centers the ink by intensity on a black 28 × 28 canvas. See [data.py](../search/data.py).

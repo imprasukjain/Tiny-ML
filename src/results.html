@@ -13,7 +13,7 @@
 <div class="row bottom"><p id="definition" class="small"></p><a download="Tiny-ML-stress.csv" id="downloadResults">Download CSV</a></div>
 </section>
 <details><summary>Test methods and limitations</summary>
-<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad.</p>
+<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad. Model Alpha was fitted on 900 of the UCI digits, so its UCI results are not fully independent.</p>
 <p>All handwriting gives the three sources equal weight for percentages. Error counts are summed. The stress mean gives all 14 distortions equal weight and excludes unmodified inputs.</p>
 <p>Each row changes a fresh copy of the original images. For each change, all models on the same task receive identical inputs. We keep the original labels even when distortion makes an image hard to recognize.</p>
 <p>Inputs are 8-bit grayscale. Shifts and counterclockwise rotations extend edge pixels. Rotation uses bilinear interpolation. Blur uses a Gaussian kernel. Noise is Gaussian with seed 42. Intensities are clipped to 0–255. Center blocking replaces the central 8 × 8 pixels with black.</p>

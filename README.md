@@ -2,7 +2,7 @@
 
 **Can 57 bytes of weights recognize a handwritten digit?** On the 10,000-image MNIST test set, Model Alpha gets 9,243 digits right and Model Beta gets 9,210. They use the same math and differ only in a 57-character string.
 
-[Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [Benchmark CSV](results/stress.csv) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
+[Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · [How the strings were found](search/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
 ![The same handwritten 8 on the drawing pad produces an 8 from Model Alpha and a 9 from Model Beta.](docs/demo.png)
 
@@ -35,7 +35,7 @@ for model in ("alpha", "beta"):
     print(model, int(state["p"]))  # alpha 8, beta 9
 ```
 
-Each classifier multiplies the input by second differences, applies an inverse real Fourier transform and selects 57 features. Raising the seed bytes to powers 11 through 20 in signed 64-bit arithmetic generates ten weight vectors. Integer wraparound matters. The digit with the lowest dot product wins. A score is a ranking, not a probability.
+Each classifier multiplies the input by second differences, applies an inverse real Fourier transform and selects 57 features. Raising the seed bytes to powers 11 through 20 in signed 64-bit arithmetic generates ten weight vectors. Integer wraparound matters. The digit with the lowest dot product wins. A score is a ranking, not a probability. The [architecture page](docs/architecture.md) goes through each step, and [explained.py](docs/explained.py) is the same classifier written out in full.
 
 ## Results
 
@@ -43,12 +43,26 @@ Each classifier multiplies the input by second differences, applies an inverse r
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MNIST, excluding demos | 9,990 | 92.43% | 92.11% | 76.92% | 76.43% |
 | USPS | 2,007 | 83.76% | 87.49% | 67.10% | 72.02% |
-| UCI Optical Digits | 1,797 | 86.25% | 85.14% | 69.77% | 68.90% |
+| UCI Optical Digits* | 1,797 | 86.25% | 85.14% | 69.77% | 68.90% |
 | **Equal-source mean** | **13,794** | **87.48%** | **88.25%** | **71.26%** | **72.45%** |
+
+\* Model Alpha was fitted on the first 900 of these UCI digits, so its UCI score and mean are not fully independent. On the other 897 it scores 88.07% and Beta 85.62%.
 
 Each source gets one third of the weight. The stress columns average 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a transformation obscured the digit. The [90 rows](results/stress.csv) cover 413,820 predictions.
 
 Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean MNIST threes, Alpha predicted 8 on 23 images and Beta did so on 14. These are repeatedly used benchmarks. Accuracy on a new device, writer population or camera feed remains an open question. Supply centered, bright ink on black. The classifiers always choose a digit, even for an unrelated input.
+
+### Pen on paper
+
+The order changes on 11,317 scanned digits from 19 people, which no search here used.
+
+| Model | Scaled and centered | With the photo clean-up |
+| --- | ---: | ---: |
+| Starting expression | 73.87% | 76.55% |
+| Model Beta | 75.13% | 80.80% |
+| **Model Alpha** | **82.77%** | **86.28%** |
+
+Alpha was fitted partly on pen digits from ten other writers and Beta was not, which is the likely reason. The [photo reader](photo/README.md) applies the clean-up to your own pictures. [Counts per digit and writer](results/handwriting.csv).
 
 ## Reproduce the experiment
 
@@ -75,6 +89,15 @@ node tests/verify.cjs
 
 Both implementations matched all 27,588 clean predictions in this run. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.3.5, SciPy 1.17, Pillow 13 and Node 24.
 
+The pen-and-paper test and the photo reader also need OpenCV.
+
+```sh
+python -m pip install -r photo/requirements.txt
+python tests/handwriting.py
+python photo/test_photo.py
+python docs/explained.py
+```
+
 ## Arduino
 
 The [sketch](arduino/PixelDigits/) computes only the required Fourier terms, shares features between the two classifiers and accepts 784-byte frames over serial. On a **simulated** 16 MHz ATmega328P, both predictions together averaged 239 ms across the ten samples. Static SRAM was 1,280 bytes and the maximum observed stack depth was 194 bytes. Capture, resizing and serial transfer are outside that timing. No physical-board or power measurements have been made.
@@ -83,6 +106,6 @@ The [sketch](arduino/PixelDigits/) computes only the required Fourier terms, sha
 
 ## Origins and credit
 
-This experiment builds on a compact NumPy MNIST expression circulated as a 128-byte code-golf example with imports preloaded. The original author's identity and training procedure could not be verified from the reference image. The [starting expression](search/original.py) includes its import. The contributions here are the alternative weight strings, evaluation across three datasets, browser implementation and Arduino port.
+The program and its original weights are by Miles Cranmer, who [posted it on 27 December 2026](https://x.com/MilesCranmer/status/2137236204248764563). The [starting expression](search/original.py) is his. It has also circulated as a 128-byte example with imports preloaded. The contributions here are the alternative weight strings, evaluation across four sources of handwriting, the photo clean-up, browser implementation and Arduino port.
 
-Model Alpha uses the V2 string provided for evaluation. Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv). See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
+Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
