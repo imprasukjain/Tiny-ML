@@ -1,8 +1,12 @@
 # How Model Beta was selected
 
+This page covers Model Beta. Model Alpha came from a different search, described in [alpha/README.md](alpha/README.md).
+
 The starting expression is [original.py](original.py). The search changes only the 57 ASCII bytes between quotes. It tries printable characters that need no escaping in the byte literal, using randomized coordinate descent with a clipped multiclass margin loss. It normalizes features by a positive scalar per image during search.
 
-A fixed permutation with seed 742 reserves 6,000 MNIST and 1,000 USPS training images for validation. UCI uses the supplied cv set of 946 examples. Training uses 54,000 MNIST, 6,291 USPS and 2,877 UCI samples. The final rule maximizes the unweighted mean of the three clean validation accuracies among candidates scoring at least 92% on MNIST validation. No test examples enter this search. The history of the original seed and the separate Model Alpha string is unknown.
+A fixed permutation with seed 742 reserves 6,000 MNIST and 1,000 USPS training images for validation. UCI uses the supplied cv set of 946 examples. Training uses 54,000 MNIST, 6,291 USPS and 2,877 UCI samples. The final rule maximizes the unweighted mean of the three clean validation accuracies among candidates scoring at least 92% on MNIST validation. No test examples enter this search. The original string is by [Miles Cranmer](https://x.com/MilesCranmer/status/2137236204248764563).
+
+The two searches differ in what they optimize for. Beta's balances three datasets of small, tidy digits and never touches their test sets. Alpha's adds scanned pen-and-paper digits and tilted ones, and used half of the UCI test set.
 
 ## Replay selection
 

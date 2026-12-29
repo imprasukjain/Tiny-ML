@@ -35,7 +35,7 @@
 @DISTORTED@
 <h3>Unmodified handwriting</h3>
 @CLEAN@
-<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered.</p>
+<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered. Model Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07% and Model Beta 85.62%.</p>
 <p>The ten samples on the drawing pad are excluded from these results. Open Stress tests to compare individual effects or see how often each model reads a 3 as an 8.</p></details>
 <details><summary>How can 57 bytes recognize digits?</summary>
 <p>Each model’s 57-byte string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>

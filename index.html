@@ -155,7 +155,7 @@ footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:6
 <table class="compare"><thead><tr><th>Source</th><th>Model Alpha</th><th>Model Beta</th></tr></thead><tbody><tr><td>MNIST</td><td>76.92%</td><td>76.43%</td></tr><tr><td>USPS</td><td>67.10%</td><td>72.02%</td></tr><tr><td>UCI</td><td>69.77%</td><td>68.90%</td></tr><tr><td>Mean</td><td>71.26%</td><td>72.45%</td></tr></tbody></table>
 <h3>Unmodified handwriting</h3>
 <table class="compare"><thead><tr><th>Source</th><th>Model Alpha</th><th>Model Beta</th></tr></thead><tbody><tr><td>MNIST</td><td>92.43%</td><td>92.11%</td></tr><tr><td>USPS</td><td>83.76%</td><td>87.49%</td></tr><tr><td>UCI</td><td>86.25%</td><td>85.14%</td></tr><tr><td>Mean</td><td>87.48%</td><td>88.25%</td></tr></tbody></table>
-<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered.</p>
+<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered. Model Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07% and Model Beta 85.62%.</p>
 <p>The ten samples on the drawing pad are excluded from these results. Open Stress tests to compare individual effects or see how often each model reads a 3 as an 8.</p></details>
 <details><summary>How can 57 bytes recognize digits?</summary>
 <p>Each model’s 57-byte string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>
@@ -178,7 +178,7 @@ footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:6
 <div class="row bottom"><p id="definition" class="small"></p><a download="Tiny-ML-stress.csv" id="downloadResults">Download CSV</a></div>
 </section>
 <details><summary>Test methods and limitations</summary>
-<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad.</p>
+<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad. Model Alpha was fitted on 900 of the UCI digits, so its UCI results are not fully independent.</p>
 <p>All handwriting gives the three sources equal weight for percentages. Error counts are summed. The stress mean gives all 14 distortions equal weight and excludes unmodified inputs.</p>
 <p>Each row changes a fresh copy of the original images. For each change, all models on the same task receive identical inputs. We keep the original labels even when distortion makes an image hard to recognize.</p>
 <p>Inputs are 8-bit grayscale. Shifts and counterclockwise rotations extend edge pixels. Rotation uses bilinear interpolation. Blur uses a Gaussian kernel. Noise is Gaussian with seed 42. Intensities are clipped to 0–255. Center blocking replaces the central 8 × 8 pixels with black.</p>
