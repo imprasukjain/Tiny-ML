@@ -1,0 +1,10 @@
+#include "PixelDigits/digits.h"
+#include <stdio.h>
+int main() {
+  uint8_t frame[784];
+  while (fread(frame,1,sizeof frame,stdin)==sizeof frame) {
+    digits::extract(frame);
+    putchar(digits::predict(alpha));
+    putchar(digits::predict(beta));
+  }
+}

@@ -1,0 +1,14 @@
+Loaded 7586 .text at address 0x0
+Loaded 22 .data
+Alpha=8 Beta=9 us=252972
+Alpha=0 Beta=0 us=252764
+Alpha=1 Beta=1 us=201044
+Alpha=2 Beta=2 us=243124
+Alpha=8 Beta=8 us=260984
+Alpha=4 Beta=4 us=226776
+Alpha=5 Beta=5 us=246472
+Alpha=6 Beta=6 us=248816
+Alpha=7 Beta=7 us=225120
+Alpha=8 Beta=9 us=252972
+Alpha=9 Beta=9 us=230776
+Max observed stack depth 194 bytes

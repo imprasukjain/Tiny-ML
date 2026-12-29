@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7fb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Tiny-ML · 57-byte digits</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#1c1b2d;background:#f7f7fb;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ink:#1c1b2d;--muted:#656479;--accent:#6042d6;--line:#e5e4ed}
+body{margin:0}
+main,header{width:min(96%,990px);padding:0 20px;margin:auto}
+header,.row,.brand,button,.tag{display:flex;align-items:center;gap:9px}
+header,.row{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:20px;letter-spacing:-.7px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{width:33px;height:33px}
+.tag{font-size:13px;color:#4a4b60;font-weight:500}
+.tag svg{width:16px;color:#208461}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.05em;margin:34px 0 10px}
+p{color:var(--muted);margin:0}
+h1 span{color:var(--accent)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0 18px}
+section,details{border:1px solid var(--line);background:white;border-radius:22px;padding:22px;box-shadow:0 4px 10px #25243a04}
+section{min-width:0}
+h2{margin:0;font-size:18px;letter-spacing:-.5px;line-height:26px}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);border:1px solid #dcdae7;border-radius:12px;background:white;min-height:46px;justify-content:center;cursor:pointer;padding:0 14px;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible{outline:3px solid #ac99ff}
+.link{min-height:40px;padding:0;color:var(--accent);border:0;background:none;font-size:13px}
+.link svg{width:16px}
+.live{color:#187555;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#25ad7d}
+.output{display:flex;flex-direction:column;gap:20px}
+.output>.row{min-height:40px;margin-bottom:-10px}
+.small{font-size:13px;color:var(--muted)}
+figure{margin:0;min-width:0}
+figure canvas{width:100%;image-rendering:pixelated;display:block;border-radius:10px;aspect-ratio:1}
+figcaption{font-size:12px;color:#58576a;margin-top:7px;text-align:center}
+details{border-radius:15px;padding:16px 22px;font-size:14px;margin-bottom:35px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+@media(max-width:880px){section{padding:16px}.board{gap:14px}.output{gap:15px}main,header{padding:0 10px}}
+@media(max-width:700px){.board{grid-template-columns:1fr}main,header{max-width:490px}header{height:62px}h1{margin-top:22px}.board{margin-top:18px}.intro{font-size:14px}.output{gap:18px}}
+[hidden]{display:none!important}
+#tabs{display:flex;gap:4px;background:#eae9f2;border-radius:14px;margin-top:22px;padding:4px;width:fit-content}
+#tabs button{min-height:40px;border:none;border-radius:10px;background:none;color:#59596b;padding:0 21px}
+#tabs [aria-pressed=true]{background:white;color:#5739c9;box-shadow:0 1px 4px #10054612}
+h1{margin-top:23px}
+button:disabled{opacity:.45;cursor:default}
+#pad{position:relative;background-color:#f8f7ff;background-image:radial-gradient(#d3cfea 1px, transparent 1px);background-size:calc(100% / 20) calc(100% / 20);border:1px solid #dedaf2;border-radius:16px;overflow:hidden;margin:9px 0;aspect-ratio:1}
+#ink{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
+#sourceLabel{position:absolute;bottom:10px;left:12px;padding:3px 7px;background:#f8f7ffdf;color:#605b80;font-size:12px;border-radius:5px;pointer-events:none}
+#examples{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+#examples button{padding:0;min-width:0;min-height:40px;border-radius:8px}
+#examples [aria-pressed=true]{background:#6042d6;color:white;border-color:#6042d6}
+.predictions{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.predictions>div{padding:16px 4px;border-radius:16px}
+.alpha{background:#f1efff;color:#5031c3}
+.beta{background:#e2f7f1;color:#08695a}
+.predictions label{display:block;font-weight:650;font-size:16px;line-height:1.3}
+.predictions label span{display:block;font-weight:500;font-size:13px;margin-top:2px}
+.predictions output{display:block;font-size:clamp(54px,7.4vw,78px);line-height:1.08;margin-top:6px;font-weight:680}
+#digits .summary{margin:auto 0 0;font-size:14px}
+#digits .summary th:nth-child(2){color:#5031c3}
+#digits .summary th:last-child{color:#08695a}
+#digits .summary tr:last-child td{border:0}
+.filter{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:bold}
+select{font:inherit;font-weight:500;border:1px solid #dad7e8;background:white;color:#44337f;border-radius:10px;max-width:65%;min-height:44px;padding:0 9px}
+.modelrow{gap:20px;justify-content:flex-start}
+.modelrow figure{width:36%;flex:none}
+.modelrow p{margin-top:9px}
+#results section{margin:21px 0 14px}
+#results table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#results th,#results td{text-align:left;border-bottom:1px solid var(--line);padding:11px 6px}
+#results th:not(:first-child),#results td:not(:first-child){width:30%;text-align:right}
+#results td span{position:relative;display:block;isolation:isolate;padding:6px 9px;font-weight:600}
+#results td span:before{content:"";position:absolute;left:0;top:0;bottom:0;background:#e9e3ff;border-radius:5px;width:var(--bar);z-index:-1}
+#results td:last-child span:before{background:#d0f0e9}
+#results .row{margin-bottom:13px}
+#results p{max-width:80ch}
+#results .small{margin-top:16px}
+@media(max-width:700px){#tabs{width:100%;margin-top:17px}#tabs button{padding:0 7px;flex:auto;font-size:13px}#results th,#results td{font-size:12px;padding:8px 2px}#results td span{padding:5px 3px}#results .row{flex-wrap:wrap}#results section{padding:12px}#pad{max-width:40vh;margin-inline:auto}}
+.compare{width:100%;border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+.compare td,.compare th{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}
+.compare :first-child:is(th,td){text-align:left}
+
+@media(max-width:520px){.compare{font-size:12px}}
+
+#results #benchNote{margin:0 0 10px}
+#results table{table-layout:fixed}
+#results .bottom{margin:14px 0 0}
+#results #definition{margin:0}
+#downloadResults{white-space:nowrap;font-size:14px;color:var(--accent);padding:10px 0;font-weight:600}
+@media(max-width:520px){
+ #results select{width:100%;max-width:100%}
+ #results th,#results td{font-size:clamp(10px,3vw,12px)}
+ #results td span{padding-inline:1px}
+}
+
+#digits h3{margin-bottom:6px}
+#results .stressMean td{background:#f7f6fd;font-weight:bold;border-bottom:2px solid #e2def2}
+#results section>.row:first-child{flex-wrap:wrap}
+#results td span{padding:6px 3px}
+@media(max-width:520px){
+ #results td span{padding-inline:0}
+ #results section{padding:10px 8px}
+ #results th,#results td{padding-inline:1px;font-size:clamp(10px,2.95vw,12px)}
+ #digits .compare{font-size:clamp(10px,2.7vw,12px)}
+ #digits .compare td,#digits .compare th{padding-inline:1px}
+}
+footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:600}
+
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#6042d6" stroke="none"/><path d="M8 9h4v5H8zm12 0h4v5h-4zM8 18h4v3H8zm4 3h8v3h-8zm8-3h4v3h-4z" fill="white" stroke="none"/></svg>Tiny-ML</div>
+<div class="tag"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></svg>Runs on your device</div>
+</header>
+<main>
+<div id="tabs" aria-label="Experiments">
+<button data-view="digits" aria-pressed="true">Digits</button>
+<button data-view="results" aria-pressed="false">Stress tests</button>
+</div>
+<div id="digits" class="panel">
+<h1><span>Handwritten</span> digits</h1>
+<p class="intro">Draw one digit or choose an example. Each model uses just 57 bytes of weights.</p>
+<div class="board">
+<section>
+<div class="row"><h2>Drawing pad</h2><div class="row"><button class="link" id="undo">Undo</button><button class="link" id="clear">Clear</button></div></div>
+<div id="pad"><canvas width="420" height="420" id="ink" aria-label="Draw a digit from 0 to 9"></canvas><span id="sourceLabel"></span></div>
+<div class="row"><span class="small">Try an MNIST sample</span><button class="link" id="next">Next sample →</button></div>
+<div id="examples"></div>
+</section>
+<section class="output">
+<div class="row"><h2>Predictions</h2><span class="live">Live</span></div>
+<div class="predictions">
+<div class="alpha"><label for="alphaGuess">Model Alpha <span>prediction</span></label><output id="alphaGuess" aria-live="polite">—</output></div>
+<div class="beta"><label for="betaGuess">Model Beta <span>prediction</span></label><output id="betaGuess" aria-live="polite">—</output></div>
+</div>
+<label class="filter">Test input<select id="digitEffect"><option value="0">Original</option><option value="1">Darker ×0.55</option><option value="2">Brighter +50</option><option value="3">Shift right 1 px</option><option value="4">Shift right 2 px</option><option value="5">Shift right 4 px</option><option value="6">Shift down 2 px</option><option value="7">Rotate 10°</option><option value="8">Rotate 20°</option><option value="9">Blur σ=1 px</option><option value="10">Blur σ=2 px</option><option value="11">Noise σ=10</option><option value="12">Noise σ=30</option><option value="13">Center blocked</option><option value="14">Inverted colors</option></select></label>
+<div class="row modelrow">
+<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption>28 × 28 input</figcaption></figure>
+<div><h2>Shared input</h2><p class="small" id="comparison"></p></div>
+</div>
+<table class="compare summary">
+<thead><tr><th>Accuracy</th><th>Model Alpha</th><th>Model Beta</th></tr></thead>
+<tbody><tr><td>Clean</td><td>87.48%</td><td>88.25%</td></tr><tr><td>Stress mean</td><td>71.26%</td><td>72.45%</td></tr></tbody>
+</table>
+</section>
+</div>
+<details><summary>Compare test results across three handwriting sources</summary>
+<p>Each model fits in 154 bytes of Python including its 57-byte weight string and the NumPy import. Both receive the same image.</p>
+<h3>Average across 14 distortions</h3>
+<table class="compare"><thead><tr><th>Source</th><th>Model Alpha</th><th>Model Beta</th></tr></thead><tbody><tr><td>MNIST</td><td>76.92%</td><td>76.43%</td></tr><tr><td>USPS</td><td>67.10%</td><td>72.02%</td></tr><tr><td>UCI</td><td>69.77%</td><td>68.90%</td></tr><tr><td>Mean</td><td>71.26%</td><td>72.45%</td></tr></tbody></table>
+<h3>Unmodified handwriting</h3>
+<table class="compare"><thead><tr><th>Source</th><th>Model Alpha</th><th>Model Beta</th></tr></thead><tbody><tr><td>MNIST</td><td>92.43%</td><td>92.11%</td></tr><tr><td>USPS</td><td>83.76%</td><td>87.49%</td></tr><tr><td>UCI</td><td>86.25%</td><td>85.14%</td></tr><tr><td>Mean</td><td>87.48%</td><td>88.25%</td></tr></tbody></table>
+<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered.</p>
+<p>The ten samples on the drawing pad are excluded from these results. Open Stress tests to compare individual effects or see how often each model reads a 3 as an 8.</p></details>
+<details><summary>How can 57 bytes recognize digits?</summary>
+<p>Each model’s 57-byte string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>
+<p>The pad scales your strokes to fit 20 × 20 pixels and centers them by ink mass in a 28 × 28 image. Test samples use the original MNIST pixels. Stress effects apply after centering.</p>
+</details>
+</div>
+
+<div class="panel" id="results" hidden>
+<h1>Model <span>stress tests</span></h1>
+<p class="intro">Compare predictions on the same images before and after 14 changes. Choose a handwriting source and a metric.</p>
+<section>
+<div class="row">
+<select aria-label="Handwriting source" id="source">
+<option value="All">All handwriting</option><option>MNIST</option><option>USPS</option><option>UCI</option>
+</select>
+<select aria-label="Metric" id="metric"></select>
+</div>
+<p id="benchNote" class="small"></p>
+<table><thead><tr id="reportHead"></tr></thead><tbody id="report"></tbody></table>
+<div class="row bottom"><p id="definition" class="small"></p><a download="Tiny-ML-stress.csv" id="downloadResults">Download CSV</a></div>
+</section>
+<details><summary>Test methods and limitations</summary>
+<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad.</p>
+<p>All handwriting gives the three sources equal weight for percentages. Error counts are summed. The stress mean gives all 14 distortions equal weight and excludes unmodified inputs.</p>
+<p>Each row changes a fresh copy of the original images. For each change, all models on the same task receive identical inputs. We keep the original labels even when distortion makes an image hard to recognize.</p>
+<p>Inputs are 8-bit grayscale. Shifts and counterclockwise rotations extend edge pixels. Rotation uses bilinear interpolation. Blur uses a Gaussian kernel. Noise is Gaussian with seed 42. Intensities are clipped to 0–255. Center blocking replaces the central 8 × 8 pixels with black.</p>
+<p>Results are precomputed in Python. The live effects on individual examples use a separate noise generator. The downloaded CSV includes exact counts for both models.</p>
+</details>
+</div>
+
+<footer><a href="https://github.com/imprasukjain/Tiny-ML" rel="noopener noreferrer" target="_blank">Source code and data on GitHub ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function paint(id,values,color){
+ const canvas=$(id),ctx=canvas.getContext('2d'),img=ctx.createImageData(canvas.width,canvas.height);
+ values.forEach((a,i)=>img.data.set([...color(a),255],4*i));
+ ctx.putImageData(img,0,0);
+}
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+// NumPy's integer powers wrap in signed 64-bit arithmetic.
+const makePowers=seed=>Array.from({length:10},(_,i)=>Float64Array.from(seed,ch=>
+ Number(BigInt.asIntN(64,BigInt(ch.charCodeAt(0))**BigInt(11+i)))/2**63));
+const alphaPowers=makePowers("+0Gt?&h$WY7Wry|-QZ&syWxxmhRHx5sg7|-p&fw&Rs&DcG-;g-aR!olsP");
+const betaPowers=makePowers("+0GZ?&hI-3MSrab/_v&Uywxx(xr$f`,g7hTH&fw&0H&SsGW;.)%R!o 9P");
+function wave(n,f,size,real){
+ const a=2*Math.PI*n*f/size, m=real&&n!==0&&n!==27?2:1;
+ return [m*Math.cos(a),m*Math.sin(a)];
+}
+const basis=(size,bins,n,real=false)=>Array.from({length:bins},(_,f)=>
+ Array.from({length:n},(_,k)=>wave(k,f,size,real)));
+const by=basis(28,3,28),bx=basis(54,4,28,true),ba=basis(3,3,3);
+function grad(x,i,stride){
+ const pos=stride===28?Math.floor(i/28):i%28;
+ return pos===0?x[i+stride]-x[i]:pos===27?x[i]-x[i-stride]:(x[i+stride]-x[i-stride])/2;
+}
+function digit(x,powers){
+ // d(d(X)) has shape [3,2,28,28]. Evaluate only the 57 required
+ // inverse Fourier coefficients. The real transform has width 54.
+ const g=[new Float64Array(784),new Float64Array(784)];
+ for(let i=0;i<784;i++){g[0][i]=grad(x,i,28);g[1][i]=grad(x,i,1)}
+ const z=new Float64Array(57),field=new Float64Array(784);
+ for(let a=0;a<3;a++)for(let b=0;b<2;b++){
+   for(let i=0;i<784;i++)field[i]=x[i]*(a===0?g[1][i]-g[0][i]:grad(g[b],i,a===1?28:1));
+   for(let y=0;y<3;y++){
+     const R=new Float64Array(28),I=new Float64Array(28);
+     for(let r=0;r<28;r++){
+       const [re,im]=by[y][r];
+       for(let c=0;c<28;c++){
+         const v=field[28*r+c];
+         R[c]+=v*re; I[c]+=v*im;
+       }
+     }
+     for(let u=0;u<(y===0?4:3);u++){
+       let re=0,im=0;
+       for(let c=0;c<28;c++){
+         const [cr,ci]=bx[u][c];
+         re+=R[c]*cr-I[c]*ci;im+=R[c]*ci+I[c]*cr;
+       }
+       for(let j=0;j<2;j++)for(let k=0;k<3;k++){
+         const t=18*u+6*y+3*j+k;
+         if(t<57)z[t]+=(j*b?-1:1)*(re*ba[k][a][0]-im*ba[k][a][1]);
+       }
+     }
+   }
+ }
+ // The shared positive normalization factor does not affect argmin.
+ const scores=powers.map(row=>row.reduce((s,v,i)=>s+v*z[i],0));
+ const rank=Array.from(scores.keys()).sort((a,b)=>scores[a]-scores[b]);
+ return {prediction:rank[0],rank,scores};
+}
+const reportData=[{"dataset": "MNIST", "model": "Model Alpha", "condition": "Original", "correct": "9234", "total": "9990", "accuracy": "92.4324", "changed": "0", "balanced": "92.3474", "threes": "1009", "correct_3": "932", "three_as_8": "23", "three_as_5": "19", "false_3": "43"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Original", "correct": "9202", "total": "9990", "accuracy": "92.1121", "changed": "0", "balanced": "92.0425", "threes": "1009", "correct_3": "904", "three_as_8": "14", "three_as_5": "46", "false_3": "72"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Darker \u00d70.55", "correct": "9235", "total": "9990", "accuracy": "92.4424", "changed": "5", "balanced": "92.3575", "threes": "1009", "correct_3": "932", "three_as_8": "23", "three_as_5": "19", "false_3": "43"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Darker \u00d70.55", "correct": "9205", "total": "9990", "accuracy": "92.1421", "changed": "7", "balanced": "92.0741", "threes": "1009", "correct_3": "905", "three_as_8": "14", "three_as_5": "45", "false_3": "70"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Brighter +50", "correct": "9133", "total": "9990", "accuracy": "91.4214", "changed": "567", "balanced": "91.3053", "threes": "1009", "correct_3": "905", "three_as_8": "14", "three_as_5": "40", "false_3": "56"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Brighter +50", "correct": "8981", "total": "9990", "accuracy": "89.8999", "changed": "559", "balanced": "89.8239", "threes": "1009", "correct_3": "816", "three_as_8": "20", "three_as_5": "100", "false_3": "44"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Shift right 1 px", "correct": "8996", "total": "9990", "accuracy": "90.0501", "changed": "553", "balanced": "89.911", "threes": "1009", "correct_3": "914", "three_as_8": "55", "three_as_5": "17", "false_3": "44"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Shift right 1 px", "correct": "8844", "total": "9990", "accuracy": "88.5285", "changed": "606", "balanced": "88.4255", "threes": "1009", "correct_3": "879", "three_as_8": "28", "three_as_5": "50", "false_3": "155"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Shift right 2 px", "correct": "8371", "total": "9990", "accuracy": "83.7938", "changed": "1369", "balanced": "83.6057", "threes": "1009", "correct_3": "831", "three_as_8": "130", "three_as_5": "24", "false_3": "42"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Shift right 2 px", "correct": "7934", "total": "9990", "accuracy": "79.4194", "changed": "1683", "balanced": "79.3185", "threes": "1009", "correct_3": "812", "three_as_8": "55", "three_as_5": "75", "false_3": "478"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Shift right 4 px", "correct": "5736", "total": "9990", "accuracy": "57.4174", "changed": "4128", "balanced": "57.024", "threes": "1009", "correct_3": "271", "three_as_8": "618", "three_as_5": "41", "false_3": "58"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Shift right 4 px", "correct": "5400", "total": "9990", "accuracy": "54.0541", "changed": "4398", "balanced": "53.9564", "threes": "1009", "correct_3": "532", "three_as_8": "276", "three_as_5": "60", "false_3": "1761"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Shift down 2 px", "correct": "7044", "total": "9990", "accuracy": "70.5105", "changed": "2709", "balanced": "70.2885", "threes": "1009", "correct_3": "772", "three_as_8": "92", "three_as_5": "50", "false_3": "75"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Shift down 2 px", "correct": "6237", "total": "9990", "accuracy": "62.4324", "changed": "3552", "balanced": "62.299", "threes": "1009", "correct_3": "246", "three_as_8": "225", "three_as_5": "427", "false_3": "42"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Rotate 10\u00b0", "correct": "9030", "total": "9990", "accuracy": "90.3904", "changed": "650", "balanced": "90.2464", "threes": "1009", "correct_3": "929", "three_as_8": "18", "three_as_5": "8", "false_3": "78"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Rotate 10\u00b0", "correct": "8973", "total": "9990", "accuracy": "89.8198", "changed": "719", "balanced": "89.7482", "threes": "1009", "correct_3": "912", "three_as_8": "14", "three_as_5": "23", "false_3": "105"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Rotate 20\u00b0", "correct": "8045", "total": "9990", "accuracy": "80.5305", "changed": "1768", "balanced": "80.3198", "threes": "1009", "correct_3": "856", "three_as_8": "36", "three_as_5": "14", "false_3": "86"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Rotate 20\u00b0", "correct": "7949", "total": "9990", "accuracy": "79.5696", "changed": "1916", "balanced": "79.5973", "threes": "1009", "correct_3": "873", "three_as_8": "17", "three_as_5": "24", "false_3": "170"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Blur \u03c3=1 px", "correct": "8642", "total": "9990", "accuracy": "86.5065", "changed": "1261", "balanced": "86.3448", "threes": "1009", "correct_3": "917", "three_as_8": "9", "three_as_5": "29", "false_3": "85"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Blur \u03c3=1 px", "correct": "8825", "total": "9990", "accuracy": "88.3383", "changed": "971", "balanced": "88.1838", "threes": "1009", "correct_3": "803", "three_as_8": "31", "three_as_5": "76", "false_3": "33"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Blur \u03c3=2 px", "correct": "5871", "total": "9990", "accuracy": "58.7688", "changed": "4171", "balanced": "58.1899", "threes": "1009", "correct_3": "508", "three_as_8": "3", "three_as_5": "86", "false_3": "233"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Blur \u03c3=2 px", "correct": "5902", "total": "9990", "accuracy": "59.0791", "changed": "4025", "balanced": "58.3928", "threes": "1009", "correct_3": "180", "three_as_8": "47", "three_as_5": "197", "false_3": "26"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Noise \u03c3=10", "correct": "9228", "total": "9990", "accuracy": "92.3724", "changed": "75", "balanced": "92.2841", "threes": "1009", "correct_3": "928", "three_as_8": "21", "three_as_5": "19", "false_3": "44"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Noise \u03c3=10", "correct": "9187", "total": "9990", "accuracy": "91.962", "changed": "100", "balanced": "91.8921", "threes": "1009", "correct_3": "903", "three_as_8": "14", "three_as_5": "45", "false_3": "77"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Noise \u03c3=30", "correct": "9173", "total": "9990", "accuracy": "91.8218", "changed": "271", "balanced": "91.7191", "threes": "1009", "correct_3": "923", "three_as_8": "21", "three_as_5": "17", "false_3": "54"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Noise \u03c3=30", "correct": "9089", "total": "9990", "accuracy": "90.981", "changed": "351", "balanced": "90.885", "threes": "1009", "correct_3": "885", "three_as_8": "13", "three_as_5": "44", "false_3": "78"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Center blocked", "correct": "6715", "total": "9990", "accuracy": "67.2172", "changed": "3006", "balanced": "68.1014", "threes": "1009", "correct_3": "774", "three_as_8": "8", "three_as_5": "15", "false_3": "299"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Center blocked", "correct": "7061", "total": "9990", "accuracy": "70.6807", "changed": "2670", "balanced": "71.5219", "threes": "1009", "correct_3": "746", "three_as_8": "55", "three_as_5": "44", "false_3": "386"}, {"dataset": "MNIST", "model": "Model Alpha", "condition": "Inverted colors", "correct": "2356", "total": "9990", "accuracy": "23.5836", "changed": "7616", "balanced": "23.8312", "threes": "1009", "correct_3": "193", "three_as_8": "4", "three_as_5": "0", "false_3": "213"}, {"dataset": "MNIST", "model": "Model Beta", "condition": "Inverted colors", "correct": "3311", "total": "9990", "accuracy": "33.1431", "changed": "6647", "balanced": "33.2094", "threes": "1009", "correct_3": "605", "three_as_8": "0", "three_as_5": "0", "false_3": "137"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Original", "correct": "1681", "total": "2007", "accuracy": "83.7569", "changed": "0", "balanced": "82.3745", "threes": "166", "correct_3": "157", "three_as_8": "0", "three_as_5": "4", "false_3": "30"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Original", "correct": "1756", "total": "2007", "accuracy": "87.4938", "changed": "0", "balanced": "86.1591", "threes": "166", "correct_3": "152", "three_as_8": "0", "three_as_5": "1", "false_3": "41"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Darker \u00d70.55", "correct": "1685", "total": "2007", "accuracy": "83.9562", "changed": "6", "balanced": "82.5492", "threes": "166", "correct_3": "157", "three_as_8": "0", "three_as_5": "4", "false_3": "28"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Darker \u00d70.55", "correct": "1759", "total": "2007", "accuracy": "87.6432", "changed": "5", "balanced": "86.3364", "threes": "166", "correct_3": "152", "three_as_8": "0", "three_as_5": "1", "false_3": "41"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Brighter +50", "correct": "1385", "total": "2007", "accuracy": "69.0085", "changed": "366", "balanced": "68.883", "threes": "166", "correct_3": "138", "three_as_8": "0", "three_as_5": "10", "false_3": "36"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Brighter +50", "correct": "1651", "total": "2007", "accuracy": "82.2621", "changed": "180", "balanced": "80.3662", "threes": "166", "correct_3": "133", "three_as_8": "1", "three_as_5": "10", "false_3": "28"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Shift right 1 px", "correct": "1636", "total": "2007", "accuracy": "81.5147", "changed": "153", "balanced": "80.6566", "threes": "166", "correct_3": "155", "three_as_8": "0", "three_as_5": "5", "false_3": "30"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Shift right 1 px", "correct": "1731", "total": "2007", "accuracy": "86.2481", "changed": "121", "balanced": "84.9002", "threes": "166", "correct_3": "150", "three_as_8": "0", "three_as_5": "4", "false_3": "35"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Shift right 2 px", "correct": "1535", "total": "2007", "accuracy": "76.4823", "changed": "318", "balanced": "76.2533", "threes": "166", "correct_3": "151", "three_as_8": "0", "three_as_5": "8", "false_3": "24"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Shift right 2 px", "correct": "1654", "total": "2007", "accuracy": "82.4116", "changed": "259", "balanced": "81.1242", "threes": "166", "correct_3": "142", "three_as_8": "1", "three_as_5": "15", "false_3": "42"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Shift right 4 px", "correct": "1152", "total": "2007", "accuracy": "57.3991", "changed": "752", "balanced": "58.1067", "threes": "166", "correct_3": "113", "three_as_8": "5", "three_as_5": "23", "false_3": "14"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Shift right 4 px", "correct": "1306", "total": "2007", "accuracy": "65.0722", "changed": "666", "balanced": "64.834", "threes": "166", "correct_3": "126", "three_as_8": "1", "three_as_5": "32", "false_3": "165"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Shift down 2 px", "correct": "1480", "total": "2007", "accuracy": "73.7419", "changed": "490", "balanced": "73.1533", "threes": "166", "correct_3": "141", "three_as_8": "8", "three_as_5": "6", "false_3": "33"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Shift down 2 px", "correct": "1408", "total": "2007", "accuracy": "70.1545", "changed": "609", "balanced": "68.5511", "threes": "166", "correct_3": "36", "three_as_8": "39", "three_as_5": "69", "false_3": "3"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Rotate 10\u00b0", "correct": "1646", "total": "2007", "accuracy": "82.013", "changed": "153", "balanced": "80.5329", "threes": "166", "correct_3": "158", "three_as_8": "0", "three_as_5": "3", "false_3": "42"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Rotate 10\u00b0", "correct": "1718", "total": "2007", "accuracy": "85.6004", "changed": "140", "balanced": "83.969", "threes": "166", "correct_3": "151", "three_as_8": "0", "three_as_5": "5", "false_3": "58"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Rotate 20\u00b0", "correct": "1585", "total": "2007", "accuracy": "78.9736", "changed": "309", "balanced": "77.0918", "threes": "166", "correct_3": "148", "three_as_8": "2", "three_as_5": "4", "false_3": "41"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Rotate 20\u00b0", "correct": "1567", "total": "2007", "accuracy": "78.0767", "changed": "358", "balanced": "76.4508", "threes": "166", "correct_3": "150", "three_as_8": "0", "three_as_5": "5", "false_3": "70"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Blur \u03c3=1 px", "correct": "1443", "total": "2007", "accuracy": "71.8984", "changed": "305", "balanced": "70.7285", "threes": "166", "correct_3": "148", "three_as_8": "0", "three_as_5": "3", "false_3": "36"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Blur \u03c3=1 px", "correct": "1624", "total": "2007", "accuracy": "80.9168", "changed": "186", "balanced": "78.7353", "threes": "166", "correct_3": "132", "three_as_8": "1", "three_as_5": "5", "false_3": "36"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Blur \u03c3=2 px", "correct": "930", "total": "2007", "accuracy": "46.3378", "changed": "873", "balanced": "48.0164", "threes": "166", "correct_3": "63", "three_as_8": "0", "three_as_5": "10", "false_3": "53"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Blur \u03c3=2 px", "correct": "1233", "total": "2007", "accuracy": "61.435", "changed": "648", "balanced": "57.0275", "threes": "166", "correct_3": "49", "three_as_8": "2", "three_as_5": "10", "false_3": "27"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Noise \u03c3=10", "correct": "1671", "total": "2007", "accuracy": "83.2586", "changed": "48", "balanced": "81.9422", "threes": "166", "correct_3": "157", "three_as_8": "0", "three_as_5": "3", "false_3": "29"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Noise \u03c3=10", "correct": "1740", "total": "2007", "accuracy": "86.6966", "changed": "44", "balanced": "85.2465", "threes": "166", "correct_3": "149", "three_as_8": "0", "three_as_5": "2", "false_3": "40"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Noise \u03c3=30", "correct": "1615", "total": "2007", "accuracy": "80.4684", "changed": "196", "balanced": "78.8725", "threes": "166", "correct_3": "151", "three_as_8": "0", "three_as_5": "2", "false_3": "34"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Noise \u03c3=30", "correct": "1663", "total": "2007", "accuracy": "82.86", "changed": "195", "balanced": "81.0613", "threes": "166", "correct_3": "138", "three_as_8": "1", "three_as_5": "2", "false_3": "35"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Center blocked", "correct": "1039", "total": "2007", "accuracy": "51.7688", "changed": "970", "balanced": "50.3072", "threes": "166", "correct_3": "81", "three_as_8": "0", "three_as_5": "1", "false_3": "247"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Center blocked", "correct": "1091", "total": "2007", "accuracy": "54.3597", "changed": "835", "balanced": "53.316", "threes": "166", "correct_3": "67", "three_as_8": "1", "three_as_5": "6", "false_3": "93"}, {"dataset": "USPS", "model": "Model Alpha", "condition": "Inverted colors", "correct": "52", "total": "2007", "accuracy": "2.5909", "changed": "1977", "balanced": "2.5052", "threes": "166", "correct_3": "0", "three_as_8": "0", "three_as_5": "0", "false_3": "16"}, {"dataset": "USPS", "model": "Model Beta", "condition": "Inverted colors", "correct": "90", "total": "2007", "accuracy": "4.4843", "changed": "1957", "balanced": "4.7184", "threes": "166", "correct_3": "2", "three_as_8": "0", "three_as_5": "0", "false_3": "3"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Original", "correct": "1550", "total": "1797", "accuracy": "86.2549", "changed": "0", "balanced": "86.3323", "threes": "183", "correct_3": "175", "three_as_8": "3", "three_as_5": "2", "false_3": "57"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Original", "correct": "1530", "total": "1797", "accuracy": "85.1419", "changed": "0", "balanced": "85.174", "threes": "183", "correct_3": "165", "three_as_8": "3", "three_as_5": "3", "false_3": "28"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Darker \u00d70.55", "correct": "1548", "total": "1797", "accuracy": "86.1436", "changed": "2", "balanced": "86.2224", "threes": "183", "correct_3": "175", "three_as_8": "3", "three_as_5": "2", "false_3": "57"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Darker \u00d70.55", "correct": "1531", "total": "1797", "accuracy": "85.1976", "changed": "1", "balanced": "85.2289", "threes": "183", "correct_3": "165", "three_as_8": "3", "three_as_5": "3", "false_3": "28"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Brighter +50", "correct": "1502", "total": "1797", "accuracy": "83.5838", "changed": "182", "balanced": "83.6459", "threes": "183", "correct_3": "174", "three_as_8": "2", "three_as_5": "4", "false_3": "95"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Brighter +50", "correct": "1446", "total": "1797", "accuracy": "80.4674", "changed": "150", "balanced": "80.525", "threes": "183", "correct_3": "150", "three_as_8": "7", "three_as_5": "7", "false_3": "22"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Shift right 1 px", "correct": "1550", "total": "1797", "accuracy": "86.2549", "changed": "146", "balanced": "86.3042", "threes": "183", "correct_3": "178", "three_as_8": "5", "three_as_5": "0", "false_3": "58"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Shift right 1 px", "correct": "1515", "total": "1797", "accuracy": "84.3072", "changed": "119", "balanced": "84.3222", "threes": "183", "correct_3": "163", "three_as_8": "8", "three_as_5": "3", "false_3": "26"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Shift right 2 px", "correct": "1428", "total": "1797", "accuracy": "79.4658", "changed": "340", "balanced": "79.5045", "threes": "183", "correct_3": "169", "three_as_8": "14", "three_as_5": "0", "false_3": "45"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Shift right 2 px", "correct": "1440", "total": "1797", "accuracy": "80.1336", "changed": "260", "balanced": "80.1431", "threes": "183", "correct_3": "162", "three_as_8": "10", "three_as_5": "2", "false_3": "55"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Shift right 4 px", "correct": "951", "total": "1797", "accuracy": "52.9215", "changed": "858", "balanced": "52.9782", "threes": "183", "correct_3": "123", "three_as_8": "50", "three_as_5": "0", "false_3": "29"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Shift right 4 px", "correct": "1074", "total": "1797", "accuracy": "59.7663", "changed": "717", "balanced": "59.7492", "threes": "183", "correct_3": "143", "three_as_8": "24", "three_as_5": "0", "false_3": "265"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Shift down 2 px", "correct": "1150", "total": "1797", "accuracy": "63.9955", "changed": "634", "balanced": "64.0259", "threes": "183", "correct_3": "105", "three_as_8": "21", "three_as_5": "1", "false_3": "13"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Shift down 2 px", "correct": "970", "total": "1797", "accuracy": "53.9789", "changed": "815", "balanced": "54.0475", "threes": "183", "correct_3": "10", "three_as_8": "90", "three_as_5": "31", "false_3": "0"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Rotate 10\u00b0", "correct": "1521", "total": "1797", "accuracy": "84.6411", "changed": "144", "balanced": "84.7204", "threes": "183", "correct_3": "175", "three_as_8": "5", "three_as_5": "2", "false_3": "92"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Rotate 10\u00b0", "correct": "1493", "total": "1797", "accuracy": "83.0829", "changed": "166", "balanced": "83.1021", "threes": "183", "correct_3": "167", "three_as_8": "4", "three_as_5": "6", "false_3": "33"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Rotate 20\u00b0", "correct": "1416", "total": "1797", "accuracy": "78.798", "changed": "253", "balanced": "78.906", "threes": "183", "correct_3": "164", "three_as_8": "10", "three_as_5": "5", "false_3": "86"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Rotate 20\u00b0", "correct": "1327", "total": "1797", "accuracy": "73.8453", "changed": "377", "balanced": "73.8954", "threes": "183", "correct_3": "148", "three_as_8": "3", "three_as_5": "24", "false_3": "44"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Blur \u03c3=1 px", "correct": "1416", "total": "1797", "accuracy": "78.798", "changed": "314", "balanced": "78.818", "threes": "183", "correct_3": "173", "three_as_8": "0", "three_as_5": "0", "false_3": "125"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Blur \u03c3=1 px", "correct": "1380", "total": "1797", "accuracy": "76.7947", "changed": "284", "balanced": "76.8378", "threes": "183", "correct_3": "146", "three_as_8": "7", "three_as_5": "3", "false_3": "33"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Blur \u03c3=2 px", "correct": "623", "total": "1797", "accuracy": "34.6689", "changed": "1141", "balanced": "34.5235", "threes": "183", "correct_3": "37", "three_as_8": "0", "three_as_5": "0", "false_3": "149"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Blur \u03c3=2 px", "correct": "744", "total": "1797", "accuracy": "41.4023", "changed": "988", "balanced": "41.4161", "threes": "183", "correct_3": "25", "three_as_8": "12", "three_as_5": "10", "false_3": "11"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Noise \u03c3=10", "correct": "1548", "total": "1797", "accuracy": "86.1436", "changed": "22", "balanced": "86.2215", "threes": "183", "correct_3": "176", "three_as_8": "2", "three_as_5": "2", "false_3": "58"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Noise \u03c3=10", "correct": "1516", "total": "1797", "accuracy": "84.3628", "changed": "37", "balanced": "84.3923", "threes": "183", "correct_3": "165", "three_as_8": "3", "three_as_5": "3", "false_3": "33"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Noise \u03c3=30", "correct": "1535", "total": "1797", "accuracy": "85.4201", "changed": "88", "balanced": "85.4924", "threes": "183", "correct_3": "176", "three_as_8": "2", "three_as_5": "2", "false_3": "66"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Noise \u03c3=30", "correct": "1475", "total": "1797", "accuracy": "82.0812", "changed": "115", "balanced": "82.1086", "threes": "183", "correct_3": "161", "three_as_8": "2", "three_as_5": "3", "false_3": "37"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Center blocked", "correct": "1025", "total": "1797", "accuracy": "57.0395", "changed": "691", "balanced": "57.2048", "threes": "183", "correct_3": "148", "three_as_8": "0", "three_as_5": "1", "false_3": "205"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Center blocked", "correct": "1064", "total": "1797", "accuracy": "59.2098", "changed": "665", "balanced": "59.4046", "threes": "183", "correct_3": "123", "three_as_8": "17", "three_as_5": "16", "false_3": "74"}, {"dataset": "UCI", "model": "Model Alpha", "condition": "Inverted colors", "correct": "339", "total": "1797", "accuracy": "18.8648", "changed": "1462", "balanced": "18.8794", "threes": "183", "correct_3": "4", "three_as_8": "0", "three_as_5": "0", "false_3": "3"}, {"dataset": "UCI", "model": "Model Beta", "condition": "Inverted colors", "correct": "360", "total": "1797", "accuracy": "20.0334", "changed": "1454", "balanced": "19.8573", "threes": "183", "correct_3": "71", "three_as_8": "0", "three_as_5": "0", "false_3": "20"}], examples=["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"];
+const conditions=[...new Set(reportData.map(r=>r.condition))];
+const common={
+ accuracy:['Accuracy','Percentage of images classified correctly.',r=>+r.accuracy],
+ balanced:['Balanced accuracy','Mean recall across classes, giving each class equal weight.',r=>+r.balanced],
+ changed:['Prediction changes','How often a prediction changed from the unmodified image, including corrections.',r=>100*r.changed/r.total]
+};
+const metrics={
+ ...common,
+  recall3:['Digit 3 recall','Percentage of handwritten threes correctly recognized.',r=>100*r.correct_3/r.threes],
+  as8:['3 mistaken for 8','Number of threes predicted as 8. Lower is better.',r=>+r.three_as_8,'count'],
+  as5:['3 mistaken for 5','Number of threes predicted as 5. Lower is better.',r=>+r.three_as_5,'count'],
+  false3:['False 3s','Number of other digits predicted as 3. Lower is better.',r=>+r.false_3,'count']
+};
+const mean=values=>values.reduce((a,b)=>a+b,0)/values.length;
+function report(){
+ const dataset=$('source').value;
+ const rows=reportData.filter(r=>dataset==='All'||r.dataset===dataset);
+ const models=[...new Set(rows.map(r=>r.model))];
+ const [,definition,value,unit]=metrics[$('metric').value];
+ const first=rows.filter(r=>r.model===models[0]&&r.condition==='Original');
+ const total=first.reduce((sum,r)=>sum+Number(r.total),0);
+ const threes=first.reduce((sum,r)=>sum+Number(r.threes),0);
+ const suffix=dataset==='All'?(unit?' · Counts summed across sources':' · Equal weight per source'):'';
+ $('benchNote').textContent=total.toLocaleString('en-US')+' images per model'+' · '+threes.toLocaleString('en-US')+' threes'+suffix;
+ $('definition').textContent=definition;
+ $('reportHead').replaceChildren();
+ for(const name of ['Input',...models]){
+   const th=document.createElement('th');
+   th.scope='col';th.textContent=name;
+   $('reportHead').append(th);
+ }
+ $('report').replaceChildren();
+ const table=conditions.map(condition=>models.map(model=>{
+    const group=rows.filter(r=>r.model===model&&r.condition===condition).map(value);
+    return unit?group.reduce((a,b)=>a+b,0):mean(group);
+ }));
+ const scale=unit?Math.max(1,...table.flat()):100;
+ function addRow(label,values){
+   const tr=$('report').insertRow();
+   tr.insertCell().textContent=label;
+   for(const v of values){
+     const el=document.createElement('span');
+     el.style.setProperty('--bar',100*v/scale+'%');
+     el.textContent=unit?v.toLocaleString('en-US'):v.toFixed(2)+'%';
+     tr.insertCell().append(el);
+   }
+   return tr;
+ }
+ addRow('Unmodified',table[0]);
+ if(!unit)addRow('Stress mean',models.map((_,i)=>mean(table.slice(1).map(row=>row[i])))).className='stressMean';
+ for(let i=1;i<conditions.length;i++)addRow(conditions[i],table[i]);
+}
+$('metric').replaceChildren(...Object.entries(metrics).map(([key,[text]])=>new Option(text,key)));
+$('metric').onchange=report;
+$('source').onchange=report;
+report();
+const csvColumns=Object.keys(reportData[0]);
+const csvText=[csvColumns.join(','),...reportData.map(r=>csvColumns.map(k=>r[k]).join(','))].join('\r\n')+'\r\n';
+$('downloadResults').href=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));
+function switchTab(){
+ const name=location.hash==='#stress-tests'?'results':'digits';
+ document.querySelectorAll('.panel').forEach(el=>el.hidden=el.id!==name);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===name));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+ location.hash={digits:'mnist',results:'stress-tests'}[b.dataset.view];switchTab();
+});
+window.addEventListener('hashchange',switchTab);switchTab();
+function distort(x,n,key){
+ const k=Number(key);
+ if(!k)return x;
+ const result=new Uint8ClampedArray(x.length);
+ const get=(r,c)=>x[clamp(r,0,n-1)*n+clamp(c,0,n-1)];
+ let state=42;
+ function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return (state+.5)/4294967296}
+ const angle=(k===7?10:20)*Math.PI/180,cs=Math.cos(angle),sn=Math.sin(angle);
+ const sigma=k===9?1:2;
+ const taps=Array.from({length:8*sigma+1},(_,j)=>Math.exp(-.5*(j/sigma-4)**2));
+ for(let i=0;i<x.length;i++){
+   const r=Math.floor(i/n),c=i%n,m=(n-1)/2;
+   let value=x[i];
+   if(k===1)value=Math.floor(value*.55);
+   if(k===2)value+=50;
+   if(k>=3&&k<=5)value=get(r,c-(1<<(k-3)));
+   if(k===6)value=get(r-2,c);
+   if(k===7||k===8){
+     const u=m+(c-m)*cs-(r-m)*sn,v=m+(c-m)*sn+(r-m)*cs;
+     const a=Math.floor(u),b=Math.floor(v),du=u-a,dv=v-b;
+     value=(1-dv)*(get(b,a)*(1-du)+get(b,a+1)*du)+dv*(get(b+1,a)*(1-du)+get(b+1,a+1)*du);
+   }
+   if(k===9||k===10){
+     let sum=0,total=0;
+     for(let a=0;a<taps.length;a++)for(let b=0;b<taps.length;b++){
+       const t=taps[a]*taps[b];total+=t;sum+=t*get(r+a-4*sigma,c+b-4*sigma);
+     }
+     value=Math.floor(sum/total+1e-7);
+   }
+   if(k===11||k===12)value=Math.floor(value+(k===11?10:30)*Math.sqrt(-2*Math.log(random()))*Math.cos(2*Math.PI*random()));
+   if(k===13&&Math.abs(r-m)<4&&Math.abs(c-m)<4)value=0;
+   if(k===14)value=255-value;
+   result[i]=value;
+ }
+ return result;
+}
+const ink=$('ink'),pen=ink.getContext('2d',{willReadFrequently:true});
+const thumb=document.createElement('canvas');thumb.width=thumb.height=28;
+const mini=thumb.getContext('2d',{willReadFrequently:true});
+let sample=-1,strokes=[],active=null,refresh=0;
+function normalized(){
+ const a=pen.getImageData(0,0,420,420).data;
+ let x0=420,y0=420,x1=0,y1=0,sx=0,sy=0,mass=0;
+ for(let i=3,p=0;i<a.length;i+=4,p++){
+   if(!a[i])continue;
+   const x=p%420,y=Math.floor(p/420);
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+   mass+=a[i];sx+=a[i]*x;sy+=a[i]*y;
+ }
+ if(!mass)return new Uint8Array(784);
+ const scale=20/Math.max(1,x1-x0+1,y1-y0+1);
+ mini.clearRect(0,0,28,28);mini.imageSmoothingEnabled=true;mini.imageSmoothingQuality='high';
+ mini.drawImage(ink,14-(sx/mass+.5)*scale,14-(sy/mass+.5)*scale,420*scale,420*scale);
+ const data=mini.getImageData(0,0,28,28).data;
+ return Uint8Array.from({length:784},(_,i)=>data[4*i+3]);
+}
+function samplePixels(){return Uint8Array.from(atob(examples[sample]),c=>c.charCodeAt(0))}
+function classify(){
+ refresh=0;
+ const x=sample>=0?samplePixels():normalized();
+ const input=distort(x,28,$('digitEffect').value);
+ paint('digitInput',input,a=>[a,a,a]);
+ const valid=x.some(v=>v);
+ $('alphaGuess').textContent=valid?digit(input,alphaPowers).prediction:'—';
+ $('betaGuess').textContent=valid?digit(input,betaPowers).prediction:'—';
+ $('comparison').textContent=!valid?'Draw a digit or choose a sample.':
+   (sample>=0?'MNIST label '+sample+'. ':'')+
+   ($('digitEffect').value==='0'?'Choose an effect to change the input for both models.':
+    'Before the effect, Model Alpha predicted '+digit(x,alphaPowers).prediction+' and Model Beta predicted '+digit(x,betaPowers).prediction+'.');
+ $('undo').disabled=!strokes.length;
+ $('sourceLabel').textContent=sample>=0?'MNIST sample · draw to replace':valid?'Your handwriting':'Draw here';
+ [...$('examples').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===sample));
+}
+function drawStroke(a,b){
+ pen.strokeStyle='#5036c4';pen.lineWidth=33;pen.lineCap='round';pen.lineJoin='round';
+ pen.beginPath();pen.moveTo(...a);pen.lineTo(b[0]+.001,b[1]+.001);pen.stroke();
+}
+function chooseDigit(n){
+ sample=n;active=null;strokes=[];pen.clearRect(0,0,420,420);
+ if(n>=0){
+   const pixels=samplePixels(),img=mini.createImageData(28,28);
+   pixels.forEach((a,i)=>img.data.set([80,54,196,a],i*4));
+   mini.putImageData(img,0,0);pen.imageSmoothingEnabled=true;pen.drawImage(thumb,0,0,420,420);
+ }
+ classify();
+}
+function point(e){
+ const box=ink.getBoundingClientRect();
+ return [(e.clientX-box.left)*420/box.width,(e.clientY-box.top)*420/box.height];
+}
+ink.onpointerdown=e=>{
+ if(active!==null)return;
+ if(sample>=0)chooseDigit(-1);
+ active=e.pointerId;ink.setPointerCapture(active);
+ const p=point(e);strokes.push([p]);drawStroke(p,p);
+};
+ink.onpointermove=e=>{
+ if(active!==e.pointerId)return;
+ const s=strokes[strokes.length-1],p=point(e);
+ drawStroke(s[s.length-1],p);s.push(p);
+ if(!refresh)refresh=requestAnimationFrame(classify);
+};
+ink.onpointerup=ink.onpointercancel=ink.onlostpointercapture=e=>{
+ if(active===e.pointerId){active=null;classify()}
+};
+$('clear').onclick=()=>chooseDigit(-1);
+$('undo').onclick=()=>{
+ active=null;strokes.pop();pen.clearRect(0,0,420,420);
+ strokes.forEach(s=>s.forEach((p,i)=>drawStroke(s[Math.max(i-1,0)],p)));classify();
+};
+$('digitEffect').onchange=classify;
+$('next').onclick=()=>chooseDigit((sample+1)%10);
+for(let i=0;i<10;i++){
+ const el=document.createElement('button');el.textContent=i;el.onclick=()=>chooseDigit(i);$('examples').append(el);
+}
+chooseDigit(8);
+
+</script>
+</html>

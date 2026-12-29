@@ -1,0 +1,44 @@
+<div id="tabs" aria-label="Experiments">
+<button data-view="digits" aria-pressed="true">Digits</button>
+<button data-view="results" aria-pressed="false">Stress tests</button>
+</div>
+<div id="digits" class="panel">
+<h1><span>Handwritten</span> digits</h1>
+<p class="intro">Draw one digit or choose an example. Each model uses just 57 bytes of weights.</p>
+<div class="board">
+<section>
+<div class="row"><h2>Drawing pad</h2><div class="row"><button class="link" id="undo">Undo</button><button class="link" id="clear">Clear</button></div></div>
+<div id="pad"><canvas width="420" height="420" id="ink" aria-label="Draw a digit from 0 to 9"></canvas><span id="sourceLabel"></span></div>
+<div class="row"><span class="small">Try an MNIST sample</span><button class="link" id="next">Next sample →</button></div>
+<div id="examples"></div>
+</section>
+<section class="output">
+<div class="row"><h2>Predictions</h2><span class="live">Live</span></div>
+<div class="predictions">
+<div class="alpha"><label for="alphaGuess">Model Alpha <span>prediction</span></label><output id="alphaGuess" aria-live="polite">—</output></div>
+<div class="beta"><label for="betaGuess">Model Beta <span>prediction</span></label><output id="betaGuess" aria-live="polite">—</output></div>
+</div>
+<label class="filter">Test input<select id="digitEffect">@OPTIONS@</select></label>
+<div class="row modelrow">
+<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption>28 × 28 input</figcaption></figure>
+<div><h2>Shared input</h2><p class="small" id="comparison"></p></div>
+</div>
+<table class="compare summary">
+<thead><tr><th>Accuracy</th><th>Model Alpha</th><th>Model Beta</th></tr></thead>
+<tbody>@SUMMARY@</tbody>
+</table>
+</section>
+</div>
+<details><summary>Compare test results across three handwriting sources</summary>
+<p>Each model fits in 154 bytes of Python including its 57-byte weight string and the NumPy import. Both receive the same image.</p>
+<h3>Average across 14 distortions</h3>
+@DISTORTED@
+<h3>Unmodified handwriting</h3>
+@CLEAN@
+<p>The mean weights each source equally. We used 9,990 MNIST digits, 2,007 USPS digits and 1,797 UCI Optical Digits. The last two sources were resized and centered.</p>
+<p>The ten samples on the drawing pad are excluded from these results. Open Stress tests to compare individual effects or see how often each model reads a 3 as an 8.</p></details>
+<details><summary>How can 57 bytes recognize digits?</summary>
+<p>Each model’s 57-byte string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>
+<p>The pad scales your strokes to fit 20 × 20 pixels and centers them by ink mass in a 28 × 28 image. Test samples use the original MNIST pixels. Stress effects apply after centering.</p>
+</details>
+</div>

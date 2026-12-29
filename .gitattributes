@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.raw binary
+*.gz binary
+*.zip binary
+*.png binary
+*.csv -text
+models/*.py -text
+search/original.py -text
