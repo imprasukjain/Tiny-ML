@@ -1,31 +1,34 @@
-"""Run each literal Python expression on clean test images, including the ten demos."""
+"""Run each literal Python program on every saved test image and compare it with the batched benchmark.
+
+Run tests/benchmark.py --verify first. A source without saved input is skipped.
+"""
 from pathlib import Path
 import sys
 
 import numpy as np
 
-sys.path.insert(0, 'search')
-from data import load
+sys.path.insert(0, 'photo')
+from straighten import straighten
 
 models = {}
-for name in ['Alpha', 'Beta']:
-    path = Path('models') / (name.lower() + '.py')
-    code = path.read_bytes()
-    assert len(code) == 154 and len(code.split(b'"')[1]) == 57
-    models[name] = compile(code, str(path), 'exec')
+for name, path, size in [('Original', 'search/original.py', 154), ('Model Beta', 'models/beta.py', 154),
+                         ('Model Alpha', 'models/alpha.py', 154), ('Model Gamma', 'models/gamma.py', 154),
+                         ('Model Delta', 'models/delta.py', 189)]:
+    code = Path(path).read_bytes()
+    assert len(code) == size
+    models[name] = compile(code, path, 'exec')
 
-for dataset, (images, labels) in zip(['MNIST', 'USPS', 'UCI'], load(True)):
-    keep = np.ones(len(labels), dtype=bool)
-    if dataset == 'MNIST':
-        keep[[np.flatnonzero(labels == i)[0] for i in range(10)]] = False
+for dataset in ['MNIST', 'USPS', 'UCI', 'Pen on paper']:
+    saved = Path(f'.cache/stress-{dataset}.raw')
+    if not saved.exists():
+        print(dataset, 'skipped, no saved input')
+        continue
+    images = np.fromfile(saved, np.uint8).reshape(-1, 28, 28)
     for name, program in models.items():
-        scope = {}
-        found = np.empty(len(labels), dtype=np.uint8)
+        found = np.empty(len(images), dtype=np.uint8)
         for i, image in enumerate(images):
-            scope['X'] = image
+            scope = {'X': straighten(image) if name in ('Model Gamma', 'Model Delta') else image}
             exec(program, scope)
             found[i] = scope['p']
-        expected = np.fromfile(f'.cache/stress-{dataset}-Model {name}.pred', np.uint8)
-        np.testing.assert_array_equal(found[keep], expected)
-        print(dataset, name, int((found == labels).sum()), '/', len(labels),
-              f'{(found == labels).mean():.2%}', flush=True)
+        np.testing.assert_array_equal(found, np.fromfile(f'.cache/stress-{dataset}-{name}.pred', np.uint8))
+        print(dataset, name, len(images), 'predictions match', flush=True)

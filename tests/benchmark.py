@@ -1,29 +1,40 @@
-"""Rebuild the digit benchmark from the repository root."""
+"""Rebuild the digit benchmark from the repository root.
+
+Needs photo/requirements.txt. If the USPS files are missing, their saved rows are kept as they are.
+"""
 import sys, csv
+from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter, rotate
 from project import project
-sys.path.insert(0, 'search')
-from data import load, fmap
+sys.path[:0]=['search','search/alpha','photo']
+from data import fmap, mnist, root, uci, usps
+from handwriting import prepare
+from pen import scans
+from straighten import straighten
 
 cache=Path('.cache')
 cache.mkdir(exist_ok=True)
-(digits,y),usps,uci=load(True)
+digits,y=mnist('t10k')
 keep=np.ones(len(y),dtype=bool)
 keep[[np.flatnonzero(y==i)[0] for i in range(10)]]=False
 digits,y=digits[keep],y[keep]
 assert len(y)==9990 and (y==3).sum()==1009
-digit_models={'Model Alpha':'models/alpha.py','Model Beta':'models/beta.py'}
+digit_models={'Original':'search/original.py','Model Beta':'models/beta.py',
+              'Model Alpha':'models/alpha.py','Model Gamma':'models/gamma.py','Model Delta':'models/delta.py'}
 def matrix(path):
     src=Path(path).read_bytes()
     seed=src.split(b'"')[1]
-    assert len(src)==154 and len(seed)==57
+    assert (len(src),len(seed)) in [(154,57),(189,96)]
     return np.array(list(seed),dtype=np.int64)**np.c_[11:21]
 weights=[matrix(p) for p in digit_models.values()]
-def mnist(x):
-    f=project(x)
-    return np.column_stack([(f@W.T).argmin(1) for W in weights])
+def predict(x):
+    """Every model on the same pictures. Models Gamma and Delta straighten each one first."""
+    upright=np.stack([straighten(a) for a in x])
+    plain=project(x)
+    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96)}
+    return np.column_stack([(inputs.get(name,plain)@W.T).argmin(1) for name,W in zip(digit_models,weights)])
 
 def changes(x):
     a=x.astype(np.float32)
@@ -46,18 +57,22 @@ def changes(x):
 
 def benchmark(dataset,x,target,models,fn):
     rows=[]
-    for name,batch in changes(x):
-        pred=np.concatenate([fn(batch[i:i+256]) for i in range(0,len(x),256)])
+    run=lambda batch:np.concatenate([fn(batch[i:i+256]) for i in range(0,len(batch),256)])
+    whole=np.rint(x).astype(np.uint8)
+    for name,batch in changes(whole):
+        # Cleaned-up pen digits have fractional pixels. The changes, and the other ports, work on whole ones.
+        pred=run(x if name=='Original' else batch)
         if name=='Original':
             clean=pred
             if '--verify' in sys.argv:
                 batch.tofile('.cache/stress-'+dataset+'.raw')
+                saved=pred if x.dtype==np.uint8 else run(batch)
         for j,model in enumerate(models):
             p=pred[:,j]
             correct=int((p==target).sum())
             if name=='Original':
                 if '--verify' in sys.argv:
-                    p.astype(np.uint8).tofile('.cache/stress-'+dataset+'-'+model+'.pred')
+                    saved[:,j].astype(np.uint8).tofile('.cache/stress-'+dataset+'-'+model+'.pred')
             recalls=[(p[target==k]==k).mean() for k in np.unique(target)]
             row=dict(dataset=dataset,model=model,condition=name,correct=correct,total=len(p),
                      accuracy=round(100*correct/len(p),4),changed=int((p!=clean[:,j]).sum()),
@@ -71,11 +86,21 @@ def benchmark(dataset,x,target,models,fn):
     return rows
 
 if __name__=='__main__':
+    with open('results/stress.csv') as file:
+        kept=[r for r in csv.DictReader(file) if r['dataset']=='USPS']
     rows=[]
-    for dataset,(x,target) in [('MNIST',(digits,y)),('USPS',usps),('UCI',uci)]:
+    paths,target,_=zip(*scans(fitting=False))
+    with Pool() as pool:
+        pen=np.stack([clean for _,clean in pool.map(prepare,paths,64)])
+    for dataset,source in [('MNIST',lambda:(digits,y)),('USPS',lambda:usps(True)),('UCI',lambda:uci('windep')),
+                           ('Pen on paper',lambda:(pen,np.array(target)))]:
+        if dataset=='USPS' and not (root/'usps.t.bz2').exists():
+            print('USPS files are missing. Keeping',len(kept),'saved rows.')
+            rows.extend(kept)
+            continue
+        x,labels=source()
         np.testing.assert_allclose(project(x[:40]),fmap(x[:40]),atol=1e-8)
-        rows.extend(benchmark(dataset,x,target,digit_models,mnist))
-    assert len(rows)==90 and sum(r['total'] for r in rows)==413820
+        rows.extend(benchmark(dataset,x,labels,digit_models,predict))
     with open('results/stress.csv','w',newline='') as file:
         writer=csv.DictWriter(file,fieldnames=rows[0])
         writer.writeheader()

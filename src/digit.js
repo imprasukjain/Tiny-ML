@@ -1,28 +1,52 @@
 // NumPy's integer powers wrap in signed 64-bit arithmetic.
 const makePowers=seed=>Array.from({length:10},(_,i)=>Float64Array.from(seed,ch=>
  Number(BigInt.asIntN(64,BigInt(ch.charCodeAt(0))**BigInt(11+i)))/2**63));
-const alphaPowers=makePowers(@ALPHA@);
-const betaPowers=makePowers(@BETA@);
+const models={
+ 'Original':makePowers(@ORIGINAL@),
+ 'Model Beta':makePowers(@BETA@),
+ 'Model Alpha':makePowers(@ALPHA@),
+ 'Model Gamma':makePowers(@GAMMA@),
+ 'Model Delta':makePowers(@DELTA@)
+};
 function wave(n,f,size,real){
  const a=2*Math.PI*n*f/size, m=real&&n!==0&&n!==27?2:1;
  return [m*Math.cos(a),m*Math.sin(a)];
 }
 const basis=(size,bins,n,real=false)=>Array.from({length:bins},(_,f)=>
  Array.from({length:n},(_,k)=>wave(k,f,size,real)));
-const by=basis(28,3,28),bx=basis(54,4,28,true),ba=basis(3,3,3);
+const by=basis(28,4,28),bx=basis(54,4,28,true),ba=basis(3,3,3);
 function grad(x,i,stride){
  const pos=stride===28?Math.floor(i/28):i%28;
  return pos===0?x[i+stride]-x[i]:pos===27?x[i]-x[i-stride]:(x[i+stride]-x[i-stride])/2;
 }
-function digit(x,powers){
- // d(d(X)) has shape [3,2,28,28]. Evaluate only the 57 required
- // inverse Fourier coefficients. The real transform has width 54.
+// Slide each row sideways until the ink leans neither way, then center it by weight.
+// The same step as photo/straighten.py. Models Gamma and Delta use it.
+function straighten(x){
+ let total=0,sr=0,sc=0,srr=0,src=0;
+ for(let i=0;i<784;i++){
+   const r=Math.floor(i/28),c=i%28,v=x[i];
+   total+=v;sr+=v*r;sc+=v*c;srr+=v*r*r;src+=v*r*c;
+ }
+ const out=new Float64Array(784);
+ if(!total)return out;
+ const y0=sr/total,x0=sc/total,lean=(src-y0*sc)/Math.max(srr-y0*sr,1e-6);
+ const get=(r,c)=>r<0||r>27||c<0||c>27?0:x[28*r+c];
+ for(let i=0;i<784;i++){
+   const r=Math.floor(i/28),v=r+y0-13.5,u=i%28+lean*(r-13.5)+x0-13.5;
+   const b=Math.floor(v),a=Math.floor(u),dv=v-b,du=u-a;
+   out[i]=(1-dv)*((1-du)*get(b,a)+du*get(b,a+1))+dv*((1-du)*get(b+1,a)+du*get(b+1,a+1));
+ }
+ return out;
+}
+function measure(x,rows){
+ // d(d(X)) has shape [3,2,28,28]. Evaluate only the required inverse Fourier
+ // coefficients, 57 from three rows or 96 from four. The real transform has width 54.
  const g=[new Float64Array(784),new Float64Array(784)];
  for(let i=0;i<784;i++){g[0][i]=grad(x,i,28);g[1][i]=grad(x,i,1)}
- const z=new Float64Array(57),field=new Float64Array(784);
+ const size=rows===3?57:96,z=new Float64Array(size),field=new Float64Array(784);
  for(let a=0;a<3;a++)for(let b=0;b<2;b++){
    for(let i=0;i<784;i++)field[i]=x[i]*(a===0?g[1][i]-g[0][i]:grad(g[b],i,a===1?28:1));
-   for(let y=0;y<3;y++){
+   for(let y=0;y<rows;y++){
      const R=new Float64Array(28),I=new Float64Array(28);
      for(let r=0;r<28;r++){
        const [re,im]=by[y][r];
@@ -31,21 +55,29 @@ function digit(x,powers){
          R[c]+=v*re; I[c]+=v*im;
        }
      }
-     for(let u=0;u<(y===0?4:3);u++){
+     for(let u=0;u<(rows===4||y===0?4:3);u++){
        let re=0,im=0;
        for(let c=0;c<28;c++){
          const [cr,ci]=bx[u][c];
          re+=R[c]*cr-I[c]*ci;im+=R[c]*ci+I[c]*cr;
        }
        for(let j=0;j<2;j++)for(let k=0;k<3;k++){
-         const t=18*u+6*y+3*j+k;
-         if(t<57)z[t]+=(j*b?-1:1)*(re*ba[k][a][0]-im*ba[k][a][1]);
+         const t=6*rows*u+6*y+3*j+k;
+         if(t<size)z[t]+=(j*b?-1:1)*(re*ba[k][a][0]-im*ba[k][a][1]);
        }
      }
    }
  }
- // The shared positive normalization factor does not affect argmin.
- const scores=powers.map(row=>row.reduce((s,v,i)=>s+v*z[i],0));
- const rank=Array.from(scores.keys()).sort((a,b)=>scores[a]-scores[b]);
- return {prediction:rank[0],rank,scores};
+ return z;
+}
+// Every model's answer for one 28 x 28 image. The lowest score wins, so the
+// shared positive normalization factor can be left out.
+function readDigit(x){
+ const upright=straighten(x),plain=measure(x,3);
+ const inputs={'Model Gamma':measure(upright,3),'Model Delta':measure(upright,4)};
+ return Object.fromEntries(Object.entries(models).map(([name,powers])=>{
+   const z=inputs[name]||plain;
+   const scores=powers.map(row=>row.reduce((s,v,i)=>s+v*z[i],0));
+   return [name,scores.indexOf(Math.min(...scores))];
+ }));
 }

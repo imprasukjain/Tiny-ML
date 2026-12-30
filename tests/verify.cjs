@@ -1,16 +1,18 @@
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8');
-const {digit,alphaPowers,betaPowers}=new Function(html.slice(html.indexOf('const makePowers='),html.indexOf('const reportData='))+';return {digit,alphaPowers,betaPowers}')();
-const tests=[];
-for(const [ds,total] of [['MNIST',9990],['USPS',2007],['UCI',1797]]){
- for(const [name,powers] of [['Model Alpha',alphaPowers],['Model Beta',betaPowers]])
-   tests.push([ds,name,784,x=>digit(x,powers).prediction,total]);
-}
-for(const [dataset,model,n,fn,total] of tests){
+const {readDigit,models}=new Function(html.slice(html.indexOf('const makePowers='),html.indexOf('const reportData='))+';return {readDigit,models}')();
+for(const [dataset,total] of [['MNIST',9990],['USPS',2007],['UCI',1797],['Pen on paper',11317]]){
  const base='.cache/stress-'+dataset;
- const rows=fs.readFileSync(base+'.raw'),p=fs.readFileSync(base+'-'+model+'.pred');
- if(rows.length!==n*p.length || p.length!==total)throw Error(model+' size mismatch');
- let diff=0;
- for(let i=0;i<p.length;i++)diff+=Number(fn(rows.subarray(i*n,i*n+n))!==p[i]);
- console.log(dataset,model,p.length,'tests',diff,'mismatches');
- if(diff)process.exitCode=1;
+ if(!fs.existsSync(base+'.raw')){console.log(dataset,'skipped, no saved input');continue}
+ const rows=fs.readFileSync(base+'.raw');
+ const saved=Object.fromEntries(Object.keys(models).map(name=>[name,fs.readFileSync(base+'-'+name+'.pred')]));
+ const diff=Object.fromEntries(Object.keys(models).map(name=>[name,0]));
+ if(rows.length!==784*total||Object.values(saved).some(p=>p.length!==total))throw Error(dataset+' size mismatch');
+ for(let i=0;i<total;i++){
+   const found=readDigit(rows.subarray(784*i,784*i+784));
+   for(const name in found)diff[name]+=Number(found[name]!==saved[name][i]);
+ }
+ for(const name in diff){
+   console.log(dataset,name,total,'tests',diff[name],'mismatches');
+   if(diff[name])process.exitCode=1;
+ }
 }
