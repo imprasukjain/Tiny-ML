@@ -168,7 +168,7 @@ footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:6
 <details><summary id="resultsTitle"></summary>
 <h3>Unmodified handwriting</h3>
 <table class="compare" id="cleanTable"></table>
-<h3>Average across 14 changes</h3>
+<h3>After 14 changes to the image, on average</h3>
 <table class="compare" id="changedTable"></table>
 <p>Pen on paper is 11,317 scanned digits from 19 people, after the photo clean-up. No model was fitted to them. MNIST is 9,990 digits, UCI Optical Digits 1,797 and USPS 2,007, resized and centered where needed. <span id="resultsNote"></span></p>
 <p>The ten MNIST samples on this page are excluded from these results. The ten pen samples are included. They were picked by a fixed rule, one from each of ten people, before looking at any prediction. Open Stress tests to compare all five models.</p>
@@ -494,7 +494,7 @@ function compareWith(model){
  $('resultsTitle').textContent='Test results for the original and '+name;
  $('resultsNote').textContent=note;
  const sources=['Pen on paper','MNIST','UCI','USPS'];
- fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['After 14 changes','Pen on paper',false],['MNIST','MNIST',true]]);
+ fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['MNIST','MNIST',true]]);
  fill('cleanTable','Source',sources.map(d=>[d,d,true]));
  fill('changedTable','Source',sources.map(d=>[d,d,false]));
  classify();

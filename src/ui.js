@@ -201,7 +201,7 @@ function compareWith(model){
  $('resultsTitle').textContent='Test results for the original and '+name;
  $('resultsNote').textContent=note;
  const sources=['Pen on paper','MNIST','UCI','USPS'];
- fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['After 14 changes','Pen on paper',false],['MNIST','MNIST',true]]);
+ fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['MNIST','MNIST',true]]);
  fill('cleanTable','Source',sources.map(d=>[d,d,true]));
  fill('changedTable','Source',sources.map(d=>[d,d,false]));
  classify();
