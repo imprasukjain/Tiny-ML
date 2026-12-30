@@ -24,6 +24,8 @@ The [LIBSVM mirror](https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/mult
 
 The same repository has over 800,000 digits cut from documents, sorted automatically and without a record of the writers. A fixed random sample of 80,000 helped to fit Models Gamma and Delta. [documents.py](../search/gamma/documents.py) downloads them.
 
+The ten pen samples in the demo, [pen_samples.raw](../src/pen_samples.raw), come from the manual collection after the photo clean-up.
+
 ## Input preparation
 
 MNIST uses its original grayscale pixels. USPS and UCI images are converted to grayscale, cropped around ink above intensity 25 and bilinearly resized to fit a 20-pixel square. The loader centers the ink by intensity on a black 28 × 28 canvas. See [data.py](../search/data.py).

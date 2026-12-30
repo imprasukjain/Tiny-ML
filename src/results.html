@@ -4,7 +4,7 @@
 <section>
 <div class="row">
 <select aria-label="Handwriting source" id="source">
-<option value="All">All handwriting</option><option>MNIST</option><option>USPS</option><option>UCI</option>
+<option>Pen on paper</option><option>MNIST</option><option>UCI</option><option>USPS</option><option value="All">All handwriting</option>
 </select>
 <select aria-label="Metric" id="metric"></select>
 </div>
@@ -13,10 +13,10 @@
 <div class="row bottom"><p id="definition" class="small"></p><a download="Tiny-ML-stress.csv" id="downloadResults">Download CSV</a></div>
 </section>
 <details><summary>Test methods and limitations</summary>
-<p>We ran 413,820 predictions across two models. The two digit classifiers used 9,990 MNIST images, 2,007 USPS images and 1,797 UCI Optical Digits. We excluded the ten samples on the drawing pad. Model Alpha was fitted on 900 of the UCI digits, so its UCI results are not fully independent.</p>
-<p>All handwriting gives the three sources equal weight for percentages. Error counts are summed. The stress mean gives all 14 distortions equal weight and excludes unmodified inputs.</p>
-<p>Each row changes a fresh copy of the original images. For each change, all models on the same task receive identical inputs. We keep the original labels even when distortion makes an image hard to recognize.</p>
-<p>Inputs are 8-bit grayscale. Shifts and counterclockwise rotations extend edge pixels. Rotation uses bilinear interpolation. Blur uses a Gaussian kernel. Noise is Gaussian with seed 42. Intensities are clipped to 0–255. Center blocking replaces the central 8 × 8 pixels with black.</p>
-<p>Results are precomputed in Python. The live effects on individual examples use a separate noise generator. The downloaded CSV includes exact counts for both models.</p>
+<p>We used 11,317 pen-and-paper digits from 19 people, 9,990 MNIST images, 1,797 UCI Optical Digits and 2,007 USPS images, for <span id="predictionCount"></span> predictions in all. The original and Model Delta have not been run on USPS. We excluded the ten MNIST samples on the drawing pad. Model Alpha was fitted on 900 of the UCI digits, so its UCI results are not fully independent.</p>
+<p>All handwriting covers the sources that every model was run on, and gives them equal weight for percentages. Error counts are summed. The stress mean gives all 14 distortions equal weight and excludes unmodified inputs.</p>
+<p>Each row changes a fresh copy of the original images. For each change, all models receive identical inputs. Model Delta then straightens and centers its copy, which is why shifts hardly affect it. We keep the original labels even when distortion makes an image hard to recognize.</p>
+<p>Inputs are 8-bit grayscale, except that unmodified pen digits keep fractional brightness. Shifts and counterclockwise rotations extend edge pixels. Rotation uses bilinear interpolation. Blur uses a Gaussian kernel. Noise is Gaussian with seed 42. Intensities are clipped to 0–255. Center blocking replaces the central 8 × 8 pixels with black.</p>
+<p>Results are precomputed in Python. The live effects on individual examples use a separate noise generator. The downloaded CSV includes exact counts for every model.</p>
 </details>
 </div>

@@ -13,25 +13,28 @@ const metrics={
   false3:['False 3s','Number of other digits predicted as 3. Lower is better.',r=>+r.false_3,'count']
 };
 const mean=values=>values.reduce((a,b)=>a+b,0)/values.length;
+const names=Object.keys(models);
+const shared=[...new Set(reportData.map(r=>r.dataset))].filter(d=>names.every(m=>reportData.some(r=>r.dataset===d&&r.model===m)));
+$('predictionCount').textContent=reportData.reduce((sum,r)=>sum+Number(r.total),0).toLocaleString('en-US');
 function report(){
  const dataset=$('source').value;
- const rows=reportData.filter(r=>dataset==='All'||r.dataset===dataset);
- const models=[...new Set(rows.map(r=>r.model))];
+ const rows=reportData.filter(r=>dataset==='All'?shared.includes(r.dataset):r.dataset===dataset);
+ const tested=names.filter(m=>rows.some(r=>r.model===m));
  const [,definition,value,unit]=metrics[$('metric').value];
- const first=rows.filter(r=>r.model===models[0]&&r.condition==='Original');
+ const first=rows.filter(r=>r.model===tested[0]&&r.condition==='Original');
  const total=first.reduce((sum,r)=>sum+Number(r.total),0);
  const threes=first.reduce((sum,r)=>sum+Number(r.threes),0);
  const suffix=dataset==='All'?(unit?' · Counts summed across sources':' · Equal weight per source'):'';
  $('benchNote').textContent=total.toLocaleString('en-US')+' images per model'+' · '+threes.toLocaleString('en-US')+' threes'+suffix;
  $('definition').textContent=definition;
  $('reportHead').replaceChildren();
- for(const name of ['Input',...models]){
+ for(const name of ['Input',...tested]){
    const th=document.createElement('th');
-   th.scope='col';th.textContent=name;
+   th.scope='col';th.textContent=name.replace('Model ','');
    $('reportHead').append(th);
  }
  $('report').replaceChildren();
- const table=conditions.map(condition=>models.map(model=>{
+ const table=conditions.map(condition=>tested.map(model=>{
     const group=rows.filter(r=>r.model===model&&r.condition===condition).map(value);
     return unit?group.reduce((a,b)=>a+b,0):mean(group);
  }));
@@ -48,7 +51,7 @@ function report(){
    return tr;
  }
  addRow('Unmodified',table[0]);
- if(!unit)addRow('Stress mean',models.map((_,i)=>mean(table.slice(1).map(row=>row[i])))).className='stressMean';
+ if(!unit)addRow('Stress mean',tested.map((_,i)=>mean(table.slice(1).map(row=>row[i])))).className='stressMean';
  for(let i=1;i<conditions.length;i++)addRow(conditions[i],table[i]);
 }
 $('metric').replaceChildren(...Object.entries(metrics).map(([key,[text]])=>new Option(text,key)));
@@ -107,7 +110,7 @@ function distort(x,n,key){
 const ink=$('ink'),pen=ink.getContext('2d',{willReadFrequently:true});
 const thumb=document.createElement('canvas');thumb.width=thumb.height=28;
 const mini=thumb.getContext('2d',{willReadFrequently:true});
-let sample=-1,strokes=[],active=null,refresh=0;
+let sample=null,strokes=[],active=null,refresh=0;  // sample is [set, digit]
 function normalized(){
  const a=pen.getImageData(0,0,420,420).data;
  let x0=420,y0=420,x1=0,y1=0,sx=0,sy=0,mass=0;
@@ -124,22 +127,29 @@ function normalized(){
  const data=mini.getImageData(0,0,28,28).data;
  return Uint8Array.from({length:784},(_,i)=>data[4*i+3]);
 }
-function samplePixels(){return Uint8Array.from(atob(examples[sample]),c=>c.charCodeAt(0))}
+function samplePixels(){return Uint8Array.from(atob(examples[sample[0]][sample[1]]),c=>c.charCodeAt(0))}
 function classify(){
  refresh=0;
- const x=sample>=0?samplePixels():normalized();
+ const x=sample?samplePixels():normalized();
  const input=distort(x,28,$('digitEffect').value);
  paint('digitInput',input,a=>[a,a,a]);
+ paint('uprightInput',straighten(input),a=>[a,a,a]);
  const valid=x.some(v=>v);
- $('alphaGuess').textContent=valid?digit(input,alphaPowers).prediction:'—';
- $('betaGuess').textContent=valid?digit(input,betaPowers).prediction:'—';
+ const found=valid?readDigit(input):{};
+ for(const name of names){
+   const out=$(name.replace('Model ','').toLowerCase()+'Guess');
+   out.textContent=valid?found[name]:'—';
+   out.parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
+ }
+ const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
  $('comparison').textContent=!valid?'Draw a digit or choose a sample.':
-   (sample>=0?'MNIST label '+sample+'. ':'')+
-   ($('digitEffect').value==='0'?'Choose an effect to change the input for both models.':
-    'Before the effect, Model Alpha predicted '+digit(x,alphaPowers).prediction+' and Model Beta predicted '+digit(x,betaPowers).prediction+'.');
+   (sample?'The right answer is '+sample[1]+'. ':'')+
+   (before?'Before the effect: '+names.map(name=>name.replace('Model ','')+' '+before[name]).join(', ')+'.':
+    'Choose a test input above to change the image for every model.');
  $('undo').disabled=!strokes.length;
- $('sourceLabel').textContent=sample>=0?'MNIST sample · draw to replace':valid?'Your handwriting':'Draw here';
- [...$('examples').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===sample));
+ $('sourceLabel').textContent=sample?sample[0]+' sample · draw to replace':valid?'Your handwriting':'Draw here';
+ document.querySelectorAll('.examples').forEach(row=>[...row.children].forEach((el,i)=>
+   el.setAttribute('aria-pressed',!!sample&&row.dataset.set===sample[0]&&i===sample[1])));
 }
 function drawStroke(a,b){
  pen.strokeStyle='#5036c4';pen.lineWidth=33;pen.lineCap='round';pen.lineJoin='round';
@@ -147,7 +157,7 @@ function drawStroke(a,b){
 }
 function chooseDigit(n){
  sample=n;active=null;strokes=[];pen.clearRect(0,0,420,420);
- if(n>=0){
+ if(n){
    const pixels=samplePixels(),img=mini.createImageData(28,28);
    pixels.forEach((a,i)=>img.data.set([80,54,196,a],i*4));
    mini.putImageData(img,0,0);pen.imageSmoothingEnabled=true;pen.drawImage(thumb,0,0,420,420);
@@ -160,7 +170,7 @@ function point(e){
 }
 ink.onpointerdown=e=>{
  if(active!==null)return;
- if(sample>=0)chooseDigit(-1);
+ if(sample)chooseDigit(null);
  active=e.pointerId;ink.setPointerCapture(active);
  const p=point(e);strokes.push([p]);drawStroke(p,p);
 };
@@ -173,14 +183,22 @@ ink.onpointermove=e=>{
 ink.onpointerup=ink.onpointercancel=ink.onlostpointercapture=e=>{
  if(active===e.pointerId){active=null;classify()}
 };
-$('clear').onclick=()=>chooseDigit(-1);
+$('clear').onclick=()=>chooseDigit(null);
 $('undo').onclick=()=>{
  active=null;strokes.pop();pen.clearRect(0,0,420,420);
  strokes.forEach(s=>s.forEach((p,i)=>drawStroke(s[Math.max(i-1,0)],p)));classify();
 };
 $('digitEffect').onchange=classify;
-$('next').onclick=()=>chooseDigit((sample+1)%10);
-for(let i=0;i<10;i++){
- const el=document.createElement('button');el.textContent=i;el.onclick=()=>chooseDigit(i);$('examples').append(el);
-}
-chooseDigit(8);
+const sets=Object.keys(examples);
+$('next').onclick=()=>{
+ const n=sample?sets.indexOf(sample[0])*10+sample[1]+1:0;
+ chooseDigit([sets[Math.floor(n/10)%sets.length],n%10]);
+};
+document.querySelectorAll('.examples').forEach(row=>{
+ for(let i=0;i<10;i++){
+   const el=document.createElement('button');
+   el.textContent=i;el.setAttribute('aria-label',row.dataset.set+' sample '+i);
+   el.onclick=()=>chooseDigit([row.dataset.set,i]);row.append(el);
+ }
+});
+chooseDigit(['Pen on paper',9]);

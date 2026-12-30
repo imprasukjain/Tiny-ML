@@ -14,13 +14,13 @@ Digits are [cleaned up](photo/README.md), and straightened for every model excep
 
 [Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
-![The same handwritten 8 on the drawing pad produces an 8 from Model Alpha and a 9 from Model Beta.](docs/demo.png)
+![A slanted handwritten 9 in the demo. The original and Model Beta read it as an 8. Model Alpha and Model Delta read it as a 9.](docs/demo.png)
 
 ## Try it
 
-Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or select an MNIST sample. The purple and green panels show each prediction for the same pixels. Try shifting the input four pixels to the right. Open **Stress tests** to see how often predictions change across thousands of images. The demo and the Arduino sketch run Alpha and Beta.
+Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or pick a sample, and see how the original, Beta, Alpha and Delta read it. Try shifting the input four pixels to the right. Open **Stress tests** to compare the four across thousands of images.
 
-The opening sample is a real disagreement. Both models also read the sample 3 as an 8. These ten examples are excluded from the comparison below.
+The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them and Delta nine. On the ten MNIST samples it's the other way round: the original reads nine and Delta eight.
 
 ## What fits in 57 bytes?
 
@@ -30,7 +30,7 @@ The opening sample is a real disagreement. Both models also read the sample 3 as
 | One Python classifier | 154 B | The string, NumPy import and prediction expression |
 | Model Delta | 189 B | The same, with 96 characters and 96 measurements |
 | One grayscale image | 784 B | 28 × 28 unsigned bytes |
-| Uno R3 program | 7,608 B | Both models, feature extraction, serial input and one demo image |
+| Uno R3 program | 9,448 B | Alpha, Beta and Delta, straightening, feature extraction, serial input and one demo image |
 
 The Python count excludes the interpreter, NumPy, input preparation and working memory. Each [model file](models/) uses LF line endings with no final newline. To run Model Alpha from the project root with 64-bit NumPy, try the sample 8.
 
@@ -79,9 +79,21 @@ What differs is mostly the training data. The original gets 30% of these 9s and 
 
 \* Model Alpha was fitted on the first 900 of these UCI digits, so its UCI score and mean are not fully independent. On the other 897 it scores 88.07% and Beta 85.62%.
 
-Each source gets one third of the weight. The stress columns average 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a transformation obscured the digit. The [90 rows](results/stress.csv) cover 413,820 predictions.
+Each source gets one third of the weight. The stress columns average the 14 changes described below.
 
 Here Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean MNIST threes, Alpha predicted 8 on 23 images and Beta did so on 14. These are repeatedly used benchmarks. Accuracy on a new device, writer population or camera feed remains an open question. Supply centered, bright ink on black. The classifiers always choose a digit, even for an unrelated input.
+
+### Stress tests
+
+Accuracy averaged over 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a change obscured the digit.
+
+| Source | Images | Original | Beta | Alpha | Delta |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pen on paper | 11,317 | 67.55% | 69.86% | 72.99% | **81.48%** |
+| MNIST, excluding demos | 9,990 | **80.48%** | 76.43% | 76.92% | 79.33% |
+| UCI Optical Digits | 1,797 | 57.72% | 68.90% | 69.77% | **73.22%** |
+
+Straightening also centers the digit, so shifts hardly affect Delta. It does worse than the others when the center is blocked, and heavy blur defeats all four. The original and Delta have not been run on USPS. The [210 rows](results/stress.csv) cover 1,446,450 predictions.
 
 ## Reproduce the experiment
 
@@ -90,28 +102,27 @@ Use a 64-bit Linux environment with Python 3.12 and GNU gzip. The browser demo r
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r photo/requirements.txt
 python search/download.py
 OPENBLAS_NUM_THREADS=1 python tests/benchmark.py --verify
 python tests/exact.py
 python build.py
 ```
 
-The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark writes results/stress.csv and caches clean inputs and predictions in .cache. The exact check runs both 154-byte expressions on the complete test sets and compares the shared subset to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
+The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark downloads the pen digits, writes results/stress.csv and caches clean inputs and predictions in .cache. If the USPS files are missing, it keeps the saved USPS rows. The exact check runs the four literal programs on every cached input and compares them to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
 
-With Node.js and g++ installed, check the website and desktop C++ implementations against the saved Python predictions.
+With Node.js and g++ installed, check the website and the Arduino code, built for the desktop, against the saved Python predictions.
 
 ```sh
 node tests/verify.cjs
 (cd arduino && python verify.py)
 ```
 
-Both implementations matched all 27,588 clean predictions in this run. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.3.5, SciPy 1.17, Pillow 13 and Node 24.
+On 23,104 digits, the website matched every prediction of all four models. The Arduino code matched every prediction of Alpha and Beta, and all but 5 of Delta's, because it straightens into whole bytes. An earlier run also matched Alpha and Beta on USPS. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.5.3, SciPy 1.18.1, Pillow 13, OpenCV 5 and Node 22.
 
-The pen-and-paper test and the photo reader also need OpenCV.
+The pen-and-paper comparison, the photo reader and the architecture page have their own checks.
 
 ```sh
-python -m pip install -r photo/requirements.txt
 python tests/handwriting.py
 python photo/test_photo.py
 python docs/explained.py
@@ -119,7 +130,7 @@ python docs/explained.py
 
 ## Arduino
 
-The [sketch](arduino/PixelDigits/) computes only the required Fourier terms, shares features between the two classifiers and accepts 784-byte frames over serial. On a **simulated** 16 MHz ATmega328P, both predictions together averaged 239 ms across the ten samples. Static SRAM was 1,280 bytes and the maximum observed stack depth was 194 bytes. Capture, resizing and serial transfer are outside that timing. No physical-board or power measurements have been made.
+The [sketch](arduino/PixelDigits/) runs Alpha, Beta and Delta. It computes only the required Fourier terms, straightens the digit in place for Delta and accepts 784-byte frames over serial. On a **simulated** 16 MHz ATmega328P, Alpha and Beta together averaged 235 ms across the ten samples, and Delta 355 ms with straightening. Static SRAM was 1,484 bytes and the maximum observed stack depth was 193 bytes, of 2,048 in all. Capture, resizing and serial transfer are outside that timing. No physical-board or power measurements have been made.
 
 [Setup, memory accounting and limitations](arduino/README.md) · [Simulator output](arduino/simulation.txt)
 
@@ -128,3 +139,7 @@ The [sketch](arduino/PixelDigits/) computes only the required Fourier terms, sha
 The program and its original weights are by Miles Cranmer, who [posted it on 27 December 2026](https://x.com/MilesCranmer/status/2137236204248764563). The [starting expression](search/original.py) is his. It has also circulated as a 128-byte example with imports preloaded. The contributions here are the alternative weight strings, evaluation across four sources of handwriting, the photo clean-up and straightening, browser implementation and Arduino port.
 
 Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. Models Gamma and Delta came from a [new search on real handwriting](search/gamma/README.md), made with Claude. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
+
+## License
+
+The code here is under the [MIT license](LICENSE). That can't cover what isn't ours: Miles Cranmer's program and string, which every model builds on, and the datasets. The MNIST digits in the demo, the sketch and the sample note keep [their own terms](data/README.md).

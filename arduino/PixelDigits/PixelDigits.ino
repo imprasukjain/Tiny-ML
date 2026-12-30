@@ -8,10 +8,16 @@ static void classify() {
   digits::extract(frame);
   const uint8_t a = digits::predict(alpha);
   const uint8_t b = digits::predict(beta);
-  const uint32_t elapsed = micros() - start;
+  const uint32_t middle = micros();
+  digits::straighten(frame);  // changes the frame, so Delta goes last
+  digits::extract(frame,4);
+  const uint8_t d = digits::predict(delta,96);
+  const uint32_t end = micros();
   Serial.print(F("Alpha=")); Serial.print(a);
   Serial.print(F(" Beta=")); Serial.print(b);
-  Serial.print(F(" us=")); Serial.println(elapsed);
+  Serial.print(F(" us=")); Serial.print(middle - start);
+  Serial.print(F(" Delta=")); Serial.print(d);
+  Serial.print(F(" us=")); Serial.println(end - middle);
 }
 
 void setup() {

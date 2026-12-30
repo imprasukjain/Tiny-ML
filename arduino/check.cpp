@@ -6,5 +6,8 @@ int main() {
     digits::extract(frame);
     putchar(digits::predict(alpha));
     putchar(digits::predict(beta));
+    digits::straighten(frame);
+    digits::extract(frame,4);
+    putchar(digits::predict(delta,96));
   }
 }

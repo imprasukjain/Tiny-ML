@@ -103,4 +103,4 @@ The classifier expects what MNIST gives it: one digit, bright on black, about 20
 
 ## On a microcontroller
 
-A full transform of 3 × 2 × 28 × 54 numbers would not fit in 2 KB of memory, and isn't needed. The [Arduino version](../arduino/README.md) adds each pixel's contribution to the needed sums while it walks over the picture, and stores the computed weights in flash.
+A full transform of 3 × 2 × 28 × 54 numbers would not fit in 2 KB of memory, and isn't needed. The [Arduino version](../arduino/README.md) adds each pixel's contribution to the needed sums while it walks over the picture, and computes the weights from the strings as it goes. For Delta it first straightens the digit inside the same 784 bytes.

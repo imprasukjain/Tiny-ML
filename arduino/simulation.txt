@@ -1,14 +1,14 @@
-Loaded 7586 .text at address 0x0
+Loaded 9426 .text at address 0x0
 Loaded 22 .data
-Alpha=8 Beta=9 us=252972
-Alpha=0 Beta=0 us=252764
-Alpha=1 Beta=1 us=201044
-Alpha=2 Beta=2 us=243124
-Alpha=8 Beta=8 us=260984
-Alpha=4 Beta=4 us=226776
-Alpha=5 Beta=5 us=246472
-Alpha=6 Beta=6 us=248816
-Alpha=7 Beta=7 us=225120
-Alpha=8 Beta=9 us=252972
-Alpha=9 Beta=9 us=230776
-Max observed stack depth 194 bytes
+Alpha=8 Beta=9 us=248224 Delta=8 us=369076
+Alpha=0 Beta=0 us=247648 Delta=0 us=379336
+Alpha=1 Beta=1 us=197660 Delta=1 us=285880
+Alpha=2 Beta=2 us=238632 Delta=2 us=369276
+Alpha=8 Beta=8 us=255980 Delta=3 us=395320
+Alpha=4 Beta=4 us=222848 Delta=4 us=340976
+Alpha=5 Beta=5 us=242124 Delta=5 us=363908
+Alpha=6 Beta=6 us=243980 Delta=0 us=382140
+Alpha=7 Beta=7 us=221236 Delta=7 us=331620
+Alpha=8 Beta=9 us=248232 Delta=8 us=369068
+Alpha=9 Beta=9 us=226660 Delta=1 us=336104
+Max observed stack depth 193 bytes
