@@ -40,7 +40,7 @@ if __name__ == '__main__':
         f = measure(x)
         for name in MODELS:
             reader = Reader(name)
-            p = (f['delta' if name == 'delta' else 'gamma'] @ reader.weights.T).argmin(1)
+            p = (f[name if name in ('delta', 'epsilon') else 'gamma'] @ reader.weights.T).argmin(1)
             for i in range(0, len(x), 97):                           # the real program agrees with the batch
                 assert reader.digit(x[i]) == p[i]
             groups = [('all', '', y >= 0)]

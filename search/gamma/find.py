@@ -1,8 +1,10 @@
-"""The search behind Models Gamma and Delta. Run from the repository root.
+"""The search behind Models Gamma, Delta and Epsilon. Run from the repository root.
 
     python search/gamma/digits.py                             # once
     python search/gamma/find.py check                           # re-score the archived strings
     python search/gamma/find.py run --model gamma --minutes 20  # search from nothing
+
+Model Epsilon uses the same search on other data. Build that first with search/epsilon/collect.py.
 """
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -20,6 +22,7 @@ from scipy.optimize import minimize
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SHARE = {'documents': .55, 'pen': .30, 'mnist': .15}
+SHARE_EPSILON = {'documents': .43, 'pen': .26, 'mnist': .145, 'tilted': .045, 'footed': .065, 'threes': .055}
 CHARS = np.array([c for c in range(32, 127) if chr(c) not in '"\\'])
 TABLE = ((CHARS.astype(np.int64)[:, None] ** np.arange(11, 21)) / 2.**63).astype(np.float32)
 CENTERED = TABLE - TABLE.mean(1, keepdims=True)      # the same amount added to all ten scores changes nothing
@@ -43,10 +46,12 @@ def ramp(scores, y):
 class Task:
     """All fitting digits. Each is scaled to a similar length, which never changes its answer."""
     def __init__(self, model):
-        z = np.load(ROOT / 'data/gamma.npz')
-        x = np.concatenate([z[f'{n}_{model}'] for n in SHARE])
-        self.y = np.concatenate([z[f'{n}_y'] for n in SHARE])
-        self.w = np.concatenate([np.full(len(z[f'{n}_y']), s / len(z[f'{n}_y'])) for n, s in SHARE.items()])
+        z = np.load(ROOT / f"data/{'epsilon' if model == 'epsilon' else 'gamma'}.npz")
+        share = SHARE_EPSILON if model == 'epsilon' else SHARE
+        x = np.concatenate([z[f'{n}_{model}'] for n in share])
+        self.y = np.concatenate([z[f'{n}_y'] for n in share])
+        self.w = np.concatenate([np.full(len(z[f'{n}_y']), s / len(z[f'{n}_y'])) for n, s in share.items()])
+        self.w /= self.w.sum()
         x = x / (np.linalg.norm(x / x.std(0), axis=1, keepdims=True) + 1e-9)
         self.x = (x / np.sqrt((x ** 2).sum() / len(x))).astype(np.float32)
         self.len = x.shape[1]
@@ -154,11 +159,15 @@ def polish(task, anneal, choice, seconds, rng, hot):
     return best if lowest <= task.loss(now)[0] else now
 
 def archived(model):
-    with open(HERE / 'strings.csv') as f:
+    with open(HERE.parent / ('epsilon' if model == 'epsilon' else 'gamma') / 'strings.csv') as f:
         return [(r['name'], bytes.fromhex(r['string_hex']).decode()) for r in csv.DictReader(f) if r['name'].startswith(model)]
 
 def check():
-    for model in ('gamma', 'delta'):
+    for model in ('gamma', 'delta', 'epsilon'):
+        data = ROOT / f"data/{'epsilon' if model == 'epsilon' else 'gamma'}.npz"
+        if not data.exists():
+            print(f'Model {model.title()} skipped, {data.name} has not been built')
+            continue
         task = Task(model)
         scores = sorted((*task.loss(choices(s)), name, s) for name, s in archived(model))
         for loss, right, name, s in scores[:4]:
@@ -201,7 +210,7 @@ def run(model, minutes, seed):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('command', choices=['check', 'run'])
-    p.add_argument('--model', choices=['gamma', 'delta'], default='gamma')
+    p.add_argument('--model', choices=['gamma', 'delta', 'epsilon'], default='gamma')
     p.add_argument('--minutes', type=float, default=20)
     p.add_argument('--seed', type=int, default=1)
     a = p.parse_args()

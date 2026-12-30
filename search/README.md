@@ -1,6 +1,6 @@
 # How Model Beta was selected
 
-This page covers Model Beta. Model Alpha came from a different search, described in [alpha/README.md](alpha/README.md). Models Gamma and Delta came later, from a [third one](gamma/README.md).
+This page covers Model Beta. Model Alpha came from a different search, described in [alpha/README.md](alpha/README.md). Models Gamma and Delta came later, from a [third one](gamma/README.md), and Model Epsilon from the same search on [more kinds of digits](epsilon/README.md).
 
 The starting expression is [original.py](original.py). The search changes only the 57 ASCII bytes between quotes. It tries printable characters that need no escaping in the byte literal, using randomized coordinate descent with a clipped multiclass margin loss. It normalizes features by a positive scalar per image during search.
 

@@ -151,6 +151,8 @@ function classify(){
 // The screen compares the original with one other model at a time.
 const short=name=>name.replace('Model ','');
 const about={
+ 'Model Epsilon':['213 bytes',true,'Epsilon uses the same math as the original, but its string has 120 characters where the original has 57. That makes it 213 bytes of Python. It was fitted like Delta, plus 1s with a foot, slanted 3s and tilted digits, which people often draw on a screen.',
+   'Only Alpha and Beta have been run on USPS. Delta does slightly better on pen and paper, and the original on MNIST.'],
  'Model Delta':['189 bytes',true,'Delta uses the same math as the original, but its string has 96 characters where the original has 57. That makes it 189 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
    'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
  'Model Gamma':['154 bytes',true,'Gamma is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
@@ -160,7 +162,7 @@ const about={
  'Model Beta':['154 bytes',false,'Beta is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was fitted on the MNIST, USPS and UCI training digits.',
    'The original has not been run on USPS.']
 };
-let other='Model Delta',set=Object.keys(examples)[0];
+let other='Model Epsilon',set=Object.keys(examples)[0];
 function press(id,value){
  [...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===value));
 }

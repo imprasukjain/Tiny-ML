@@ -12,7 +12,7 @@ examples={'Pen on paper':[b64(pen[i*784:(i+1)*784]) for i in range(10)],
           'MNIST':[b64(raw[i*784:(i+1)*784]) for i in map(labels.index,range(10))]}
 conditions=list(dict.fromkeys(row['condition'] for row in rows))
 assert len(conditions)==15 and len(rows)%15==0
-models=['Original','Model Beta','Model Alpha','Model Gamma','Model Delta']
+models=['Original','Model Beta','Model Alpha','Model Gamma','Model Delta','Model Epsilon']
 def seed(path,size=57):
     code=Path(path).read_bytes()
     key=code.split(b'"')[1]
@@ -26,7 +26,7 @@ for dataset in sources:
 options=''.join(f'<option value="{i}">{name if i else "No change"}</option>' for i,name in enumerate(conditions))
 parts=dict(DIGITS=src('digits.html'),RESULTS=src('results.html'),CSS=src('styles.css'),JS=src('digit.js')+src('ui.js'),
     ORIGINAL=seed('search/original.py'),ALPHA=seed('models/alpha.py'),BETA=seed('models/beta.py'),GAMMA=seed('models/gamma.py'),
-    DELTA=seed('models/delta.py',96),
+    DELTA=seed('models/delta.py',96),EPSILON=seed('models/epsilon.py',120),
     OPTIONS=options,REPORT=json.dumps(rows),EXAMPLES=json.dumps(examples))
 html=src('template.html')
 for k,v in parts.items():html=html.replace('@'+k+'@',v)

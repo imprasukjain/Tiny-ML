@@ -20,7 +20,7 @@ from pen import scans
 from straighten import straighten
 
 def measure(x):
-    """The 57 and the 96 numbers that the two programs compute, for a batch of 28 x 28 pictures."""
+    """The 57, 96 and 120 numbers behind Models Gamma, Delta and Epsilon, for a batch of 28 x 28 pictures."""
     short, long = [], []
     for i in range(0, len(x), 160):
         a = np.asarray(x[i:i + 160], float)
@@ -28,8 +28,9 @@ def measure(x):
         dd = np.stack(np.gradient(d, axis=(1, 2, 3)), 1)
         f = np.fft.irfftn(a[:, None, None] * dd, axes=(1, 2, 3, 4)).transpose(0, 4, 3, 2, 1)
         short.append(f[:, :4, :3].reshape(len(a), -1)[:, :57])
-        long.append(f[:, :4, :4].reshape(len(a), -1))
-    return {'gamma': np.concatenate(short), 'delta': np.concatenate(long)}
+        long.append(f[:, :5, :4].reshape(len(a), -1))
+    long = np.concatenate(long)
+    return {'gamma': np.concatenate(short), 'delta': long[:, :96], 'epsilon': long}
 
 def tidy(picture):
     found = find_digits(picture, single=True)
@@ -55,8 +56,9 @@ def main():
                 ('mnist', redraw, list(x[:25000]), y[:25000])):
             pictures, labels = np.array(pool.map(make, items, 64)), np.array(labels)
             keep = pictures.max((1, 2)) > 0
-            for model, f in measure(pictures[keep]).items():
-                out[f'{name}_{model}'] = f.astype(np.float32)
+            numbers = measure(pictures[keep])
+            for model in ('gamma', 'delta'):
+                out[f'{name}_{model}'] = numbers[model].astype(np.float32)
             out[f'{name}_y'] = labels[keep]
             print(f'{name:10s} {keep.sum():6d} digits, {SHARE[name]:.0%} of the score', flush=True)
     np.savez(root / 'gamma.npz', **out)

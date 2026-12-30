@@ -34,7 +34,7 @@ def test_batch_formula_matches_the_program():
             assert reader.digit(x) == reader.scores(x).argmin()
 
 def test_sample_note():
-    for model, wrong in (('gamma', 0), ('delta', 0), ('alpha', 1), ('original', 1)):
+    for model, wrong in (('gamma', 0), ('delta', 0), ('epsilon', 0), ('alpha', 1), ('original', 1)):
         found = read(load(ROOT / 'photo/note.png'), model)
         assert len(found) == 8 and sum(a != b for a, b in zip(found, [2, 9, 1, 2, 2, 0, 2, 6])) <= wrong, (model, found)
 
