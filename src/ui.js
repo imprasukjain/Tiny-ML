@@ -132,24 +132,86 @@ function classify(){
  refresh=0;
  const x=sample?samplePixels():normalized();
  const input=distort(x,28,$('digitEffect').value);
+ const valid=x.some(v=>v),found=valid?readDigit(input):{};
+ const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
  paint('digitInput',input,a=>[a,a,a]);
  paint('uprightInput',straighten(input),a=>[a,a,a]);
- const valid=x.some(v=>v);
- const found=valid?readDigit(input):{};
- for(const name of names){
-   const out=$(name.replace('Model ','').toLowerCase()+'Guess');
-   out.textContent=valid?found[name]:'—';
-   out.parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
+ for(const [id,name] of [['originalGuess','Original'],['otherGuess',other]]){
+   $(id).textContent=valid?found[name]:'—';
+   $(id).parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
  }
- const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
- $('comparison').textContent=!valid?'Draw a digit or choose a sample.':
+ $('comparison').textContent=!valid?'Draw a digit or pick a sample.':
    (sample?'The right answer is '+sample[1]+'. ':'')+
-   (before?'Before the effect: '+names.map(name=>name.replace('Model ','')+' '+before[name]).join(', ')+'.':
-    'Choose a test input above to change the image for every model.');
+   (before?'Before the change: Original '+before.Original+', '+short(other)+' '+before[other]+'.':'');
  $('undo').disabled=!strokes.length;
  $('sourceLabel').textContent=sample?sample[0]+' sample · draw to replace':valid?'Your handwriting':'Draw here';
- document.querySelectorAll('.examples').forEach(row=>[...row.children].forEach((el,i)=>
-   el.setAttribute('aria-pressed',!!sample&&row.dataset.set===sample[0]&&i===sample[1])));
+ press('sets',set);
+ [...$('examples').children].forEach((el,i)=>el.setAttribute('aria-pressed',!!sample&&i===sample[1]));
+}
+// The screen compares the original with one other model at a time.
+const short=name=>name.replace('Model ','');
+const about={
+ 'Model Delta':['189 bytes',true,'Delta uses the same math as the original, but its string has 96 characters where the original has 57. That makes it 189 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
+   'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
+ 'Model Gamma':['154 bytes',true,'Gamma is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
+   'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
+ 'Model Alpha':['154 bytes',false,'Alpha is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was fitted on MNIST, tilted MNIST, pen digits from ten people and some UCI digits.',
+   'The original has not been run on USPS. Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07%.'],
+ 'Model Beta':['154 bytes',false,'Beta is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was fitted on the MNIST, USPS and UCI training digits.',
+   'The original has not been run on USPS.']
+};
+let other='Model Delta',set=Object.keys(examples)[0];
+function press(id,value){
+ [...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===value));
+}
+function score(model,dataset,clean){
+ const rows=reportData.filter(r=>r.model===model&&r.dataset===dataset&&(r.condition==='Original')===clean);
+ return rows.length?mean(rows.map(r=>100*r.correct/r.total)):null;
+}
+function fill(id,head,lines){
+ const table=$(id);
+ table.replaceChildren();
+ const top=table.createTHead().insertRow(),body=table.createTBody();
+ for(const [text,color] of [[head,''],['Original','original'],[short(other),short(other).toLowerCase()]]){
+   const th=document.createElement('th');th.scope='col';th.textContent=text;th.className=color;top.append(th);
+ }
+ for(const [label,dataset,clean] of lines){
+   const values=['Original',other].map(model=>score(model,dataset,clean));
+   if(values.every(v=>v===null))continue;
+   const tr=body.insertRow();tr.insertCell().textContent=label;
+   for(const v of values){
+     const td=tr.insertCell();
+     td.textContent=v===null?'–':v.toFixed(2)+'%';
+     if(!values.includes(null)&&v===Math.max(...values))td.className='best';
+   }
+ }
+}
+function compareWith(model){
+ other=model;
+ const [size,upright,text,note]=about[model],name=short(model);
+ press('picker',model);
+ $('otherCard').className=name.toLowerCase();
+ $('otherName').textContent=name;$('otherSize').textContent=size;
+ $('uprightFigure').hidden=!upright;
+ $('inputLabel').textContent=upright?'What the original sees':'What both see';
+ $('uprightLabel').textContent='What '+name+' sees';
+ document.querySelectorAll('.upright').forEach(el=>el.hidden=!upright);
+ $('aboutTitle').textContent='How does '+name+' work?';
+ $('aboutModel').textContent=text;
+ $('resultsTitle').textContent='Test results for the original and '+name;
+ $('resultsNote').textContent=note;
+ const sources=['Pen on paper','MNIST','UCI','USPS'];
+ fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['After 14 changes','Pen on paper',false],['MNIST','MNIST',true]]);
+ fill('cleanTable','Source',sources.map(d=>[d,d,true]));
+ fill('changedTable','Source',sources.map(d=>[d,d,false]));
+ classify();
+}
+function segment(id,values,label,act){
+ $(id).replaceChildren(...values.map(value=>{
+   const b=document.createElement('button');
+   b.dataset.value=value;b.textContent=label(value);b.onclick=()=>act(value);
+   return b;
+ }));
 }
 function drawStroke(a,b){
  pen.strokeStyle='#5036c4';pen.lineWidth=33;pen.lineCap='round';pen.lineJoin='round';
@@ -189,16 +251,15 @@ $('undo').onclick=()=>{
  strokes.forEach(s=>s.forEach((p,i)=>drawStroke(s[Math.max(i-1,0)],p)));classify();
 };
 $('digitEffect').onchange=classify;
-const sets=Object.keys(examples);
-$('next').onclick=()=>{
- const n=sample?sets.indexOf(sample[0])*10+sample[1]+1:0;
- chooseDigit([sets[Math.floor(n/10)%sets.length],n%10]);
-};
-document.querySelectorAll('.examples').forEach(row=>{
- for(let i=0;i<10;i++){
-   const el=document.createElement('button');
-   el.textContent=i;el.setAttribute('aria-label',row.dataset.set+' sample '+i);
-   el.onclick=()=>chooseDigit([row.dataset.set,i]);row.append(el);
- }
+segment('picker',Object.keys(about),short,compareWith);
+segment('sets',Object.keys(examples),name=>name,name=>{
+ set=name;
+ if(sample)chooseDigit([set,sample[1]]);else classify();
 });
-chooseDigit(['Pen on paper',9]);
+$('next').onclick=()=>chooseDigit([set,sample?(sample[1]+1)%10:0]);
+for(let i=0;i<10;i++){
+ const el=document.createElement('button');el.textContent=i;
+ el.setAttribute('aria-label','Sample '+i);el.onclick=()=>chooseDigit([set,i]);$('examples').append(el);
+}
+chooseDigit([set,9]);
+compareWith(other);

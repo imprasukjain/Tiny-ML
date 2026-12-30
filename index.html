@@ -44,21 +44,24 @@ details p{margin-top:12px}
 @media(max-width:880px){section{padding:16px}.board{gap:14px}.output{gap:15px}main,header{padding:0 10px}}
 @media(max-width:700px){.board{grid-template-columns:1fr}main,header{max-width:490px}header{height:62px}h1{margin-top:22px}.board{margin-top:18px}.intro{font-size:14px}.output{gap:18px}}
 [hidden]{display:none!important}
-#tabs{display:flex;gap:4px;background:#eae9f2;border-radius:14px;margin-top:22px;padding:4px;width:fit-content}
-#tabs button{min-height:40px;border:none;border-radius:10px;background:none;color:#59596b;padding:0 21px}
-#tabs [aria-pressed=true]{background:white;color:#5739c9;box-shadow:0 1px 4px #10054612}
+.seg{display:flex;gap:4px;background:#eae9f2;border-radius:14px;padding:4px;width:fit-content}
+.seg button{min-height:40px;border:none;border-radius:10px;background:none;color:#59596b;padding:0 21px}
+.seg [aria-pressed=true]{background:white;color:#5739c9;box-shadow:0 1px 4px #10054612}
+#tabs{margin-top:22px}
+.compareWith{display:grid;gap:10px}
+#picker{width:100%}
+#picker button{flex:1;padding:0 4px}
+.samples{margin:12px 0 9px}
+#sets button{min-height:32px;padding:0 12px;font-size:13px}
 h1{margin-top:23px}
 button:disabled{opacity:.45;cursor:default}
 #pad{position:relative;background-color:#f8f7ff;background-image:radial-gradient(#d3cfea 1px, transparent 1px);background-size:calc(100% / 20) calc(100% / 20);border:1px solid #dedaf2;border-radius:16px;overflow:hidden;margin:9px 0;aspect-ratio:1}
 #ink{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
 #sourceLabel{position:absolute;bottom:10px;left:12px;padding:3px 7px;background:#f8f7ffdf;color:#605b80;font-size:12px;border-radius:5px;pointer-events:none}
-.examples+.row{margin-top:14px;min-height:32px}
-.examples{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.examples button{padding:0;min-width:0;min-height:40px;border-radius:8px}
-.examples [aria-pressed=true]{background:#6042d6;color:white;border-color:#6042d6}
-.predictions{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center}
-.predictions>div{grid-column:span 2;min-width:0}
-.predictions .gamma,.predictions .delta{grid-column:span 3}
+#examples{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+#examples button{padding:0;min-width:0;min-height:40px;border-radius:8px}
+#examples [aria-pressed=true]{background:#6042d6;color:white;border-color:#6042d6}
+.predictions{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
 .predictions>div{padding:12px 4px 10px;border-radius:16px;border:2px solid transparent}
 .predictions .wrong{border-color:#d9544d}
 .predictions .wrong output{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#d9544d}
@@ -69,15 +72,11 @@ button:disabled{opacity:.45;cursor:default}
 .alpha{background:#f1efff;color:#5031c3}
 .beta{background:#e2f7f1;color:#08695a}
 .predictions label{display:block;font-weight:650;font-size:16px;line-height:1.3}
-.predictions output{display:block;font-size:clamp(44px,5.6vw,60px);line-height:1.08;margin-top:4px;font-weight:680}
-#digits .summary{margin:auto 0 0;font-size:14px}
-.compare th:nth-child(2){color:#45465a}
-.compare th:nth-child(3){color:#08695a}
-.compare th:nth-child(4){color:#5031c3}
-.compare th:nth-child(5){color:#0d4f8b}
-.compare th:nth-child(6){color:#8a4a00}
+.predictions output{display:block;font-size:clamp(60px,8vw,84px);line-height:1.08;margin-top:4px;font-weight:680}
+#summary{margin:auto 0 0;font-size:15px}
+.compare th.original,.compare th.beta,.compare th.alpha,.compare th.gamma,.compare th.delta{background:none}
 .compare .best{font-weight:700}
-#digits .summary tr:last-child td{border:0}
+#summary tr:last-child td{border:0}
 .filter{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:bold}
 select{font:inherit;font-weight:500;border:1px solid #dad7e8;background:white;color:#44337f;border-radius:10px;max-width:65%;min-height:44px;padding:0 9px}
 .modelrow{gap:20px;justify-content:flex-start;align-items:flex-start}
@@ -95,12 +94,11 @@ select{font:inherit;font-weight:500;border:1px solid #dad7e8;background:white;co
 #results .row{margin-bottom:13px}
 #results p{max-width:80ch}
 #results .small{margin-top:16px}
-@media(max-width:700px){#tabs{width:100%;margin-top:17px}#tabs button{padding:0 7px;flex:auto;font-size:13px}#results th,#results td{font-size:12px;padding:8px 2px}#results td span{padding:5px 3px}#results .row{flex-wrap:wrap}#results section{padding:12px}#pad{max-width:40vh;margin-inline:auto}}
+@media(max-width:700px){#tabs{width:100%;margin-top:17px}#tabs button{padding:0 7px;flex:auto;font-size:13px}#comparison:empty{display:none}#results th,#results td{font-size:12px;padding:8px 2px}#results td span{padding:5px 3px}#results .row{flex-wrap:wrap}#results section{padding:12px}#pad{max-width:40vh;margin-inline:auto}}
 .compare{width:100%;border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
 .compare td,.compare th{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}
 .compare :first-child:is(th,td){text-align:left}
 
-@media(max-width:520px){.compare{font-size:12px}}
 
 #results #benchNote{margin:0 0 10px}
 #results table{table-layout:fixed}
@@ -121,7 +119,7 @@ select{font:inherit;font-weight:500;border:1px solid #dad7e8;background:white;co
  #results td span{padding-inline:0}
  #results section{padding:10px 8px}
  #results th,#results td{padding-inline:1px;font-size:clamp(10px,2.95vw,12px)}
- #digits .compare{font-size:clamp(10px,2.7vw,12px)}
+ #digits .compare{font-size:14px}
  #digits .compare td,#digits .compare th{padding-inline:1px}
 }
 footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:600}
@@ -132,55 +130,48 @@ footer{margin:0 0 36px;font-size:14px}footer a{color:var(--accent);font-weight:6
 <div class="tag"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></svg>Runs on your device</div>
 </header>
 <main>
-<div id="tabs" aria-label="Experiments">
+<div id="tabs" class="seg" aria-label="Experiments">
 <button data-view="digits" aria-pressed="true">Digits</button>
 <button data-view="results" aria-pressed="false">Stress tests</button>
 </div>
 <div id="digits" class="panel">
 <h1><span>Handwritten</span> digits</h1>
-<p class="intro">Draw one digit or choose an example, and see how five tiny classifiers read it. Four are 154 bytes of Python, and Model Delta is 189, weights included.</p>
+<p class="intro">Draw a digit or pick a sample. Miles Cranmer’s 154-byte classifier and one of ours read it side by side.</p>
 <div class="board">
 <section>
 <div class="row"><h2>Drawing pad</h2><div class="row"><button class="link" id="undo">Undo</button><button class="link" id="clear">Clear</button></div></div>
 <div id="pad"><canvas width="420" height="420" id="ink" aria-label="Draw a digit from 0 to 9"></canvas><span id="sourceLabel"></span></div>
-<div class="row"><span class="small">Pen on paper</span><button class="link" id="next">Next sample →</button></div>
-<div class="examples" data-set="Pen on paper"></div>
-<div class="row"><span class="small">MNIST</span></div>
-<div class="examples" data-set="MNIST"></div>
+<div class="row samples"><div class="seg" id="sets" aria-label="Samples"></div><button class="link" id="next">Next sample →</button></div>
+<div id="examples"></div>
 </section>
 <section class="output">
-<div class="row"><h2>Predictions</h2><span class="live">Live</span></div>
+<div class="compareWith"><h2 id="pickLabel">Compare the original with</h2><div class="seg" id="picker" role="group" aria-labelledby="pickLabel"></div></div>
 <div class="predictions">
 <div class="original"><label for="originalGuess">Original</label><output id="originalGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="beta"><label for="betaGuess">Beta</label><output id="betaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="alpha"><label for="alphaGuess">Alpha</label><output id="alphaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="gamma"><label for="gammaGuess">Gamma</label><output id="gammaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="delta"><label for="deltaGuess">Delta</label><output id="deltaGuess" aria-live="polite">—</output><small>189 bytes</small></div>
-</div>
-<label class="filter">Test input<select id="digitEffect"><option value="0">No change</option><option value="1">Darker ×0.55</option><option value="2">Brighter +50</option><option value="3">Shift right 1 px</option><option value="4">Shift right 2 px</option><option value="5">Shift right 4 px</option><option value="6">Shift down 2 px</option><option value="7">Rotate 10°</option><option value="8">Rotate 20°</option><option value="9">Blur σ=1 px</option><option value="10">Blur σ=2 px</option><option value="11">Noise σ=10</option><option value="12">Noise σ=30</option><option value="13">Center blocked</option><option value="14">Inverted colors</option></select></label>
-<div class="row modelrow">
-<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption>Input</figcaption></figure>
-<figure><canvas width="28" height="28" id="uprightInput"></canvas><figcaption>For Gamma and Delta</figcaption></figure>
+<div id="otherCard"><label for="otherGuess" id="otherName"></label><output id="otherGuess" aria-live="polite">—</output><small id="otherSize"></small></div>
 </div>
 <p class="small" id="comparison"></p>
-<table class="compare summary">
-<thead><tr><th>Accuracy</th><th>Original</th><th>Beta</th><th>Alpha</th><th>Gamma</th><th>Delta</th></tr></thead>
-<tbody><tr><td>Pen on paper</td><td>76.55%</td><td>80.80%</td><td>86.28%</td><td>90.71%</td><td class="best">93.19%</td></tr><tr><td>Pen, 14 changes</td><td>67.55%</td><td>69.86%</td><td>72.99%</td><td>78.77%</td><td class="best">81.48%</td></tr><tr><td>MNIST</td><td class="best">95.12%</td><td>92.11%</td><td>92.43%</td><td>89.34%</td><td>92.78%</td></tr></tbody>
-</table>
+<label class="filter">Change the input<select id="digitEffect"><option value="0">No change</option><option value="1">Darker ×0.55</option><option value="2">Brighter +50</option><option value="3">Shift right 1 px</option><option value="4">Shift right 2 px</option><option value="5">Shift right 4 px</option><option value="6">Shift down 2 px</option><option value="7">Rotate 10°</option><option value="8">Rotate 20°</option><option value="9">Blur σ=1 px</option><option value="10">Blur σ=2 px</option><option value="11">Noise σ=10</option><option value="12">Noise σ=30</option><option value="13">Center blocked</option><option value="14">Inverted colors</option></select></label>
+<div class="row modelrow">
+<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption id="inputLabel"></figcaption></figure>
+<figure id="uprightFigure"><canvas width="28" height="28" id="uprightInput"></canvas><figcaption id="uprightLabel"></figcaption></figure>
+</div>
+<table class="compare" id="summary"></table>
 </section>
 </div>
-<details><summary>Compare test results across four handwriting sources</summary>
-<p>The original, Beta, Alpha and Gamma are the same 154-byte program with a different 57-character string. Model Delta uses 96 characters and takes 189 bytes. All five receive the same image, and Gamma and Delta straighten it first. That step is not counted in their size.</p>
-<h3>Average across 14 distortions</h3>
-<table class="compare"><thead><tr><th>Source</th><th>Original</th><th>Beta</th><th>Alpha</th><th>Gamma</th><th>Delta</th></tr></thead><tbody><tr><td>Pen on paper</td><td>67.55%</td><td>69.86%</td><td>72.99%</td><td>78.77%</td><td class="best">81.48%</td></tr><tr><td>MNIST</td><td class="best">80.48%</td><td>76.43%</td><td>76.92%</td><td>76.45%</td><td>79.33%</td></tr><tr><td>UCI</td><td>57.72%</td><td>68.90%</td><td>69.77%</td><td>72.09%</td><td class="best">73.22%</td></tr><tr><td>USPS</td><td>–</td><td class="best">72.02%</td><td>67.10%</td><td>–</td><td>–</td></tr></tbody></table>
+<details><summary id="aboutTitle"></summary>
+<p id="aboutModel"></p>
+<p class="upright">Before reading, the page slides each row of the image sideways until the digit no longer leans, and centers it by weight. The original does better without this step. It isn’t counted in the program’s size.</p>
+<p>The model’s string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features as the Python program. The lowest score wins.</p>
+<p>The pad scales your strokes to fit 20 × 20 pixels and centers them by ink mass in a 28 × 28 image. MNIST samples use the original pixels, and pen samples went through the photo clean-up.</p>
+</details>
+<details><summary id="resultsTitle"></summary>
 <h3>Unmodified handwriting</h3>
-<table class="compare"><thead><tr><th>Source</th><th>Original</th><th>Beta</th><th>Alpha</th><th>Gamma</th><th>Delta</th></tr></thead><tbody><tr><td>Pen on paper</td><td>76.55%</td><td>80.80%</td><td>86.28%</td><td>90.71%</td><td class="best">93.19%</td></tr><tr><td>MNIST</td><td class="best">95.12%</td><td>92.11%</td><td>92.43%</td><td>89.34%</td><td>92.78%</td></tr><tr><td>UCI</td><td>66.17%</td><td>85.14%</td><td>86.25%</td><td>86.87%</td><td class="best">87.20%</td></tr><tr><td>USPS</td><td>–</td><td class="best">87.49%</td><td>83.76%</td><td>–</td><td>–</td></tr></tbody></table>
-<p>Pen on paper is 11,317 scanned digits from 19 people, after the photo clean-up. No model was fitted to them. MNIST is 9,990 digits, UCI Optical Digits 1,797 and USPS 2,007, resized and centered where needed. Only Alpha and Beta have been run on USPS. Model Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07% and Model Beta 85.62%.</p>
-<p>Gamma and Delta were fitted on real handwriting, and the original does better on MNIST. The ten MNIST samples on the drawing pad are excluded from these results. The ten pen samples are included. They were picked by a fixed rule, one from each of ten people, before looking at any prediction.</p></details>
-<details><summary>How can 57 bytes recognize digits?</summary>
-<p>Each model’s string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>
-<p>For Models Gamma and Delta, the page first slides each row of the image sideways until the digit no longer leans, and centers it by weight. That is also why shifting the input doesn’t bother them.</p>
-<p>The pad scales your strokes to fit 20 × 20 pixels and centers them by ink mass in a 28 × 28 image. MNIST samples use the original pixels, and pen samples went through the photo clean-up. Stress effects apply after centering.</p>
+<table class="compare" id="cleanTable"></table>
+<h3>Average across 14 changes</h3>
+<table class="compare" id="changedTable"></table>
+<p>Pen on paper is 11,317 scanned digits from 19 people, after the photo clean-up. No model was fitted to them. MNIST is 9,990 digits, UCI Optical Digits 1,797 and USPS 2,007, resized and centered where needed. <span id="resultsNote"></span></p>
+<p>The ten MNIST samples on this page are excluded from these results. The ten pen samples are included. They were picked by a fixed rule, one from each of ten people, before looking at any prediction. Open Stress tests to compare all five models.</p>
 </details>
 </div>
 
@@ -434,24 +425,86 @@ function classify(){
  refresh=0;
  const x=sample?samplePixels():normalized();
  const input=distort(x,28,$('digitEffect').value);
+ const valid=x.some(v=>v),found=valid?readDigit(input):{};
+ const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
  paint('digitInput',input,a=>[a,a,a]);
  paint('uprightInput',straighten(input),a=>[a,a,a]);
- const valid=x.some(v=>v);
- const found=valid?readDigit(input):{};
- for(const name of names){
-   const out=$(name.replace('Model ','').toLowerCase()+'Guess');
-   out.textContent=valid?found[name]:'—';
-   out.parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
+ for(const [id,name] of [['originalGuess','Original'],['otherGuess',other]]){
+   $(id).textContent=valid?found[name]:'—';
+   $(id).parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
  }
- const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
- $('comparison').textContent=!valid?'Draw a digit or choose a sample.':
+ $('comparison').textContent=!valid?'Draw a digit or pick a sample.':
    (sample?'The right answer is '+sample[1]+'. ':'')+
-   (before?'Before the effect: '+names.map(name=>name.replace('Model ','')+' '+before[name]).join(', ')+'.':
-    'Choose a test input above to change the image for every model.');
+   (before?'Before the change: Original '+before.Original+', '+short(other)+' '+before[other]+'.':'');
  $('undo').disabled=!strokes.length;
  $('sourceLabel').textContent=sample?sample[0]+' sample · draw to replace':valid?'Your handwriting':'Draw here';
- document.querySelectorAll('.examples').forEach(row=>[...row.children].forEach((el,i)=>
-   el.setAttribute('aria-pressed',!!sample&&row.dataset.set===sample[0]&&i===sample[1])));
+ press('sets',set);
+ [...$('examples').children].forEach((el,i)=>el.setAttribute('aria-pressed',!!sample&&i===sample[1]));
+}
+// The screen compares the original with one other model at a time.
+const short=name=>name.replace('Model ','');
+const about={
+ 'Model Delta':['189 bytes',true,'Delta uses the same math as the original, but its string has 96 characters where the original has 57. That makes it 189 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
+   'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
+ 'Model Gamma':['154 bytes',true,'Gamma is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
+   'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
+ 'Model Alpha':['154 bytes',false,'Alpha is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was fitted on MNIST, tilted MNIST, pen digits from ten people and some UCI digits.',
+   'The original has not been run on USPS. Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07%.'],
+ 'Model Beta':['154 bytes',false,'Beta is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was fitted on the MNIST, USPS and UCI training digits.',
+   'The original has not been run on USPS.']
+};
+let other='Model Delta',set=Object.keys(examples)[0];
+function press(id,value){
+ [...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===value));
+}
+function score(model,dataset,clean){
+ const rows=reportData.filter(r=>r.model===model&&r.dataset===dataset&&(r.condition==='Original')===clean);
+ return rows.length?mean(rows.map(r=>100*r.correct/r.total)):null;
+}
+function fill(id,head,lines){
+ const table=$(id);
+ table.replaceChildren();
+ const top=table.createTHead().insertRow(),body=table.createTBody();
+ for(const [text,color] of [[head,''],['Original','original'],[short(other),short(other).toLowerCase()]]){
+   const th=document.createElement('th');th.scope='col';th.textContent=text;th.className=color;top.append(th);
+ }
+ for(const [label,dataset,clean] of lines){
+   const values=['Original',other].map(model=>score(model,dataset,clean));
+   if(values.every(v=>v===null))continue;
+   const tr=body.insertRow();tr.insertCell().textContent=label;
+   for(const v of values){
+     const td=tr.insertCell();
+     td.textContent=v===null?'–':v.toFixed(2)+'%';
+     if(!values.includes(null)&&v===Math.max(...values))td.className='best';
+   }
+ }
+}
+function compareWith(model){
+ other=model;
+ const [size,upright,text,note]=about[model],name=short(model);
+ press('picker',model);
+ $('otherCard').className=name.toLowerCase();
+ $('otherName').textContent=name;$('otherSize').textContent=size;
+ $('uprightFigure').hidden=!upright;
+ $('inputLabel').textContent=upright?'What the original sees':'What both see';
+ $('uprightLabel').textContent='What '+name+' sees';
+ document.querySelectorAll('.upright').forEach(el=>el.hidden=!upright);
+ $('aboutTitle').textContent='How does '+name+' work?';
+ $('aboutModel').textContent=text;
+ $('resultsTitle').textContent='Test results for the original and '+name;
+ $('resultsNote').textContent=note;
+ const sources=['Pen on paper','MNIST','UCI','USPS'];
+ fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['After 14 changes','Pen on paper',false],['MNIST','MNIST',true]]);
+ fill('cleanTable','Source',sources.map(d=>[d,d,true]));
+ fill('changedTable','Source',sources.map(d=>[d,d,false]));
+ classify();
+}
+function segment(id,values,label,act){
+ $(id).replaceChildren(...values.map(value=>{
+   const b=document.createElement('button');
+   b.dataset.value=value;b.textContent=label(value);b.onclick=()=>act(value);
+   return b;
+ }));
 }
 function drawStroke(a,b){
  pen.strokeStyle='#5036c4';pen.lineWidth=33;pen.lineCap='round';pen.lineJoin='round';
@@ -491,19 +544,18 @@ $('undo').onclick=()=>{
  strokes.forEach(s=>s.forEach((p,i)=>drawStroke(s[Math.max(i-1,0)],p)));classify();
 };
 $('digitEffect').onchange=classify;
-const sets=Object.keys(examples);
-$('next').onclick=()=>{
- const n=sample?sets.indexOf(sample[0])*10+sample[1]+1:0;
- chooseDigit([sets[Math.floor(n/10)%sets.length],n%10]);
-};
-document.querySelectorAll('.examples').forEach(row=>{
- for(let i=0;i<10;i++){
-   const el=document.createElement('button');
-   el.textContent=i;el.setAttribute('aria-label',row.dataset.set+' sample '+i);
-   el.onclick=()=>chooseDigit([row.dataset.set,i]);row.append(el);
- }
+segment('picker',Object.keys(about),short,compareWith);
+segment('sets',Object.keys(examples),name=>name,name=>{
+ set=name;
+ if(sample)chooseDigit([set,sample[1]]);else classify();
 });
-chooseDigit(['Pen on paper',9]);
+$('next').onclick=()=>chooseDigit([set,sample?(sample[1]+1)%10:0]);
+for(let i=0;i<10;i++){
+ const el=document.createElement('button');el.textContent=i;
+ el.setAttribute('aria-label','Sample '+i);el.onclick=()=>chooseDigit([set,i]);$('examples').append(el);
+}
+chooseDigit([set,9]);
+compareWith(other);
 
 </script>
 </html>

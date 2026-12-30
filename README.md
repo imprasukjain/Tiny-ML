@@ -14,11 +14,11 @@ Digits are [cleaned up](photo/README.md), and straightened for every model excep
 
 [Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
-![A slanted handwritten 9 in the demo. The original and Model Beta read it as an 8. Models Alpha, Gamma and Delta read it as a 9.](docs/demo.png)
+![A slanted handwritten 9 in the demo. The original reads it as an 8 and Model Delta as a 9.](docs/demo.png)
 
 ## Try it
 
-Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or pick a sample, and see how all five models read it. Try shifting the input four pixels to the right. Open **Stress tests** to compare them across thousands of images.
+Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or pick a sample, and the original and Model Delta read it side by side. Switch from Delta to Gamma, Alpha or Beta to compare any of them with the original. Try shifting the input four pixels to the right. Open **Stress tests** to compare all five across thousands of images.
 
 The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them, and Gamma and Delta nine each. On the ten MNIST samples it's the other way round: the original reads nine, Delta eight and Gamma seven.
 
