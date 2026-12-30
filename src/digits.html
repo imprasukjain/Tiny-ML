@@ -4,7 +4,7 @@
 </div>
 <div id="digits" class="panel">
 <h1><span>Handwritten</span> digits</h1>
-<p class="intro">Draw one digit or choose an example, and see how four tiny classifiers read it. Three are 154 bytes of Python, and Model Delta is 189, weights included.</p>
+<p class="intro">Draw one digit or choose an example, and see how five tiny classifiers read it. Four are 154 bytes of Python, and Model Delta is 189, weights included.</p>
 <div class="board">
 <section>
 <div class="row"><h2>Drawing pad</h2><div class="row"><button class="link" id="undo">Undo</button><button class="link" id="clear">Clear</button></div></div>
@@ -18,14 +18,15 @@
 <div class="row"><h2>Predictions</h2><span class="live">Live</span></div>
 <div class="predictions">
 <div class="original"><label for="originalGuess">Original</label><output id="originalGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="beta"><label for="betaGuess">Model Beta</label><output id="betaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="alpha"><label for="alphaGuess">Model Alpha</label><output id="alphaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
-<div class="delta"><label for="deltaGuess">Model Delta</label><output id="deltaGuess" aria-live="polite">—</output><small>189 bytes</small></div>
+<div class="beta"><label for="betaGuess">Beta</label><output id="betaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
+<div class="alpha"><label for="alphaGuess">Alpha</label><output id="alphaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
+<div class="gamma"><label for="gammaGuess">Gamma</label><output id="gammaGuess" aria-live="polite">—</output><small>154 bytes</small></div>
+<div class="delta"><label for="deltaGuess">Delta</label><output id="deltaGuess" aria-live="polite">—</output><small>189 bytes</small></div>
 </div>
 <label class="filter">Test input<select id="digitEffect">@OPTIONS@</select></label>
 <div class="row modelrow">
-<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption>Input for the first three</figcaption></figure>
-<figure><canvas width="28" height="28" id="uprightInput"></canvas><figcaption>Straightened for Delta</figcaption></figure>
+<figure><canvas width="28" height="28" id="digitInput"></canvas><figcaption>Input</figcaption></figure>
+<figure><canvas width="28" height="28" id="uprightInput"></canvas><figcaption>For Gamma and Delta</figcaption></figure>
 </div>
 <p class="small" id="comparison"></p>
 <table class="compare summary">
@@ -35,16 +36,16 @@
 </section>
 </div>
 <details><summary>Compare test results across four handwriting sources</summary>
-<p>The first three models are the same 154-byte program with a different 57-character string. Model Delta uses 96 characters and takes 189 bytes. All four receive the same image, and Delta straightens it first. That step is not counted in its size.</p>
+<p>The original, Beta, Alpha and Gamma are the same 154-byte program with a different 57-character string. Model Delta uses 96 characters and takes 189 bytes. All five receive the same image, and Gamma and Delta straighten it first. That step is not counted in their size.</p>
 <h3>Average across 14 distortions</h3>
 @DISTORTED@
 <h3>Unmodified handwriting</h3>
 @CLEAN@
-<p>Pen on paper is 11,317 scanned digits from 19 people, after the photo clean-up. No model was fitted to them. MNIST is 9,990 digits, UCI Optical Digits 1,797 and USPS 2,007, resized and centered where needed. The original and Delta have not been run on USPS. Model Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07% and Model Beta 85.62%.</p>
-<p>Delta was fitted on real handwriting, and the original does better on MNIST. The ten MNIST samples on the drawing pad are excluded from these results. The ten pen samples are included. They were picked by a fixed rule, one from each of ten people, before looking at any prediction.</p></details>
+<p>Pen on paper is 11,317 scanned digits from 19 people, after the photo clean-up. No model was fitted to them. MNIST is 9,990 digits, UCI Optical Digits 1,797 and USPS 2,007, resized and centered where needed. Only Alpha and Beta have been run on USPS. Model Alpha was fitted on 900 of the UCI digits. On the other 897 it scores 88.07% and Model Beta 85.62%.</p>
+<p>Gamma and Delta were fitted on real handwriting, and the original does better on MNIST. The ten MNIST samples on the drawing pad are excluded from these results. The ten pen samples are included. They were picked by a fixed rule, one from each of ten people, before looking at any prediction.</p></details>
 <details><summary>How can 57 bytes recognize digits?</summary>
 <p>Each model’s string expands into ten weight vectors using signed 64-bit powers. The JavaScript port computes the same gradient and inverse Fourier features. The lowest score wins. The scores rank the ten digits.</p>
-<p>For Model Delta, the page first slides each row of the image sideways until the digit no longer leans, and centers it by weight. That is also why shifting the input doesn’t bother it.</p>
+<p>For Models Gamma and Delta, the page first slides each row of the image sideways until the digit no longer leans, and centers it by weight. That is also why shifting the input doesn’t bother them.</p>
 <p>The pad scales your strokes to fit 20 × 20 pixels and centers them by ink mass in a 28 × 28 image. MNIST samples use the original pixels, and pen samples went through the photo clean-up. Stress effects apply after centering.</p>
 </details>
 </div>

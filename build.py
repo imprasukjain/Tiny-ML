@@ -12,7 +12,7 @@ examples={'Pen on paper':[b64(pen[i*784:(i+1)*784]) for i in range(10)],
           'MNIST':[b64(raw[i*784:(i+1)*784]) for i in map(labels.index,range(10))]}
 conditions=list(dict.fromkeys(row['condition'] for row in rows))
 assert len(conditions)==15 and len(rows)%15==0
-models=['Original','Model Beta','Model Alpha','Model Delta']
+models=['Original','Model Beta','Model Alpha','Model Gamma','Model Delta']
 def seed(path,size=57):
     code=Path(path).read_bytes()
     key=code.split(b'"')[1]
@@ -35,11 +35,12 @@ heads=''.join('<th>'+m.replace('Model ','')+'</th>' for m in models)
 def table(clean):
     lines=[score_row(source,source,clean) for source in sources]
     return '<table class="compare"><thead><tr><th>Source</th>'+heads+'</tr></thead><tbody>'+''.join(lines)+'</tbody></table>'
-summary=score_row('Pen on paper','Pen on paper',True)+score_row('Pen, after 14 changes','Pen on paper',False)+score_row('MNIST','MNIST',True)
+summary=score_row('Pen on paper','Pen on paper',True)+score_row('Pen, 14 changes','Pen on paper',False)+score_row('MNIST','MNIST',True)
 options=''.join(f'<option value="{i}">{name if i else "No change"}</option>' for i,name in enumerate(conditions))
 parts=dict(DIGITS=src('digits.html'),RESULTS=src('results.html'),CSS=src('styles.css'),JS=src('digit.js')+src('ui.js'),
     CLEAN=table(True),DISTORTED=table(False),SUMMARY=summary,HEADS=heads,
-    ORIGINAL=seed('search/original.py'),ALPHA=seed('models/alpha.py'),BETA=seed('models/beta.py'),DELTA=seed('models/delta.py',96),
+    ORIGINAL=seed('search/original.py'),ALPHA=seed('models/alpha.py'),BETA=seed('models/beta.py'),GAMMA=seed('models/gamma.py'),
+    DELTA=seed('models/delta.py',96),
     OPTIONS=options,REPORT=json.dumps(rows),EXAMPLES=json.dumps(examples))
 html=src('template.html')
 for k,v in parts.items():html=html.replace('@'+k+'@',v)

@@ -13,7 +13,7 @@
 
 namespace digits {
 // One shared workspace for all models. The caller owns the input frame.
-// Models Alpha and Beta use 57 measurements from three waves down the page. Delta uses 96 from four.
+// Models Alpha, Beta and Gamma use 57 measurements from three waves down the page. Delta uses 96 from four.
 static float feature[96];
 static float part[16][2];
 
@@ -89,7 +89,7 @@ static void extract(const uint8_t *image, uint8_t rows = 3) {
   }
 }
 
-// Model Delta expects an upright digit. Slide each row sideways until the ink leans neither way and
+// Models Gamma and Delta expect an upright digit. Slide each row sideways until the ink leans neither way and
 // center it by weight, as photo/straighten.py does. This overwrites the frame, one row at a time.
 static void straighten(uint8_t *image) {
   uint32_t total=0, sr=0, sc=0, srr=0, src=0;
@@ -133,16 +133,18 @@ static void straighten(uint8_t *image) {
   }
 }
 
-static uint8_t predict(const char *seed, uint8_t count = 57) {
+// Delta's 96 measurements include the 57 of the other models, so Gamma can use the same pass (rows = 4).
+static uint8_t predict(const char *seed, uint8_t count = 57, uint8_t rows = 3) {
   float score[10]={};
   for (uint8_t i=0;i<count;i++) {
     const uint8_t v=pgm_read_byte(seed+i);
+    const float f=feature[count==57 && rows==4 ? i + i/18*6 : i];
     // Unsigned arithmetic wraps modulo 2^64. Interpret the bits as signed
     // when scoring, just like the int64 powers in the NumPy expression.
     uint64_t power=v;
     for (uint8_t k=1;k<11;k++) power*=v;
     for (uint8_t k=0;k<10;k++) {
-      score[k] += feature[i] * (float)(int64_t)power;
+      score[k] += f * (float)(int64_t)power;
       power*=v;
     }
   }

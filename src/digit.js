@@ -5,6 +5,7 @@ const models={
  'Original':makePowers(@ORIGINAL@),
  'Model Beta':makePowers(@BETA@),
  'Model Alpha':makePowers(@ALPHA@),
+ 'Model Gamma':makePowers(@GAMMA@),
  'Model Delta':makePowers(@DELTA@)
 };
 function wave(n,f,size,real){
@@ -19,7 +20,7 @@ function grad(x,i,stride){
  return pos===0?x[i+stride]-x[i]:pos===27?x[i]-x[i-stride]:(x[i+stride]-x[i-stride])/2;
 }
 // Slide each row sideways until the ink leans neither way, then center it by weight.
-// The same step as photo/straighten.py. Only Model Delta uses it.
+// The same step as photo/straighten.py. Models Gamma and Delta use it.
 function straighten(x){
  let total=0,sr=0,sc=0,srr=0,src=0;
  for(let i=0;i<784;i++){
@@ -72,9 +73,10 @@ function measure(x,rows){
 // Every model's answer for one 28 x 28 image. The lowest score wins, so the
 // shared positive normalization factor can be left out.
 function readDigit(x){
- const short=measure(x,3),long=measure(straighten(x),4);
+ const upright=straighten(x),plain=measure(x,3);
+ const inputs={'Model Gamma':measure(upright,3),'Model Delta':measure(upright,4)};
  return Object.fromEntries(Object.entries(models).map(([name,powers])=>{
-   const z=powers[0].length===57?short:long;
+   const z=inputs[name]||plain;
    const scores=powers.map(row=>row.reduce((s,v,i)=>s+v*z[i],0));
    return [name,scores.indexOf(Math.min(...scores))];
  }));

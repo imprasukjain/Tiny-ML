@@ -8,6 +8,7 @@ int main() {
     putchar(digits::predict(beta));
     digits::straighten(frame);
     digits::extract(frame,4);
+    putchar(digits::predict(gamma_model,57,4));
     putchar(digits::predict(delta,96));
   }
 }

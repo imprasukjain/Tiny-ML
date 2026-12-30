@@ -22,7 +22,7 @@ keep[[np.flatnonzero(y==i)[0] for i in range(10)]]=False
 digits,y=digits[keep],y[keep]
 assert len(y)==9990 and (y==3).sum()==1009
 digit_models={'Original':'search/original.py','Model Beta':'models/beta.py',
-              'Model Alpha':'models/alpha.py','Model Delta':'models/delta.py'}
+              'Model Alpha':'models/alpha.py','Model Gamma':'models/gamma.py','Model Delta':'models/delta.py'}
 def matrix(path):
     src=Path(path).read_bytes()
     seed=src.split(b'"')[1]
@@ -30,10 +30,11 @@ def matrix(path):
     return np.array(list(seed),dtype=np.int64)**np.c_[11:21]
 weights=[matrix(p) for p in digit_models.values()]
 def predict(x):
-    """Every model on the same pictures. Model Delta straightens each one first."""
-    f=project(x)
-    upright=project(np.stack([straighten(a) for a in x]),96)
-    return np.column_stack([((f if W.shape[1]==57 else upright)@W.T).argmin(1) for W in weights])
+    """Every model on the same pictures. Models Gamma and Delta straighten each one first."""
+    upright=np.stack([straighten(a) for a in x])
+    plain=project(x)
+    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96)}
+    return np.column_stack([(inputs.get(name,plain)@W.T).argmin(1) for name,W in zip(digit_models,weights)])
 
 def changes(x):
     a=x.astype(np.float32)

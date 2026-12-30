@@ -14,13 +14,13 @@ Digits are [cleaned up](photo/README.md), and straightened for every model excep
 
 [Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
-![A slanted handwritten 9 in the demo. The original and Model Beta read it as an 8. Model Alpha and Model Delta read it as a 9.](docs/demo.png)
+![A slanted handwritten 9 in the demo. The original and Model Beta read it as an 8. Models Alpha, Gamma and Delta read it as a 9.](docs/demo.png)
 
 ## Try it
 
-Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or pick a sample, and see how the original, Beta, Alpha and Delta read it. Try shifting the input four pixels to the right. Open **Stress tests** to compare the four across thousands of images.
+Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or pick a sample, and see how all five models read it. Try shifting the input four pixels to the right. Open **Stress tests** to compare them across thousands of images.
 
-The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them and Delta nine. On the ten MNIST samples it's the other way round: the original reads nine and Delta eight.
+The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them, and Gamma and Delta nine each. On the ten MNIST samples it's the other way round: the original reads nine, Delta eight and Gamma seven.
 
 ## What fits in 57 bytes?
 
@@ -30,7 +30,7 @@ The opening sample is a real disagreement. The ten pen-and-paper samples were pi
 | One Python classifier | 154 B | The string, NumPy import and prediction expression |
 | Model Delta | 189 B | The same, with 96 characters and 96 measurements |
 | One grayscale image | 784 B | 28 × 28 unsigned bytes |
-| Uno R3 program | 9,448 B | Alpha, Beta and Delta, straightening, feature extraction, serial input and one demo image |
+| Uno R3 program | 9,580 B | Alpha, Beta, Gamma and Delta, straightening, feature extraction, serial input and one demo image |
 
 The Python count excludes the interpreter, NumPy, input preparation and working memory. Each [model file](models/) uses LF line endings with no final newline. To run Model Alpha from the project root with 64-bit NumPy, try the sample 8.
 
@@ -87,13 +87,13 @@ Here Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean M
 
 Accuracy averaged over 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a change obscured the digit.
 
-| Source | Images | Original | Beta | Alpha | Delta |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pen on paper | 11,317 | 67.55% | 69.86% | 72.99% | **81.48%** |
-| MNIST, excluding demos | 9,990 | **80.48%** | 76.43% | 76.92% | 79.33% |
-| UCI Optical Digits | 1,797 | 57.72% | 68.90% | 69.77% | **73.22%** |
+| Source | Images | Original | Beta | Alpha | Gamma | Delta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pen on paper | 11,317 | 67.55% | 69.86% | 72.99% | 78.77% | **81.48%** |
+| MNIST, excluding demos | 9,990 | **80.48%** | 76.43% | 76.92% | 76.45% | 79.33% |
+| UCI Optical Digits | 1,797 | 57.72% | 68.90% | 69.77% | 72.09% | **73.22%** |
 
-Straightening also centers the digit, so shifts hardly affect Delta. It does worse than the others when the center is blocked, and heavy blur defeats all four. The original and Delta have not been run on USPS. The [210 rows](results/stress.csv) cover 1,446,450 predictions.
+Straightening also centers the digit, so shifts hardly affect Gamma and Delta. They do worse than the others when the center is blocked, and heavy blur defeats all five. Only Alpha and Beta have been run on USPS. The [255 rows](results/stress.csv) cover 1,793,010 predictions.
 
 ## Reproduce the experiment
 
@@ -109,7 +109,7 @@ python tests/exact.py
 python build.py
 ```
 
-The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark downloads the pen digits, writes results/stress.csv and caches clean inputs and predictions in .cache. If the USPS files are missing, it keeps the saved USPS rows. The exact check runs the four literal programs on every cached input and compares them to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
+The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark downloads the pen digits, writes results/stress.csv and caches clean inputs and predictions in .cache. If the USPS files are missing, it keeps the saved USPS rows. The exact check runs the five literal programs on every cached input and compares them to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
 
 With Node.js and g++ installed, check the website and the Arduino code, built for the desktop, against the saved Python predictions.
 
@@ -118,7 +118,7 @@ node tests/verify.cjs
 (cd arduino && python verify.py)
 ```
 
-On 23,104 digits, the website matched every prediction of all four models. The Arduino code matched every prediction of Alpha and Beta, and all but 5 of Delta's, because it straightens into whole bytes. An earlier run also matched Alpha and Beta on USPS. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.5.3, SciPy 1.18.1, Pillow 13, OpenCV 5 and Node 22.
+On 23,104 digits, the website matched every prediction of all five models. The Arduino code matched every prediction of Alpha and Beta, all but 7 of Gamma's and all but 5 of Delta's, because it straightens into whole bytes. An earlier run also matched Alpha and Beta on USPS. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.5.3, SciPy 1.18.1, Pillow 13, OpenCV 5 and Node 22.
 
 The pen-and-paper comparison, the photo reader and the architecture page have their own checks.
 
@@ -130,7 +130,7 @@ python docs/explained.py
 
 ## Arduino
 
-The [sketch](arduino/PixelDigits/) runs Alpha, Beta and Delta. It computes only the required Fourier terms, straightens the digit in place for Delta and accepts 784-byte frames over serial. On a **simulated** 16 MHz ATmega328P, Alpha and Beta together averaged 235 ms across the ten samples, and Delta 355 ms with straightening. Static SRAM was 1,484 bytes and the maximum observed stack depth was 193 bytes, of 2,048 in all. Capture, resizing and serial transfer are outside that timing. No physical-board or power measurements have been made.
+The [sketch](arduino/PixelDigits/) runs Alpha, Beta, Gamma and Delta. It computes only the required Fourier terms, straightens the digit in place for the last two and accepts 784-byte frames over serial. On a **simulated** 16 MHz ATmega328P, Alpha and Beta together averaged 235 ms across the ten samples, and Gamma and Delta together 397 ms with straightening. Static SRAM was 1,484 bytes and the maximum observed stack depth was 193 bytes, of 2,048 in all. Capture, resizing and serial transfer are outside that timing. No physical-board or power measurements have been made.
 
 [Setup, memory accounting and limitations](arduino/README.md) · [Simulator output](arduino/simulation.txt)
 
