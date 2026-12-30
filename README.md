@@ -1,14 +1,24 @@
 # Tiny-ML
 
-**Can 57 bytes of weights recognize a handwritten digit?** On the 10,000-image MNIST test set, Model Alpha gets 9,243 digits right and Model Beta gets 9,210. They use the same math and differ only in a 57-character string.
+**Can 57 bytes of weights recognize a handwritten digit?** Miles Cranmer's 154-byte Python classifier gets 95.11% on MNIST, but 76.55% on pen-and-paper digits from 19 people. The models here keep his math and change the string that holds the weights.
 
-[Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · [How the strings were found](search/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
+| Model | Program | Pen on paper | MNIST |
+| --- | ---: | ---: | ---: |
+| Original | 154 B | 76.55% | **95.11%** |
+| [Beta](models/beta.py) | 154 B | 81.47% | 93.49% |
+| [Alpha](models/alpha.py) | 154 B | 86.61% | 94.09% |
+| [Gamma](models/gamma.py) | 154 B | 90.71% | 89.32% |
+| [Delta](models/delta.py) | 189 B | **93.19%** | 92.77% |
+
+Digits are [cleaned up](photo/README.md), and straightened for every model except the original, which does better without. Those steps are not counted in the program size. [More on this comparison](#pen-on-paper).
+
+[Download the offline demo](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
 ![The same handwritten 8 on the drawing pad produces an 8 from Model Alpha and a 9 from Model Beta.](docs/demo.png)
 
 ## Try it
 
-Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or select an MNIST sample. The purple and green panels show each prediction for the same pixels. Try shifting the input four pixels to the right. Open **Stress tests** to see how often predictions change across thousands of images.
+Download [index.html](index.html) and open it in a browser. Everything runs locally. Draw one digit, or select an MNIST sample. The purple and green panels show each prediction for the same pixels. Try shifting the input four pixels to the right. Open **Stress tests** to see how often predictions change across thousands of images. The demo and the Arduino sketch run Alpha and Beta.
 
 The opening sample is a real disagreement. Both models also read the sample 3 as an 8. These ten examples are excluded from the comparison below.
 
@@ -18,6 +28,7 @@ The opening sample is a real disagreement. Both models also read the sample 3 as
 | --- | ---: | --- |
 | One weight string | 57 B | ASCII values that generate 10 × 57 coefficients |
 | One Python classifier | 154 B | The string, NumPy import and prediction expression |
+| Model Delta | 189 B | The same, with 96 characters and 96 measurements |
 | One grayscale image | 784 B | 28 × 28 unsigned bytes |
 | Uno R3 program | 7,608 B | Both models, feature extraction, serial input and one demo image |
 
@@ -39,6 +50,26 @@ Each classifier multiplies the input by second differences, applies an inverse r
 
 ## Results
 
+### Pen on paper
+
+11,317 scanned digits from 19 people. No search here used them, and Gamma and Delta were scored on them once, after their strings were chosen.
+
+| Model | Scaled and centered | Cleaned up | Cleaned up and straightened |
+| --- | ---: | ---: | ---: |
+| Original | 73.87% | **76.55%** | 75.11% |
+| Beta | 75.13% | 80.80% | **81.47%** |
+| Alpha | 82.77% | 86.28% | **86.61%** |
+| Gamma | 76.56% | 81.94% | **90.71%** |
+| Delta | 81.11% | 85.68% | **93.19%** |
+
+At the same size as the original, Gamma reads 1,603 more digits correctly. Delta reads 1,883 more with 35 extra bytes. Both beat the original for 18 of the 19 writers.
+
+What differs is mostly the training data. The original gets 30% of these 9s and 42% of these 7s, and Delta gets 85% and 95%. Beta was fitted on small, tidy digits. Alpha added pen digits from ten other people. Gamma and Delta added 80,000 digits cut from documents, whose writers aren't recorded, so an overlap with the 19 can't be ruled out. The price is accuracy on MNIST.
+
+[Counts per digit and writer](results/handwriting.csv) · [How the clean-up works](photo/README.md)
+
+### Small, tidy digits
+
 | Source | Images | Alpha clean | Beta clean | Alpha stressed | Beta stressed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MNIST, excluding demos | 9,990 | 92.43% | 92.11% | 76.92% | 76.43% |
@@ -50,19 +81,7 @@ Each classifier multiplies the input by second differences, applies an inverse r
 
 Each source gets one third of the weight. The stress columns average 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a transformation obscured the digit. The [90 rows](results/stress.csv) cover 413,820 predictions.
 
-Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean MNIST threes, Alpha predicted 8 on 23 images and Beta did so on 14. These are repeatedly used benchmarks. Accuracy on a new device, writer population or camera feed remains an open question. Supply centered, bright ink on black. The classifiers always choose a digit, even for an unrelated input.
-
-### Pen on paper
-
-The order changes on 11,317 scanned digits from 19 people, which no search here used.
-
-| Model | Scaled and centered | With the photo clean-up |
-| --- | ---: | ---: |
-| Starting expression | 73.87% | 76.55% |
-| Model Beta | 75.13% | 80.80% |
-| **Model Alpha** | **82.77%** | **86.28%** |
-
-Alpha was fitted partly on pen digits from ten other writers and Beta was not, which is the likely reason. The [photo reader](photo/README.md) applies the clean-up to your own pictures. [Counts per digit and writer](results/handwriting.csv).
+Here Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean MNIST threes, Alpha predicted 8 on 23 images and Beta did so on 14. These are repeatedly used benchmarks. Accuracy on a new device, writer population or camera feed remains an open question. Supply centered, bright ink on black. The classifiers always choose a digit, even for an unrelated input.
 
 ## Reproduce the experiment
 
@@ -106,6 +125,6 @@ The [sketch](arduino/PixelDigits/) computes only the required Fourier terms, sha
 
 ## Origins and credit
 
-The program and its original weights are by Miles Cranmer, who [posted it on 27 December 2026](https://x.com/MilesCranmer/status/2137236204248764563). The [starting expression](search/original.py) is his. It has also circulated as a 128-byte example with imports preloaded. The contributions here are the alternative weight strings, evaluation across four sources of handwriting, the photo clean-up, browser implementation and Arduino port.
+The program and its original weights are by Miles Cranmer, who [posted it on 27 December 2026](https://x.com/MilesCranmer/status/2137236204248764563). The [starting expression](search/original.py) is his. It has also circulated as a 128-byte example with imports preloaded. The contributions here are the alternative weight strings, evaluation across four sources of handwriting, the photo clean-up and straightening, browser implementation and Arduino port.
 
-Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
+Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. Models Gamma and Delta came from a [new search on real handwriting](search/gamma/README.md), made with Claude. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.

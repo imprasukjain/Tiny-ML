@@ -1,6 +1,6 @@
 # How Model Alpha was found
 
-Model Alpha has the same 97 bytes of code as the [starting expression](../original.py) and a new 57-character string. The aim was a string that reads other people's handwriting, not only MNIST. It came out of three searches, each starting from the last.
+Model Alpha has the same 97 bytes of code as the [starting expression](../original.py) and a new 57-character string. The aim was a string that reads other people's handwriting, not only MNIST. It came out of three searches, each starting from the last. [Models Gamma and Delta](../gamma/README.md) have since passed it on pen and paper.
 
 1. **Retrain.** From the original string, search for one that does well on a mix of handwriting. This gave *first retrain* in the table below.
 2. **Combine.** Take five parents: the original, first retrain, Model Beta and two more Codex strings fitted to MNIST, USPS and UCI (*mixed 2* and *mixed 3*). Improve each, then merge the results over and over.

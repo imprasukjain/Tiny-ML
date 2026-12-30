@@ -1,64 +1,4 @@
 preparation,model,group,value,correct,total,accuracy
-scaled and centered,alpha,all,,9367,11317,82.77
-scaled and centered,alpha,digit,0,1028,1135,90.57
-scaled and centered,alpha,digit,1,978,1129,86.63
-scaled and centered,alpha,digit,2,987,1130,87.35
-scaled and centered,alpha,digit,3,984,1131,87.0
-scaled and centered,alpha,digit,4,960,1131,84.88
-scaled and centered,alpha,digit,5,924,1134,81.48
-scaled and centered,alpha,digit,6,1077,1132,95.14
-scaled and centered,alpha,digit,7,849,1133,74.93
-scaled and centered,alpha,digit,8,848,1129,75.11
-scaled and centered,alpha,digit,9,732,1133,64.61
-scaled and centered,alpha,writer,0011 CH,550,600,91.67
-scaled and centered,alpha,writer,0012 CH,501,590,84.92
-scaled and centered,alpha,writer,0013 CH,493,584,84.42
-scaled and centered,alpha,writer,0014 CH,536,597,89.78
-scaled and centered,alpha,writer,0015 CH,543,600,90.5
-scaled and centered,alpha,writer,0016 CH,536,600,89.33
-scaled and centered,alpha,writer,0017 CH,458,588,77.89
-scaled and centered,alpha,writer,0018 CH,517,600,86.17
-scaled and centered,alpha,writer,0019 US,547,600,91.17
-scaled and centered,alpha,writer,0020 CH,477,585,81.54
-scaled and centered,alpha,writer,0021 CH,508,600,84.67
-scaled and centered,alpha,writer,0022 AT,495,598,82.78
-scaled and centered,alpha,writer,0023 IT,467,597,78.22
-scaled and centered,alpha,writer,0024 IT,319,597,53.43
-scaled and centered,alpha,writer,0025 RO,517,587,88.07
-scaled and centered,alpha,writer,0026 CH,506,600,84.33
-scaled and centered,alpha,writer,0027 PL,489,594,82.32
-scaled and centered,alpha,writer,0028 PL,416,600,69.33
-scaled and centered,alpha,writer,0029 PL,492,600,82.0
-scaled and centered,beta,all,,8502,11317,75.13
-scaled and centered,beta,digit,0,863,1135,76.04
-scaled and centered,beta,digit,1,842,1129,74.58
-scaled and centered,beta,digit,2,986,1130,87.26
-scaled and centered,beta,digit,3,976,1131,86.3
-scaled and centered,beta,digit,4,1032,1131,91.25
-scaled and centered,beta,digit,5,991,1134,87.39
-scaled and centered,beta,digit,6,1070,1132,94.52
-scaled and centered,beta,digit,7,618,1133,54.55
-scaled and centered,beta,digit,8,620,1129,54.92
-scaled and centered,beta,digit,9,504,1133,44.48
-scaled and centered,beta,writer,0011 CH,517,600,86.17
-scaled and centered,beta,writer,0012 CH,464,590,78.64
-scaled and centered,beta,writer,0013 CH,409,584,70.03
-scaled and centered,beta,writer,0014 CH,502,597,84.09
-scaled and centered,beta,writer,0015 CH,463,600,77.17
-scaled and centered,beta,writer,0016 CH,435,600,72.5
-scaled and centered,beta,writer,0017 CH,407,588,69.22
-scaled and centered,beta,writer,0018 CH,441,600,73.5
-scaled and centered,beta,writer,0019 US,511,600,85.17
-scaled and centered,beta,writer,0020 CH,483,585,82.56
-scaled and centered,beta,writer,0021 CH,477,600,79.5
-scaled and centered,beta,writer,0022 AT,432,598,72.24
-scaled and centered,beta,writer,0023 IT,404,597,67.67
-scaled and centered,beta,writer,0024 IT,319,597,53.43
-scaled and centered,beta,writer,0025 RO,426,587,72.57
-scaled and centered,beta,writer,0026 CH,460,600,76.67
-scaled and centered,beta,writer,0027 PL,495,594,83.33
-scaled and centered,beta,writer,0028 PL,419,600,69.83
-scaled and centered,beta,writer,0029 PL,438,600,73.0
 scaled and centered,original,all,,8360,11317,73.87
 scaled and centered,original,digit,0,955,1135,84.14
 scaled and centered,original,digit,1,776,1129,68.73
@@ -89,66 +29,126 @@ scaled and centered,original,writer,0026 CH,469,600,78.17
 scaled and centered,original,writer,0027 PL,473,594,79.63
 scaled and centered,original,writer,0028 PL,421,600,70.17
 scaled and centered,original,writer,0029 PL,407,600,67.83
-cleaned up,alpha,all,,9764,11317,86.28
-cleaned up,alpha,digit,0,1104,1135,97.27
-cleaned up,alpha,digit,1,1024,1129,90.7
-cleaned up,alpha,digit,2,1046,1130,92.57
-cleaned up,alpha,digit,3,986,1131,87.18
-cleaned up,alpha,digit,4,996,1131,88.06
-cleaned up,alpha,digit,5,986,1134,86.95
-cleaned up,alpha,digit,6,1077,1132,95.14
-cleaned up,alpha,digit,7,932,1133,82.26
-cleaned up,alpha,digit,8,921,1129,81.58
-cleaned up,alpha,digit,9,692,1133,61.08
-cleaned up,alpha,writer,0011 CH,538,600,89.67
-cleaned up,alpha,writer,0012 CH,510,590,86.44
-cleaned up,alpha,writer,0013 CH,528,584,90.41
-cleaned up,alpha,writer,0014 CH,539,597,90.28
-cleaned up,alpha,writer,0015 CH,536,600,89.33
-cleaned up,alpha,writer,0016 CH,561,600,93.5
-cleaned up,alpha,writer,0017 CH,469,588,79.76
-cleaned up,alpha,writer,0018 CH,511,600,85.17
-cleaned up,alpha,writer,0019 US,526,600,87.67
-cleaned up,alpha,writer,0020 CH,497,585,84.96
-cleaned up,alpha,writer,0021 CH,517,600,86.17
-cleaned up,alpha,writer,0022 AT,517,598,86.45
-cleaned up,alpha,writer,0023 IT,486,597,81.41
-cleaned up,alpha,writer,0024 IT,426,597,71.36
-cleaned up,alpha,writer,0025 RO,516,587,87.9
-cleaned up,alpha,writer,0026 CH,536,600,89.33
-cleaned up,alpha,writer,0027 PL,515,594,86.7
-cleaned up,alpha,writer,0028 PL,508,600,84.67
-cleaned up,alpha,writer,0029 PL,528,600,88.0
-cleaned up,beta,all,,9144,11317,80.8
-cleaned up,beta,digit,0,1045,1135,92.07
-cleaned up,beta,digit,1,906,1129,80.25
-cleaned up,beta,digit,2,1088,1130,96.28
-cleaned up,beta,digit,3,972,1131,85.94
-cleaned up,beta,digit,4,1021,1131,90.27
-cleaned up,beta,digit,5,1016,1134,89.59
-cleaned up,beta,digit,6,1051,1132,92.84
-cleaned up,beta,digit,7,775,1133,68.4
-cleaned up,beta,digit,8,680,1129,60.23
-cleaned up,beta,digit,9,590,1133,52.07
-cleaned up,beta,writer,0011 CH,540,600,90.0
-cleaned up,beta,writer,0012 CH,462,590,78.31
-cleaned up,beta,writer,0013 CH,463,584,79.28
-cleaned up,beta,writer,0014 CH,537,597,89.95
-cleaned up,beta,writer,0015 CH,485,600,80.83
-cleaned up,beta,writer,0016 CH,488,600,81.33
-cleaned up,beta,writer,0017 CH,429,588,72.96
-cleaned up,beta,writer,0018 CH,462,600,77.0
-cleaned up,beta,writer,0019 US,509,600,84.83
-cleaned up,beta,writer,0020 CH,492,585,84.1
-cleaned up,beta,writer,0021 CH,492,600,82.0
-cleaned up,beta,writer,0022 AT,460,598,76.92
-cleaned up,beta,writer,0023 IT,430,597,72.03
-cleaned up,beta,writer,0024 IT,403,597,67.5
-cleaned up,beta,writer,0025 RO,488,587,83.13
-cleaned up,beta,writer,0026 CH,504,600,84.0
-cleaned up,beta,writer,0027 PL,522,594,87.88
-cleaned up,beta,writer,0028 PL,484,600,80.67
-cleaned up,beta,writer,0029 PL,494,600,82.33
+scaled and centered,beta,all,,8502,11317,75.13
+scaled and centered,beta,digit,0,863,1135,76.04
+scaled and centered,beta,digit,1,842,1129,74.58
+scaled and centered,beta,digit,2,986,1130,87.26
+scaled and centered,beta,digit,3,976,1131,86.3
+scaled and centered,beta,digit,4,1032,1131,91.25
+scaled and centered,beta,digit,5,991,1134,87.39
+scaled and centered,beta,digit,6,1070,1132,94.52
+scaled and centered,beta,digit,7,618,1133,54.55
+scaled and centered,beta,digit,8,620,1129,54.92
+scaled and centered,beta,digit,9,504,1133,44.48
+scaled and centered,beta,writer,0011 CH,517,600,86.17
+scaled and centered,beta,writer,0012 CH,464,590,78.64
+scaled and centered,beta,writer,0013 CH,409,584,70.03
+scaled and centered,beta,writer,0014 CH,502,597,84.09
+scaled and centered,beta,writer,0015 CH,463,600,77.17
+scaled and centered,beta,writer,0016 CH,435,600,72.5
+scaled and centered,beta,writer,0017 CH,407,588,69.22
+scaled and centered,beta,writer,0018 CH,441,600,73.5
+scaled and centered,beta,writer,0019 US,511,600,85.17
+scaled and centered,beta,writer,0020 CH,483,585,82.56
+scaled and centered,beta,writer,0021 CH,477,600,79.5
+scaled and centered,beta,writer,0022 AT,432,598,72.24
+scaled and centered,beta,writer,0023 IT,404,597,67.67
+scaled and centered,beta,writer,0024 IT,319,597,53.43
+scaled and centered,beta,writer,0025 RO,426,587,72.57
+scaled and centered,beta,writer,0026 CH,460,600,76.67
+scaled and centered,beta,writer,0027 PL,495,594,83.33
+scaled and centered,beta,writer,0028 PL,419,600,69.83
+scaled and centered,beta,writer,0029 PL,438,600,73.0
+scaled and centered,alpha,all,,9367,11317,82.77
+scaled and centered,alpha,digit,0,1028,1135,90.57
+scaled and centered,alpha,digit,1,978,1129,86.63
+scaled and centered,alpha,digit,2,987,1130,87.35
+scaled and centered,alpha,digit,3,984,1131,87.0
+scaled and centered,alpha,digit,4,960,1131,84.88
+scaled and centered,alpha,digit,5,924,1134,81.48
+scaled and centered,alpha,digit,6,1077,1132,95.14
+scaled and centered,alpha,digit,7,849,1133,74.93
+scaled and centered,alpha,digit,8,848,1129,75.11
+scaled and centered,alpha,digit,9,732,1133,64.61
+scaled and centered,alpha,writer,0011 CH,550,600,91.67
+scaled and centered,alpha,writer,0012 CH,501,590,84.92
+scaled and centered,alpha,writer,0013 CH,493,584,84.42
+scaled and centered,alpha,writer,0014 CH,536,597,89.78
+scaled and centered,alpha,writer,0015 CH,543,600,90.5
+scaled and centered,alpha,writer,0016 CH,536,600,89.33
+scaled and centered,alpha,writer,0017 CH,458,588,77.89
+scaled and centered,alpha,writer,0018 CH,517,600,86.17
+scaled and centered,alpha,writer,0019 US,547,600,91.17
+scaled and centered,alpha,writer,0020 CH,477,585,81.54
+scaled and centered,alpha,writer,0021 CH,508,600,84.67
+scaled and centered,alpha,writer,0022 AT,495,598,82.78
+scaled and centered,alpha,writer,0023 IT,467,597,78.22
+scaled and centered,alpha,writer,0024 IT,319,597,53.43
+scaled and centered,alpha,writer,0025 RO,517,587,88.07
+scaled and centered,alpha,writer,0026 CH,506,600,84.33
+scaled and centered,alpha,writer,0027 PL,489,594,82.32
+scaled and centered,alpha,writer,0028 PL,416,600,69.33
+scaled and centered,alpha,writer,0029 PL,492,600,82.0
+scaled and centered,gamma,all,,8664,11317,76.56
+scaled and centered,gamma,digit,0,976,1135,85.99
+scaled and centered,gamma,digit,1,627,1129,55.54
+scaled and centered,gamma,digit,2,917,1130,81.15
+scaled and centered,gamma,digit,3,799,1131,70.65
+scaled and centered,gamma,digit,4,735,1131,64.99
+scaled and centered,gamma,digit,5,992,1134,87.48
+scaled and centered,gamma,digit,6,1019,1132,90.02
+scaled and centered,gamma,digit,7,975,1133,86.05
+scaled and centered,gamma,digit,8,834,1129,73.87
+scaled and centered,gamma,digit,9,790,1133,69.73
+scaled and centered,gamma,writer,0011 CH,518,600,86.33
+scaled and centered,gamma,writer,0012 CH,437,590,74.07
+scaled and centered,gamma,writer,0013 CH,447,584,76.54
+scaled and centered,gamma,writer,0014 CH,458,597,76.72
+scaled and centered,gamma,writer,0015 CH,499,600,83.17
+scaled and centered,gamma,writer,0016 CH,482,600,80.33
+scaled and centered,gamma,writer,0017 CH,393,588,66.84
+scaled and centered,gamma,writer,0018 CH,444,600,74.0
+scaled and centered,gamma,writer,0019 US,469,600,78.17
+scaled and centered,gamma,writer,0020 CH,458,585,78.29
+scaled and centered,gamma,writer,0021 CH,460,600,76.67
+scaled and centered,gamma,writer,0022 AT,441,598,73.75
+scaled and centered,gamma,writer,0023 IT,431,597,72.19
+scaled and centered,gamma,writer,0024 IT,335,597,56.11
+scaled and centered,gamma,writer,0025 RO,482,587,82.11
+scaled and centered,gamma,writer,0026 CH,495,600,82.5
+scaled and centered,gamma,writer,0027 PL,515,594,86.7
+scaled and centered,gamma,writer,0028 PL,448,600,74.67
+scaled and centered,gamma,writer,0029 PL,452,600,75.33
+scaled and centered,delta,all,,9179,11317,81.11
+scaled and centered,delta,digit,0,1067,1135,94.01
+scaled and centered,delta,digit,1,693,1129,61.38
+scaled and centered,delta,digit,2,950,1130,84.07
+scaled and centered,delta,digit,3,992,1131,87.71
+scaled and centered,delta,digit,4,962,1131,85.06
+scaled and centered,delta,digit,5,979,1134,86.33
+scaled and centered,delta,digit,6,950,1132,83.92
+scaled and centered,delta,digit,7,1027,1133,90.64
+scaled and centered,delta,digit,8,797,1129,70.59
+scaled and centered,delta,digit,9,762,1133,67.26
+scaled and centered,delta,writer,0011 CH,544,600,90.67
+scaled and centered,delta,writer,0012 CH,455,590,77.12
+scaled and centered,delta,writer,0013 CH,481,584,82.36
+scaled and centered,delta,writer,0014 CH,443,597,74.2
+scaled and centered,delta,writer,0015 CH,523,600,87.17
+scaled and centered,delta,writer,0016 CH,529,600,88.17
+scaled and centered,delta,writer,0017 CH,416,588,70.75
+scaled and centered,delta,writer,0018 CH,517,600,86.17
+scaled and centered,delta,writer,0019 US,516,600,86.0
+scaled and centered,delta,writer,0020 CH,475,585,81.2
+scaled and centered,delta,writer,0021 CH,473,600,78.83
+scaled and centered,delta,writer,0022 AT,450,598,75.25
+scaled and centered,delta,writer,0023 IT,494,597,82.75
+scaled and centered,delta,writer,0024 IT,416,597,69.68
+scaled and centered,delta,writer,0025 RO,504,587,85.86
+scaled and centered,delta,writer,0026 CH,481,600,80.17
+scaled and centered,delta,writer,0027 PL,539,594,90.74
+scaled and centered,delta,writer,0028 PL,434,600,72.33
+scaled and centered,delta,writer,0029 PL,489,600,81.5
 cleaned up,original,all,,8663,11317,76.55
 cleaned up,original,digit,0,1046,1135,92.16
 cleaned up,original,digit,1,818,1129,72.45
@@ -179,3 +179,383 @@ cleaned up,original,writer,0026 CH,492,600,82.0
 cleaned up,original,writer,0027 PL,484,594,81.48
 cleaned up,original,writer,0028 PL,461,600,76.83
 cleaned up,original,writer,0029 PL,454,600,75.67
+cleaned up,beta,all,,9144,11317,80.8
+cleaned up,beta,digit,0,1045,1135,92.07
+cleaned up,beta,digit,1,906,1129,80.25
+cleaned up,beta,digit,2,1088,1130,96.28
+cleaned up,beta,digit,3,972,1131,85.94
+cleaned up,beta,digit,4,1021,1131,90.27
+cleaned up,beta,digit,5,1016,1134,89.59
+cleaned up,beta,digit,6,1051,1132,92.84
+cleaned up,beta,digit,7,775,1133,68.4
+cleaned up,beta,digit,8,680,1129,60.23
+cleaned up,beta,digit,9,590,1133,52.07
+cleaned up,beta,writer,0011 CH,540,600,90.0
+cleaned up,beta,writer,0012 CH,462,590,78.31
+cleaned up,beta,writer,0013 CH,463,584,79.28
+cleaned up,beta,writer,0014 CH,537,597,89.95
+cleaned up,beta,writer,0015 CH,485,600,80.83
+cleaned up,beta,writer,0016 CH,488,600,81.33
+cleaned up,beta,writer,0017 CH,429,588,72.96
+cleaned up,beta,writer,0018 CH,462,600,77.0
+cleaned up,beta,writer,0019 US,509,600,84.83
+cleaned up,beta,writer,0020 CH,492,585,84.1
+cleaned up,beta,writer,0021 CH,492,600,82.0
+cleaned up,beta,writer,0022 AT,460,598,76.92
+cleaned up,beta,writer,0023 IT,430,597,72.03
+cleaned up,beta,writer,0024 IT,403,597,67.5
+cleaned up,beta,writer,0025 RO,488,587,83.13
+cleaned up,beta,writer,0026 CH,504,600,84.0
+cleaned up,beta,writer,0027 PL,522,594,87.88
+cleaned up,beta,writer,0028 PL,484,600,80.67
+cleaned up,beta,writer,0029 PL,494,600,82.33
+cleaned up,alpha,all,,9764,11317,86.28
+cleaned up,alpha,digit,0,1104,1135,97.27
+cleaned up,alpha,digit,1,1024,1129,90.7
+cleaned up,alpha,digit,2,1046,1130,92.57
+cleaned up,alpha,digit,3,986,1131,87.18
+cleaned up,alpha,digit,4,996,1131,88.06
+cleaned up,alpha,digit,5,986,1134,86.95
+cleaned up,alpha,digit,6,1077,1132,95.14
+cleaned up,alpha,digit,7,932,1133,82.26
+cleaned up,alpha,digit,8,921,1129,81.58
+cleaned up,alpha,digit,9,692,1133,61.08
+cleaned up,alpha,writer,0011 CH,538,600,89.67
+cleaned up,alpha,writer,0012 CH,510,590,86.44
+cleaned up,alpha,writer,0013 CH,528,584,90.41
+cleaned up,alpha,writer,0014 CH,539,597,90.28
+cleaned up,alpha,writer,0015 CH,536,600,89.33
+cleaned up,alpha,writer,0016 CH,561,600,93.5
+cleaned up,alpha,writer,0017 CH,469,588,79.76
+cleaned up,alpha,writer,0018 CH,511,600,85.17
+cleaned up,alpha,writer,0019 US,526,600,87.67
+cleaned up,alpha,writer,0020 CH,497,585,84.96
+cleaned up,alpha,writer,0021 CH,517,600,86.17
+cleaned up,alpha,writer,0022 AT,517,598,86.45
+cleaned up,alpha,writer,0023 IT,486,597,81.41
+cleaned up,alpha,writer,0024 IT,426,597,71.36
+cleaned up,alpha,writer,0025 RO,516,587,87.9
+cleaned up,alpha,writer,0026 CH,536,600,89.33
+cleaned up,alpha,writer,0027 PL,515,594,86.7
+cleaned up,alpha,writer,0028 PL,508,600,84.67
+cleaned up,alpha,writer,0029 PL,528,600,88.0
+cleaned up,gamma,all,,9273,11317,81.94
+cleaned up,gamma,digit,0,1053,1135,92.78
+cleaned up,gamma,digit,1,750,1129,66.43
+cleaned up,gamma,digit,2,1024,1130,90.62
+cleaned up,gamma,digit,3,912,1131,80.64
+cleaned up,gamma,digit,4,792,1131,70.03
+cleaned up,gamma,digit,5,1013,1134,89.33
+cleaned up,gamma,digit,6,996,1132,87.99
+cleaned up,gamma,digit,7,1039,1133,91.7
+cleaned up,gamma,digit,8,870,1129,77.06
+cleaned up,gamma,digit,9,824,1133,72.73
+cleaned up,gamma,writer,0011 CH,556,600,92.67
+cleaned up,gamma,writer,0012 CH,450,590,76.27
+cleaned up,gamma,writer,0013 CH,472,584,80.82
+cleaned up,gamma,writer,0014 CH,480,597,80.4
+cleaned up,gamma,writer,0015 CH,512,600,85.33
+cleaned up,gamma,writer,0016 CH,531,600,88.5
+cleaned up,gamma,writer,0017 CH,439,588,74.66
+cleaned up,gamma,writer,0018 CH,471,600,78.5
+cleaned up,gamma,writer,0019 US,488,600,81.33
+cleaned up,gamma,writer,0020 CH,475,585,81.2
+cleaned up,gamma,writer,0021 CH,466,600,77.67
+cleaned up,gamma,writer,0022 AT,458,598,76.59
+cleaned up,gamma,writer,0023 IT,457,597,76.55
+cleaned up,gamma,writer,0024 IT,419,597,70.18
+cleaned up,gamma,writer,0025 RO,519,587,88.42
+cleaned up,gamma,writer,0026 CH,524,600,87.33
+cleaned up,gamma,writer,0027 PL,531,594,89.39
+cleaned up,gamma,writer,0028 PL,520,600,86.67
+cleaned up,gamma,writer,0029 PL,505,600,84.17
+cleaned up,delta,all,,9696,11317,85.68
+cleaned up,delta,digit,0,1102,1135,97.09
+cleaned up,delta,digit,1,801,1129,70.95
+cleaned up,delta,digit,2,1041,1130,92.12
+cleaned up,delta,digit,3,1013,1131,89.57
+cleaned up,delta,digit,4,944,1131,83.47
+cleaned up,delta,digit,5,1016,1134,89.59
+cleaned up,delta,digit,6,1003,1132,88.6
+cleaned up,delta,digit,7,1057,1133,93.29
+cleaned up,delta,digit,8,882,1129,78.12
+cleaned up,delta,digit,9,837,1133,73.87
+cleaned up,delta,writer,0011 CH,555,600,92.5
+cleaned up,delta,writer,0012 CH,484,590,82.03
+cleaned up,delta,writer,0013 CH,501,584,85.79
+cleaned up,delta,writer,0014 CH,459,597,76.88
+cleaned up,delta,writer,0015 CH,541,600,90.17
+cleaned up,delta,writer,0016 CH,554,600,92.33
+cleaned up,delta,writer,0017 CH,446,588,75.85
+cleaned up,delta,writer,0018 CH,530,600,88.33
+cleaned up,delta,writer,0019 US,503,600,83.83
+cleaned up,delta,writer,0020 CH,498,585,85.13
+cleaned up,delta,writer,0021 CH,482,600,80.33
+cleaned up,delta,writer,0022 AT,468,598,78.26
+cleaned up,delta,writer,0023 IT,516,597,86.43
+cleaned up,delta,writer,0024 IT,456,597,76.38
+cleaned up,delta,writer,0025 RO,560,587,95.4
+cleaned up,delta,writer,0026 CH,504,600,84.0
+cleaned up,delta,writer,0027 PL,568,594,95.62
+cleaned up,delta,writer,0028 PL,520,600,86.67
+cleaned up,delta,writer,0029 PL,551,600,91.83
+cleaned up and straightened,original,all,,8500,11317,75.11
+cleaned up and straightened,original,digit,0,1045,1135,92.07
+cleaned up and straightened,original,digit,1,805,1129,71.3
+cleaned up and straightened,original,digit,2,1079,1130,95.49
+cleaned up and straightened,original,digit,3,979,1131,86.56
+cleaned up and straightened,original,digit,4,686,1131,60.65
+cleaned up and straightened,original,digit,5,1038,1134,91.53
+cleaned up and straightened,original,digit,6,1093,1132,96.55
+cleaned up and straightened,original,digit,7,438,1133,38.66
+cleaned up and straightened,original,digit,8,987,1129,87.42
+cleaned up and straightened,original,digit,9,350,1133,30.89
+cleaned up and straightened,original,writer,0011 CH,495,600,82.5
+cleaned up and straightened,original,writer,0012 CH,466,590,78.98
+cleaned up and straightened,original,writer,0013 CH,487,584,83.39
+cleaned up and straightened,original,writer,0014 CH,496,597,83.08
+cleaned up and straightened,original,writer,0015 CH,439,600,73.17
+cleaned up and straightened,original,writer,0016 CH,477,600,79.5
+cleaned up and straightened,original,writer,0017 CH,374,588,63.61
+cleaned up and straightened,original,writer,0018 CH,350,600,58.33
+cleaned up and straightened,original,writer,0019 US,554,600,92.33
+cleaned up and straightened,original,writer,0020 CH,452,585,77.26
+cleaned up and straightened,original,writer,0021 CH,459,600,76.5
+cleaned up and straightened,original,writer,0022 AT,426,598,71.24
+cleaned up and straightened,original,writer,0023 IT,388,597,64.99
+cleaned up and straightened,original,writer,0024 IT,337,597,56.45
+cleaned up and straightened,original,writer,0025 RO,462,587,78.71
+cleaned up and straightened,original,writer,0026 CH,501,600,83.5
+cleaned up and straightened,original,writer,0027 PL,480,594,80.81
+cleaned up and straightened,original,writer,0028 PL,447,600,74.5
+cleaned up and straightened,original,writer,0029 PL,410,600,68.33
+cleaned up and straightened,beta,all,,9220,11317,81.47
+cleaned up and straightened,beta,digit,0,1047,1135,92.25
+cleaned up and straightened,beta,digit,1,873,1129,77.33
+cleaned up and straightened,beta,digit,2,1088,1130,96.28
+cleaned up and straightened,beta,digit,3,993,1131,87.8
+cleaned up and straightened,beta,digit,4,1000,1131,88.42
+cleaned up and straightened,beta,digit,5,1047,1134,92.33
+cleaned up and straightened,beta,digit,6,1061,1132,93.73
+cleaned up and straightened,beta,digit,7,786,1133,69.37
+cleaned up and straightened,beta,digit,8,737,1129,65.28
+cleaned up and straightened,beta,digit,9,588,1133,51.9
+cleaned up and straightened,beta,writer,0011 CH,541,600,90.17
+cleaned up and straightened,beta,writer,0012 CH,470,590,79.66
+cleaned up and straightened,beta,writer,0013 CH,484,584,82.88
+cleaned up and straightened,beta,writer,0014 CH,551,597,92.29
+cleaned up and straightened,beta,writer,0015 CH,499,600,83.17
+cleaned up and straightened,beta,writer,0016 CH,481,600,80.17
+cleaned up and straightened,beta,writer,0017 CH,430,588,73.13
+cleaned up and straightened,beta,writer,0018 CH,416,600,69.33
+cleaned up and straightened,beta,writer,0019 US,519,600,86.5
+cleaned up and straightened,beta,writer,0020 CH,501,585,85.64
+cleaned up and straightened,beta,writer,0021 CH,487,600,81.17
+cleaned up and straightened,beta,writer,0022 AT,460,598,76.92
+cleaned up and straightened,beta,writer,0023 IT,424,597,71.02
+cleaned up and straightened,beta,writer,0024 IT,399,597,66.83
+cleaned up and straightened,beta,writer,0025 RO,513,587,87.39
+cleaned up and straightened,beta,writer,0026 CH,532,600,88.67
+cleaned up and straightened,beta,writer,0027 PL,533,594,89.73
+cleaned up and straightened,beta,writer,0028 PL,491,600,81.83
+cleaned up and straightened,beta,writer,0029 PL,489,600,81.5
+cleaned up and straightened,alpha,all,,9802,11317,86.61
+cleaned up and straightened,alpha,digit,0,1106,1135,97.44
+cleaned up and straightened,alpha,digit,1,1008,1129,89.28
+cleaned up and straightened,alpha,digit,2,1061,1130,93.89
+cleaned up and straightened,alpha,digit,3,1003,1131,88.68
+cleaned up and straightened,alpha,digit,4,962,1131,85.06
+cleaned up and straightened,alpha,digit,5,1022,1134,90.12
+cleaned up and straightened,alpha,digit,6,1067,1132,94.26
+cleaned up and straightened,alpha,digit,7,939,1133,82.88
+cleaned up and straightened,alpha,digit,8,938,1129,83.08
+cleaned up and straightened,alpha,digit,9,696,1133,61.43
+cleaned up and straightened,alpha,writer,0011 CH,543,600,90.5
+cleaned up and straightened,alpha,writer,0012 CH,512,590,86.78
+cleaned up and straightened,alpha,writer,0013 CH,539,584,92.29
+cleaned up and straightened,alpha,writer,0014 CH,576,597,96.48
+cleaned up and straightened,alpha,writer,0015 CH,532,600,88.67
+cleaned up and straightened,alpha,writer,0016 CH,562,600,93.67
+cleaned up and straightened,alpha,writer,0017 CH,464,588,78.91
+cleaned up and straightened,alpha,writer,0018 CH,486,600,81.0
+cleaned up and straightened,alpha,writer,0019 US,529,600,88.17
+cleaned up and straightened,alpha,writer,0020 CH,507,585,86.67
+cleaned up and straightened,alpha,writer,0021 CH,519,600,86.5
+cleaned up and straightened,alpha,writer,0022 AT,499,598,83.44
+cleaned up and straightened,alpha,writer,0023 IT,472,597,79.06
+cleaned up and straightened,alpha,writer,0024 IT,428,597,71.69
+cleaned up and straightened,alpha,writer,0025 RO,522,587,88.93
+cleaned up and straightened,alpha,writer,0026 CH,550,600,91.67
+cleaned up and straightened,alpha,writer,0027 PL,532,594,89.56
+cleaned up and straightened,alpha,writer,0028 PL,513,600,85.5
+cleaned up and straightened,alpha,writer,0029 PL,517,600,86.17
+cleaned up and straightened,gamma,all,,10266,11317,90.71
+cleaned up and straightened,gamma,digit,0,1071,1135,94.36
+cleaned up and straightened,gamma,digit,1,1068,1129,94.6
+cleaned up and straightened,gamma,digit,2,1079,1130,95.49
+cleaned up and straightened,gamma,digit,3,995,1131,87.98
+cleaned up and straightened,gamma,digit,4,1023,1131,90.45
+cleaned up and straightened,gamma,digit,5,1062,1134,93.65
+cleaned up and straightened,gamma,digit,6,1094,1132,96.64
+cleaned up and straightened,gamma,digit,7,1020,1133,90.03
+cleaned up and straightened,gamma,digit,8,937,1129,82.99
+cleaned up and straightened,gamma,digit,9,917,1133,80.94
+cleaned up and straightened,gamma,writer,0011 CH,572,600,95.33
+cleaned up and straightened,gamma,writer,0012 CH,523,590,88.64
+cleaned up and straightened,gamma,writer,0013 CH,561,584,96.06
+cleaned up and straightened,gamma,writer,0014 CH,582,597,97.49
+cleaned up and straightened,gamma,writer,0015 CH,562,600,93.67
+cleaned up and straightened,gamma,writer,0016 CH,565,600,94.17
+cleaned up and straightened,gamma,writer,0017 CH,522,588,88.78
+cleaned up and straightened,gamma,writer,0018 CH,535,600,89.17
+cleaned up and straightened,gamma,writer,0019 US,521,600,86.83
+cleaned up and straightened,gamma,writer,0020 CH,543,585,92.82
+cleaned up and straightened,gamma,writer,0021 CH,535,600,89.17
+cleaned up and straightened,gamma,writer,0022 AT,535,598,89.46
+cleaned up and straightened,gamma,writer,0023 IT,500,597,83.75
+cleaned up and straightened,gamma,writer,0024 IT,441,597,73.87
+cleaned up and straightened,gamma,writer,0025 RO,542,587,92.33
+cleaned up and straightened,gamma,writer,0026 CH,568,600,94.67
+cleaned up and straightened,gamma,writer,0027 PL,571,594,96.13
+cleaned up and straightened,gamma,writer,0028 PL,542,600,90.33
+cleaned up and straightened,gamma,writer,0029 PL,546,600,91.0
+cleaned up and straightened,delta,all,,10546,11317,93.19
+cleaned up and straightened,delta,digit,0,1106,1135,97.44
+cleaned up and straightened,delta,digit,1,1078,1129,95.48
+cleaned up and straightened,delta,digit,2,1083,1130,95.84
+cleaned up and straightened,delta,digit,3,1041,1131,92.04
+cleaned up and straightened,delta,digit,4,1041,1131,92.04
+cleaned up and straightened,delta,digit,5,1104,1134,97.35
+cleaned up and straightened,delta,digit,6,1098,1132,97.0
+cleaned up and straightened,delta,digit,7,1079,1133,95.23
+cleaned up and straightened,delta,digit,8,951,1129,84.23
+cleaned up and straightened,delta,digit,9,965,1133,85.17
+cleaned up and straightened,delta,writer,0011 CH,580,600,96.67
+cleaned up and straightened,delta,writer,0012 CH,538,590,91.19
+cleaned up and straightened,delta,writer,0013 CH,564,584,96.58
+cleaned up and straightened,delta,writer,0014 CH,590,597,98.83
+cleaned up and straightened,delta,writer,0015 CH,574,600,95.67
+cleaned up and straightened,delta,writer,0016 CH,575,600,95.83
+cleaned up and straightened,delta,writer,0017 CH,542,588,92.18
+cleaned up and straightened,delta,writer,0018 CH,535,600,89.17
+cleaned up and straightened,delta,writer,0019 US,537,600,89.5
+cleaned up and straightened,delta,writer,0020 CH,551,585,94.19
+cleaned up and straightened,delta,writer,0021 CH,562,600,93.67
+cleaned up and straightened,delta,writer,0022 AT,542,598,90.64
+cleaned up and straightened,delta,writer,0023 IT,525,597,87.94
+cleaned up and straightened,delta,writer,0024 IT,483,597,80.9
+cleaned up and straightened,delta,writer,0025 RO,561,587,95.57
+cleaned up and straightened,delta,writer,0026 CH,572,600,95.33
+cleaned up and straightened,delta,writer,0027 PL,576,594,96.97
+cleaned up and straightened,delta,writer,0028 PL,559,600,93.17
+cleaned up and straightened,delta,writer,0029 PL,580,600,96.67
+MNIST test,original,all,,9511,10000,95.11
+MNIST test,original,digit,0,947,980,96.63
+MNIST test,original,digit,1,1109,1135,97.71
+MNIST test,original,digit,2,992,1032,96.12
+MNIST test,original,digit,3,958,1010,94.85
+MNIST test,original,digit,4,937,982,95.42
+MNIST test,original,digit,5,841,892,94.28
+MNIST test,original,digit,6,937,958,97.81
+MNIST test,original,digit,7,958,1028,93.19
+MNIST test,original,digit,8,893,974,91.68
+MNIST test,original,digit,9,939,1009,93.06
+MNIST test,beta,all,,9210,10000,92.1
+MNIST test,beta,digit,0,895,980,91.33
+MNIST test,beta,digit,1,1107,1135,97.53
+MNIST test,beta,digit,2,966,1032,93.6
+MNIST test,beta,digit,3,904,1010,89.5
+MNIST test,beta,digit,4,932,982,94.91
+MNIST test,beta,digit,5,833,892,93.39
+MNIST test,beta,digit,6,901,958,94.05
+MNIST test,beta,digit,7,940,1028,91.44
+MNIST test,beta,digit,8,813,974,83.47
+MNIST test,beta,digit,9,919,1009,91.08
+MNIST test,alpha,all,,9243,10000,92.43
+MNIST test,alpha,digit,0,954,980,97.35
+MNIST test,alpha,digit,1,1110,1135,97.8
+MNIST test,alpha,digit,2,958,1032,92.83
+MNIST test,alpha,digit,3,932,1010,92.28
+MNIST test,alpha,digit,4,951,982,96.84
+MNIST test,alpha,digit,5,780,892,87.44
+MNIST test,alpha,digit,6,905,958,94.47
+MNIST test,alpha,digit,7,879,1028,85.51
+MNIST test,alpha,digit,8,877,974,90.04
+MNIST test,alpha,digit,9,897,1009,88.9
+MNIST test,gamma,all,,7522,10000,75.22
+MNIST test,gamma,digit,0,750,980,76.53
+MNIST test,gamma,digit,1,700,1135,61.67
+MNIST test,gamma,digit,2,932,1032,90.31
+MNIST test,gamma,digit,3,848,1010,83.96
+MNIST test,gamma,digit,4,730,982,74.34
+MNIST test,gamma,digit,5,703,892,78.81
+MNIST test,gamma,digit,6,731,958,76.3
+MNIST test,gamma,digit,7,558,1028,54.28
+MNIST test,gamma,digit,8,862,974,88.5
+MNIST test,gamma,digit,9,708,1009,70.17
+MNIST test,delta,all,,7676,10000,76.76
+MNIST test,delta,digit,0,890,980,90.82
+MNIST test,delta,digit,1,618,1135,54.45
+MNIST test,delta,digit,2,835,1032,80.91
+MNIST test,delta,digit,3,830,1010,82.18
+MNIST test,delta,digit,4,901,982,91.75
+MNIST test,delta,digit,5,736,892,82.51
+MNIST test,delta,digit,6,726,958,75.78
+MNIST test,delta,digit,7,721,1028,70.14
+MNIST test,delta,digit,8,779,974,79.98
+MNIST test,delta,digit,9,640,1009,63.43
+"MNIST test, straightened",original,all,,9467,10000,94.67
+"MNIST test, straightened",original,digit,0,949,980,96.84
+"MNIST test, straightened",original,digit,1,1103,1135,97.18
+"MNIST test, straightened",original,digit,2,993,1032,96.22
+"MNIST test, straightened",original,digit,3,950,1010,94.06
+"MNIST test, straightened",original,digit,4,935,982,95.21
+"MNIST test, straightened",original,digit,5,823,892,92.26
+"MNIST test, straightened",original,digit,6,942,958,98.33
+"MNIST test, straightened",original,digit,7,948,1028,92.22
+"MNIST test, straightened",original,digit,8,927,974,95.17
+"MNIST test, straightened",original,digit,9,897,1009,88.9
+"MNIST test, straightened",beta,all,,9349,10000,93.49
+"MNIST test, straightened",beta,digit,0,958,980,97.76
+"MNIST test, straightened",beta,digit,1,1103,1135,97.18
+"MNIST test, straightened",beta,digit,2,977,1032,94.67
+"MNIST test, straightened",beta,digit,3,969,1010,95.94
+"MNIST test, straightened",beta,digit,4,968,982,98.57
+"MNIST test, straightened",beta,digit,5,829,892,92.94
+"MNIST test, straightened",beta,digit,6,902,958,94.15
+"MNIST test, straightened",beta,digit,7,982,1028,95.53
+"MNIST test, straightened",beta,digit,8,781,974,80.18
+"MNIST test, straightened",beta,digit,9,880,1009,87.22
+"MNIST test, straightened",alpha,all,,9409,10000,94.09
+"MNIST test, straightened",alpha,digit,0,974,980,99.39
+"MNIST test, straightened",alpha,digit,1,1122,1135,98.85
+"MNIST test, straightened",alpha,digit,2,972,1032,94.19
+"MNIST test, straightened",alpha,digit,3,958,1010,94.85
+"MNIST test, straightened",alpha,digit,4,966,982,98.37
+"MNIST test, straightened",alpha,digit,5,811,892,90.92
+"MNIST test, straightened",alpha,digit,6,904,958,94.36
+"MNIST test, straightened",alpha,digit,7,962,1028,93.58
+"MNIST test, straightened",alpha,digit,8,859,974,88.19
+"MNIST test, straightened",alpha,digit,9,881,1009,87.31
+"MNIST test, straightened",gamma,all,,8932,10000,89.32
+"MNIST test, straightened",gamma,digit,0,951,980,97.04
+"MNIST test, straightened",gamma,digit,1,1101,1135,97.0
+"MNIST test, straightened",gamma,digit,2,887,1032,85.95
+"MNIST test, straightened",gamma,digit,3,926,1010,91.68
+"MNIST test, straightened",gamma,digit,4,814,982,82.89
+"MNIST test, straightened",gamma,digit,5,791,892,88.68
+"MNIST test, straightened",gamma,digit,6,923,958,96.35
+"MNIST test, straightened",gamma,digit,7,773,1028,75.19
+"MNIST test, straightened",gamma,digit,8,888,974,91.17
+"MNIST test, straightened",gamma,digit,9,878,1009,87.02
+"MNIST test, straightened",delta,all,,9277,10000,92.77
+"MNIST test, straightened",delta,digit,0,967,980,98.67
+"MNIST test, straightened",delta,digit,1,1077,1135,94.89
+"MNIST test, straightened",delta,digit,2,931,1032,90.21
+"MNIST test, straightened",delta,digit,3,963,1010,95.35
+"MNIST test, straightened",delta,digit,4,916,982,93.28
+"MNIST test, straightened",delta,digit,5,848,892,95.07
+"MNIST test, straightened",delta,digit,6,852,958,88.94
+"MNIST test, straightened",delta,digit,7,951,1028,92.51
+"MNIST test, straightened",delta,digit,8,899,974,92.3
+"MNIST test, straightened",delta,digit,9,873,1009,86.52

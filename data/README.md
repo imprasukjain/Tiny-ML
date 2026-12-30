@@ -20,7 +20,9 @@ The [LIBSVM mirror](https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/mult
 
 ## Pen-and-paper digits
 
-[kensanata/numbers](https://github.com/kensanata/numbers), by Alex Schroeder and contributors, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). We use the manual collection: scans of digits written by 29 people. The first ten writers helped to fit Model Alpha. The other 19 are the test in [handwriting.py](../tests/handwriting.py). [pen.py](../search/alpha/pen.py) downloads commit `fb1f8fb` into .cache on the first run.
+[kensanata/numbers](https://github.com/kensanata/numbers), by Alex Schroeder and contributors, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The manual collection has scans of digits written by 29 people. The first ten writers helped to fit Models Alpha, Gamma and Delta. The other 19 are the test in [handwriting.py](../tests/handwriting.py). [pen.py](../search/alpha/pen.py) downloads commit `fb1f8fb` into .cache on the first run.
+
+The same repository has over 800,000 digits cut from documents, sorted automatically and without a record of the writers. A fixed random sample of 80,000 helped to fit Models Gamma and Delta. [documents.py](../search/gamma/documents.py) downloads them.
 
 ## Input preparation
 
