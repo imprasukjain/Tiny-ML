@@ -1,6 +1,6 @@
 # How the classifier works
 
-Both models are this program, with a different string in the quotes. `X` is a 28 × 28 picture, bright ink on black, and `p` is the digit.
+Models Alpha, Beta and Gamma are this program, with a different string in the quotes. [Model Delta](#model-delta) is the same with a longer one. `X` is a 28 × 28 picture, bright ink on black, and `p` is the digit.
 
 ```python
 from numpy import*
@@ -93,9 +93,13 @@ The arithmetic must be signed 64-bit integers. In floating point or 32 bits the 
 
 93 printable characters can stand in the quotes without an escape, so the string holds at most 57 × log₂ 93 = 373 bits, or 47 bytes. NumPy, Python and the preparation of the picture are not counted.
 
+## Model Delta
+
+Delta ends in `.T[:4,:4].flat)`. That keeps four waves down the page and four half waves across it, for 4 × 4 × 6 = 96 measurements. The shortest wave down the page is now 9 pixels long. The ending is four bytes shorter than `.T[:,:3].flat[:57])`, so with 96 characters the program takes 93 + 96 = 189 bytes. Everything else on this page still holds, with `v = n // 6 % 4` and `h = n // 24`.
+
 ## What the picture has to look like
 
-The classifier expects what MNIST gives it: one digit, bright on black, about 20 pixels on its long side, centered by weight in 28 × 28. How a picture gets there matters as much as the string. On pen-and-paper digits, Model Alpha scores 82.8% when the scan is only scaled and centered, and 86.3% after the [clean-up](../photo/README.md).
+The classifier expects what MNIST gives it: one digit, bright on black, about 20 pixels on its long side, centered by weight in 28 × 28. How a picture gets there matters as much as the string. On pen-and-paper digits, Model Alpha scores 82.8% when the scan is only scaled and centered, and 86.3% after the [clean-up](../photo/README.md). Gamma and Delta also expect the digit to be [straightened](../photo/straighten.py).
 
 ## On a microcontroller
 

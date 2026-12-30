@@ -3,6 +3,7 @@ import cv2
 import numpy as np
 
 from read_photo import MODELS, ROOT, Reader, load
+from straighten import straighten
 from cleaner import find_digits
 
 READERS = {name: Reader(name) for name in MODELS}
@@ -22,7 +23,7 @@ def paper(n, size=260, ink=25, sheet=235):
         cv2.polylines(a, [np.array(corners)], False, ink, t, cv2.LINE_AA)
     return a
 
-def read(picture, model='alpha'):
+def read(picture, model='delta'):
     return [READERS[model](d.pixels)[0] for d in find_digits(picture)]
 
 def test_batch_formula_matches_the_program():
@@ -30,12 +31,20 @@ def test_batch_formula_matches_the_program():
     for reader in READERS.values():
         for _ in range(100):
             x = r.uniform(0, 255, (28, 28))
-            assert reader(x)[0] == reader.scores(x).argmin()
+            assert reader.digit(x) == reader.scores(x).argmin()
 
 def test_sample_note():
-    for model in ('alpha', 'original'):
+    for model, wrong in (('gamma', 0), ('delta', 0), ('alpha', 1), ('original', 1)):
         found = read(load(ROOT / 'photo/note.png'), model)
-        assert len(found) == 8 and sum(a == b for a, b in zip(found, [2, 9, 1, 2, 2, 0, 2, 6])) >= 7, (model, found)
+        assert len(found) == 8 and sum(a != b for a, b in zip(found, [2, 9, 1, 2, 2, 0, 2, 6])) <= wrong, (model, found)
+
+def test_straighten():
+    upright = find_digits(paper(1))[0].pixels
+    for lean in (-.3, .3):
+        a = cv2.warpAffine(paper(1), np.float32([[1, lean, -130 * lean], [0, 1, 0]]), (260, 260), borderValue=235)
+        slanted = find_digits(a)[0].pixels
+        assert np.abs(straighten(slanted) - straighten(upright)).mean() < .5 * np.abs(slanted - upright).mean()
+    assert (straighten(np.zeros((28, 28))) == 0).all()
 
 def test_light_and_colour():
     for n in (0, 1, 3, 7):

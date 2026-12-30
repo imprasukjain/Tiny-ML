@@ -52,7 +52,7 @@ def classify(x, w):
 def check():
     images = np.frombuffer(gzip.open(ROOT / 'data/t10k-images-idx3-ubyte.gz').read(), np.uint8, offset=16)
     images = images.reshape(-1, 28, 28)[:200].astype(float)
-    for name in ('alpha', 'beta'):
+    for name in ('alpha', 'beta', 'gamma'):
         source = (ROOT / f'models/{name}.py').read_bytes()
         seed, program = source.split(b'"')[1], compile(source, name, 'exec')
         w = weights(seed)
