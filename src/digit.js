@@ -6,7 +6,8 @@ const models={
  'Model Beta':makePowers(@BETA@),
  'Model Alpha':makePowers(@ALPHA@),
  'Model Gamma':makePowers(@GAMMA@),
- 'Model Delta':makePowers(@DELTA@)
+ 'Model Delta':makePowers(@DELTA@),
+ 'Model Epsilon':makePowers(@EPSILON@)
 };
 function wave(n,f,size,real){
  const a=2*Math.PI*n*f/size, m=real&&n!==0&&n!==27?2:1;
@@ -14,13 +15,13 @@ function wave(n,f,size,real){
 }
 const basis=(size,bins,n,real=false)=>Array.from({length:bins},(_,f)=>
  Array.from({length:n},(_,k)=>wave(k,f,size,real)));
-const by=basis(28,4,28),bx=basis(54,4,28,true),ba=basis(3,3,3);
+const by=basis(28,4,28),bx=basis(54,5,28,true),ba=basis(3,3,3);
 function grad(x,i,stride){
  const pos=stride===28?Math.floor(i/28):i%28;
  return pos===0?x[i+stride]-x[i]:pos===27?x[i]-x[i-stride]:(x[i+stride]-x[i-stride])/2;
 }
 // Slide each row sideways until the ink leans neither way, then center it by weight.
-// The same step as photo/straighten.py. Models Gamma and Delta use it.
+// The same step as photo/straighten.py. Models Gamma, Delta and Epsilon use it.
 function straighten(x){
  let total=0,sr=0,sc=0,srr=0,src=0;
  for(let i=0;i<784;i++){
@@ -40,10 +41,10 @@ function straighten(x){
 }
 function measure(x,rows){
  // d(d(X)) has shape [3,2,28,28]. Evaluate only the required inverse Fourier
- // coefficients, 57 from three rows or 96 from four. The real transform has width 54.
+ // coefficients, 57 from three rows or 120 from four. Model Delta uses the first 96. The real transform has width 54.
  const g=[new Float64Array(784),new Float64Array(784)];
  for(let i=0;i<784;i++){g[0][i]=grad(x,i,28);g[1][i]=grad(x,i,1)}
- const size=rows===3?57:96,z=new Float64Array(size),field=new Float64Array(784);
+ const size=rows===3?57:120,z=new Float64Array(size),field=new Float64Array(784);
  for(let a=0;a<3;a++)for(let b=0;b<2;b++){
    for(let i=0;i<784;i++)field[i]=x[i]*(a===0?g[1][i]-g[0][i]:grad(g[b],i,a===1?28:1));
    for(let y=0;y<rows;y++){
@@ -55,7 +56,7 @@ function measure(x,rows){
          R[c]+=v*re; I[c]+=v*im;
        }
      }
-     for(let u=0;u<(rows===4||y===0?4:3);u++){
+     for(let u=0;u<(rows===4?5:y===0?4:3);u++){
        let re=0,im=0;
        for(let c=0;c<28;c++){
          const [cr,ci]=bx[u][c];
@@ -74,7 +75,8 @@ function measure(x,rows){
 // shared positive normalization factor can be left out.
 function readDigit(x){
  const upright=straighten(x),plain=measure(x,3);
- const inputs={'Model Gamma':measure(upright,3),'Model Delta':measure(upright,4)};
+ const long=measure(upright,4);
+ const inputs={'Model Gamma':measure(upright,3),'Model Delta':long,'Model Epsilon':long};
  return Object.fromEntries(Object.entries(models).map(([name,powers])=>{
    const z=inputs[name]||plain;
    const scores=powers.map(row=>row.reduce((s,v,i)=>s+v*z[i],0));

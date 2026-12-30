@@ -9,18 +9,21 @@
 | [Alpha](models/alpha.py) | 154 B | 86.61% | 94.09% |
 | [Gamma](models/gamma.py) | 154 B | 90.71% | 89.32% |
 | [Delta](models/delta.py) | 189 B | **93.19%** | 92.77% |
+| [Epsilon](models/epsilon.py) | 213 B | 92.79% | 93.21% |
+
+Epsilon is the one for drawing on a screen. It gives up a little on paper and reads 1s with a foot and slanted 3s, which the others mostly miss.
 
 Digits are [cleaned up](photo/README.md), and straightened for every model except the original, which does better without. Those steps are not counted in the program size. [More on this comparison](#pen-on-paper).
 
-**[Try the live demo](https://imprasukjain.github.io/Tiny-ML/)** · [Download it](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
+**[Try the live demo](https://imprasukjain.github.io/Tiny-ML/)** · [Download it](https://github.com/imprasukjain/Tiny-ML/raw/refs/heads/main/index.html) · [How it works](docs/architecture.md) · How we found [Beta](search/README.md), [Alpha](search/alpha/README.md), [Gamma and Delta](search/gamma/README.md), [Epsilon](search/epsilon/README.md) · [Benchmark CSV](results/stress.csv) · [Photo reader](photo/README.md) · [Arduino Uno R3](arduino/README.md) · [Datasets](data/README.md)
 
-[![A slanted handwritten 9 in the demo. The original reads it as an 8 and Model Delta as a 9.](docs/demo.png)](https://imprasukjain.github.io/Tiny-ML/)
+[![A slanted handwritten 9 in the demo. The original reads it as an 8 and Model Epsilon as a 9.](docs/demo.png)](https://imprasukjain.github.io/Tiny-ML/)
 
 ## Try it
 
-Open the [live demo](https://imprasukjain.github.io/Tiny-ML/), or download [index.html](index.html) and open it in a browser. Either way, everything runs on your device. Draw one digit, or pick a sample, and the original and Model Delta read it side by side. Switch from Delta to Gamma, Alpha or Beta to compare any of them with the original. Try shifting the input four pixels to the right. Open **Stress tests** to compare all five across thousands of images.
+Open the [live demo](https://imprasukjain.github.io/Tiny-ML/), or download [index.html](index.html) and open it in a browser. Either way, everything runs on your device. Draw one digit, or pick a sample, and the original and Model Epsilon read it side by side. Switch from Epsilon to Delta, Gamma, Alpha or Beta to compare any of them with the original. Try shifting the input four pixels to the right. Open **Stress tests** to compare all six across thousands of images.
 
-The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them, and Gamma and Delta nine each. On the ten MNIST samples it's the other way round: the original reads nine, Delta eight and Gamma seven.
+The opening sample is a real disagreement. The ten pen-and-paper samples were picked by a [fixed rule](src/pen_samples.py), one from each of ten people. The original reads eight of them, and Gamma, Delta and Epsilon nine each. Of the ten MNIST samples, Epsilon reads all ten, the original nine, Delta eight and Gamma seven.
 
 ## What fits in 57 bytes?
 
@@ -29,6 +32,7 @@ The opening sample is a real disagreement. The ten pen-and-paper samples were pi
 | One weight string | 57 B | ASCII values that generate 10 × 57 coefficients |
 | One Python classifier | 154 B | The string, NumPy import and prediction expression |
 | Model Delta | 189 B | The same, with 96 characters and 96 measurements |
+| Model Epsilon | 213 B | The same, with 120 of each |
 | One grayscale image | 784 B | 28 × 28 unsigned bytes |
 | Uno R3 program | 9,580 B | Alpha, Beta, Gamma and Delta, straightening, feature extraction, serial input and one demo image |
 
@@ -52,7 +56,7 @@ Each classifier multiplies the input by second differences, applies an inverse r
 
 ### Pen on paper
 
-11,317 scanned digits from 19 people. No search here used them, and Gamma and Delta were scored on them once, after their strings were chosen.
+11,317 scanned digits from 19 people. No search here used them, and Gamma and Delta were scored on them once, after their strings were chosen. Epsilon's size was chosen with these scores in view, so its score is slightly less strict.
 
 | Model | Scaled and centered | Cleaned up | Cleaned up and straightened |
 | --- | ---: | ---: | ---: |
@@ -61,8 +65,9 @@ Each classifier multiplies the input by second differences, applies an inverse r
 | Alpha | 82.77% | 86.28% | **86.61%** |
 | Gamma | 76.56% | 81.94% | **90.71%** |
 | Delta | 81.11% | 85.68% | **93.19%** |
+| Epsilon | 78.02% | 83.30% | **92.79%** |
 
-At the same size as the original, Gamma reads 1,603 more digits correctly. Delta reads 1,883 more with 35 extra bytes. Both beat the original for 18 of the 19 writers.
+At the same size as the original, Gamma reads 1,603 more digits correctly. Delta reads 1,883 more with 35 extra bytes. Both beat the original for 18 of the 19 writers, and Epsilon for all 19.
 
 What differs is mostly the training data. The original gets 30% of these 9s and 42% of these 7s, and Delta gets 85% and 95%. Beta was fitted on small, tidy digits. Alpha added pen digits from ten other people. Gamma and Delta added 80,000 digits cut from documents, whose writers aren't recorded, so an overlap with the 19 can't be ruled out. The price is accuracy on MNIST.
 
@@ -87,13 +92,13 @@ Here Beta leads on average. Alpha leads on clean MNIST and UCI. On 1,009 clean M
 
 Accuracy averaged over 14 independent changes to the clean inputs, including shifts, blur, rotation, noise, lighting, center blocking and inversion. We kept the original labels even when a change obscured the digit.
 
-| Source | Images | Original | Beta | Alpha | Gamma | Delta |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pen on paper | 11,317 | 67.55% | 69.86% | 72.99% | 78.77% | **81.48%** |
-| MNIST, excluding demos | 9,990 | **80.48%** | 76.43% | 76.92% | 76.45% | 79.33% |
-| UCI Optical Digits | 1,797 | 57.72% | 68.90% | 69.77% | 72.09% | **73.22%** |
+| Source | Images | Original | Beta | Alpha | Gamma | Delta | Epsilon |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pen on paper | 11,317 | 67.55% | 69.86% | 72.99% | 78.77% | **81.48%** | 81.44% |
+| MNIST, excluding demos | 9,990 | **80.48%** | 76.43% | 76.92% | 76.45% | 79.33% | 80.37% |
+| UCI Optical Digits | 1,797 | 57.72% | 68.90% | 69.77% | 72.09% | 73.22% | **76.83%** |
 
-Straightening also centers the digit, so shifts hardly affect Gamma and Delta. They do worse than the others when the center is blocked, and heavy blur defeats all five. Only Alpha and Beta have been run on USPS. The [255 rows](results/stress.csv) cover 1,793,010 predictions.
+Straightening also centers the digit, so shifts hardly affect Gamma, Delta and Epsilon. They do worse than the others when the center is blocked, and heavy blur defeats all six. Only Alpha and Beta have been run on USPS. The [300 rows](results/stress.csv) cover 2,139,570 predictions.
 
 ## Reproduce the experiment
 
@@ -109,7 +114,7 @@ python tests/exact.py
 python build.py
 ```
 
-The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark downloads the pen digits, writes results/stress.csv and caches clean inputs and predictions in .cache. If the USPS files are missing, it keeps the saved USPS rows. The exact check runs the five literal programs on every cached input and compares them to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
+The downloader checks the included MNIST and UCI archives and fetches USPS from LIBSVM. The benchmark downloads the pen digits, writes results/stress.csv and caches clean inputs and predictions in .cache. If the USPS files are missing, it keeps the saved USPS rows. The exact check runs the six literal programs on every cached input and compares them to the batch implementation. The build regenerates the self-contained index.html from [src](src/), the model files, MNIST examples and the results CSV.
 
 With Node.js and g++ installed, check the website and the Arduino code, built for the desktop, against the saved Python predictions.
 
@@ -118,7 +123,7 @@ node tests/verify.cjs
 (cd arduino && python verify.py)
 ```
 
-On 23,104 digits, the website matched every prediction of all five models. The Arduino code matched every prediction of Alpha and Beta, all but 7 of Gamma's and all but 5 of Delta's, because it straightens into whole bytes. An earlier run also matched Alpha and Beta on USPS. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.5.3, SciPy 1.18.1, Pillow 13, OpenCV 5 and Node 22.
+On 23,104 digits, the website matched every prediction of all six models. The Arduino code matched every prediction of Alpha and Beta, all but 7 of Gamma's and all but 5 of Delta's, because it straightens into whole bytes. An earlier run also matched Alpha and Beta on USPS. Changes to floating-point arithmetic may affect borderline scores. We used NumPy 2.5.3, SciPy 1.18.1, Pillow 13, OpenCV 5 and Node 22.
 
 The pen-and-paper comparison, the photo reader and the architecture page have their own checks.
 
@@ -138,7 +143,7 @@ The [sketch](arduino/PixelDigits/) runs Alpha, Beta, Gamma and Delta. It compute
 
 The program and its original weights are by Miles Cranmer, who [posted it on 27 December 2026](https://x.com/MilesCranmer/status/2137236204248764563). The [starting expression](search/original.py) is his. It has also circulated as a 128-byte example with imports preloaded. The contributions here are the alternative weight strings, evaluation across four sources of handwriting, the photo clean-up and straightening, browser implementation and Arduino port.
 
-Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. Models Gamma and Delta came from a [new search on real handwriting](search/gamma/README.md), made with Claude. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
+Model Alpha merges a retrained string with four others, including Beta, and was searched for with Claude. See [how it was found](search/alpha/README.md). Model Beta is the Mixed candidate chosen from [2,833 recorded strings](search/candidates.csv), searched for with Codex. See the [search notes](search/README.md) for the selection rule, code and reproducibility limits. Models Gamma and Delta came from a [new search on real handwriting](search/gamma/README.md), made with Claude. Model Epsilon came from the [same search on more kinds of digits](search/epsilon/README.md), after drawing on the demo showed what the others missed. [Dataset credits and licensing](data/README.md) cover the archived datasets and sample images.
 
 ## License
 

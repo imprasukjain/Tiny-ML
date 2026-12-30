@@ -5,6 +5,8 @@ The aim was real handwriting. The target was 92% on [pen-and-paper digits from 1
 - **Model Gamma** is the 154-byte program with a new 57-character string: **90.71%**.
 - **Model Delta** keeps 96 measurements where Gamma keeps 57, which takes 189 bytes: **93.19%**.
 
+[Model Epsilon](../epsilon/README.md) has since been made for 1s with a foot and slanted 3s, which both of these mostly miss.
+
 ## What changed since Alpha
 
 **The formula wasn't the limit.** With unrestricted weights, the same 57 measurements reach about 94% on ten writers they weren't fitted to, and about 96% once the digits are straightened. The rest is lost in squeezing the weights into a string, and in what the string is fitted on.

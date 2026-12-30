@@ -20,9 +20,9 @@ The [LIBSVM mirror](https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/mult
 
 ## Pen-and-paper digits
 
-[kensanata/numbers](https://github.com/kensanata/numbers), by Alex Schroeder and contributors, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The manual collection has scans of digits written by 29 people. The first ten writers helped to fit Models Alpha, Gamma and Delta. The other 19 are the test in [handwriting.py](../tests/handwriting.py). [pen.py](../search/alpha/pen.py) downloads commit `fb1f8fb` into .cache on the first run.
+[kensanata/numbers](https://github.com/kensanata/numbers), by Alex Schroeder and contributors, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The manual collection has scans of digits written by 29 people. The first ten writers helped to fit Models Alpha, Gamma, Delta and Epsilon. The other 19 are the test in [handwriting.py](../tests/handwriting.py). [pen.py](../search/alpha/pen.py) downloads commit `fb1f8fb` into .cache on the first run.
 
-The same repository has over 800,000 digits cut from documents, sorted automatically and without a record of the writers. A fixed random sample of 80,000 helped to fit Models Gamma and Delta. [documents.py](../search/gamma/documents.py) downloads them.
+The same repository has over 800,000 digits cut from documents, sorted automatically and without a record of the writers. A fixed random sample of 80,000 helped to fit Models Gamma, Delta and Epsilon, and Epsilon also uses more of the 1s and 3s. [documents.py](../search/gamma/documents.py) downloads them.
 
 The ten pen samples in the demo, [pen_samples.raw](../src/pen_samples.raw), come from the manual collection after the photo clean-up.
 

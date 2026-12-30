@@ -10,7 +10,7 @@ python photo/read_photo.py my_photos/ --model gamma --save marked/
 
 ![A white note with the digits 2 9 1 2 2 0 2 6.](note.png)
 
-It uses Model Delta unless you name another. Delta, Gamma and Beta read all eight digits of this note. Alpha and the original take the fifth for an 8. The note is put together from MNIST test digits.
+It uses Model Delta unless you name another. Delta, Epsilon, Gamma and Beta read all eight digits of this note. Alpha and the original take the fifth for an 8. The note is put together from MNIST test digits.
 
 ## What the clean-up does
 
@@ -22,7 +22,7 @@ It uses Model Delta unless you name another. Delta, Gamma and Beta read all eigh
 4. **Split into digits**, keep pieces stacked above each other together, and sort them into reading order.
 5. **Redraw each digit** with an even stroke, 20 pixels on its long side, centered by weight in 28 × 28.
 
-For Models Gamma and Delta, [straighten.py](straighten.py) adds one more step: it slides each row sideways until the digit no longer leans.
+For Models Gamma, Delta and Epsilon, [straighten.py](straighten.py) adds one more step: it slides each row sideways until the digit no longer leans.
 
 None of this counts towards the size of the programs.
 
@@ -37,6 +37,9 @@ None of this counts towards the size of the programs.
 | Alpha | 82.77% | 86.28% | 86.61% |
 | Gamma | 76.56% | 81.94% | 90.71% |
 | **Delta** | 81.11% | 85.68% | **93.19%** |
+| Epsilon | 78.02% | 83.30% | 92.79% |
+
+Use `--model epsilon` if you write your 1 with a foot. Delta mostly takes that for a 2.
 
 Delta's weak spots are 8 and 9, with 84% and 85% right. By writer it ranges from 81% to 99%. Counts per digit and per writer are in [handwriting.csv](../results/handwriting.csv).
 

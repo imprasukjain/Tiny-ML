@@ -22,18 +22,19 @@ keep[[np.flatnonzero(y==i)[0] for i in range(10)]]=False
 digits,y=digits[keep],y[keep]
 assert len(y)==9990 and (y==3).sum()==1009
 digit_models={'Original':'search/original.py','Model Beta':'models/beta.py',
-              'Model Alpha':'models/alpha.py','Model Gamma':'models/gamma.py','Model Delta':'models/delta.py'}
+              'Model Alpha':'models/alpha.py','Model Gamma':'models/gamma.py','Model Delta':'models/delta.py',
+              'Model Epsilon':'models/epsilon.py'}
 def matrix(path):
     src=Path(path).read_bytes()
     seed=src.split(b'"')[1]
-    assert (len(src),len(seed)) in [(154,57),(189,96)]
+    assert (len(src),len(seed)) in [(154,57),(189,96),(213,120)]
     return np.array(list(seed),dtype=np.int64)**np.c_[11:21]
 weights=[matrix(p) for p in digit_models.values()]
 def predict(x):
-    """Every model on the same pictures. Models Gamma and Delta straighten each one first."""
+    """Every model on the same pictures. Models Gamma, Delta and Epsilon straighten each one first."""
     upright=np.stack([straighten(a) for a in x])
     plain=project(x)
-    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96)}
+    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96),'Model Epsilon':project(upright,120)}
     return np.column_stack([(inputs.get(name,plain)@W.T).argmin(1) for name,W in zip(digit_models,weights)])
 
 def changes(x):

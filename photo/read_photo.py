@@ -24,7 +24,8 @@ MODELS = {'original': ('search/original.py', False, 3.38115, -.20217),
           'beta': ('models/beta.py', False, 3.88636, -.16948),
           'alpha': ('models/alpha.py', False, 4.21053, -.33756),
           'gamma': ('models/gamma.py', True, 3.97338, -.1294),
-          'delta': ('models/delta.py', True, 3.74714, .04895)}
+          'delta': ('models/delta.py', True, 3.74714, .04895),
+          'epsilon': ('models/epsilon.py', True, 4.20903, -.24858)}
 PICTURES = {'.jpg', '.jpeg', '.png', '.webp', '.bmp'}
 
 class Reader:
@@ -43,7 +44,8 @@ class Reader:
 
     def scores(self, x):
         waves = np.fft.irfftn(x * np.array(np.gradient(np.array(np.gradient(x))))).T
-        return self.weights @ (waves[:, :3].flat[:57] if self.weights.shape[1] == 57 else waves[:4, :4].flat)
+        size = self.weights.shape[1]
+        return self.weights @ (waves[:, :3].flat[:57] if size == 57 else waves[:size // 24, :4].flat)
 
     def gap(self, x):
         s = self.scores(x)
