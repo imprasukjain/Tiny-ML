@@ -1,3 +1,3 @@
 from numpy import*
 d=gradient
-p=argmin([*b"$@utK?x$SksSr7<#Y0uDjN,~v.5D+Y_G=$G}cr7fKp%p_><a$5wDJ-5ZYf?;Q'%qG~irDR.vj(FitcBRHF13'7V!N%,Fu{fNk&L'n&8;DO7^T.2o~aN2<aV4"]**c_[11:21]@fft.irfftn(X*d(d(X))).T[:5,:4].flat)
+p=argmin([*b"T nh%&h=mYMSr3n-_0Y:yD_3_.ZwOlAH?cbRU{7z}7{f!:KiW8O&u^#_QzW1Y?6r!~)KDJ%xpy&3)IeOf~FZU8aIr3-L{~]OMD|gnvdaDR7~y.lh]_(nQ~~|"]**c_[11:21]@fft.irfftn(X*d(d(X))).T[:5,:4].flat)

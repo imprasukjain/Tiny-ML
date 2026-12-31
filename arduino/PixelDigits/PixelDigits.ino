@@ -8,7 +8,9 @@ static void classify() {
   digits::extract(frame);
   const uint8_t a = digits::predict(alpha);
   const uint8_t b = digits::predict(beta);
-  const uint32_t middle = micros();
+  const uint32_t second = micros();
+  const uint8_t e = digits::predictEven(frame);
+  const uint32_t third = micros();
   digits::straighten(frame);  // changes the frame, so Gamma and Delta go last
   digits::extract(frame,4);
   const uint8_t c = digits::predict(gamma_model,57,4);
@@ -16,10 +18,12 @@ static void classify() {
   const uint32_t end = micros();
   Serial.print(F("Alpha=")); Serial.print(a);
   Serial.print(F(" Beta=")); Serial.print(b);
-  Serial.print(F(" us=")); Serial.print(middle - start);
+  Serial.print(F(" us=")); Serial.print(second - start);
+  Serial.print(F(" Epsilon=")); Serial.print(e);
+  Serial.print(F(" us=")); Serial.print(third - second);
   Serial.print(F(" Gamma=")); Serial.print(c);
   Serial.print(F(" Delta=")); Serial.print(d);
-  Serial.print(F(" us=")); Serial.println(end - middle);
+  Serial.print(F(" us=")); Serial.println(end - third);
 }
 
 void setup() {

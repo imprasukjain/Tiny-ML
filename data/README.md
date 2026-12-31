@@ -14,6 +14,12 @@ Ethem Alpaydin and Cenk Kaynak (1998), [Optical Recognition of Handwritten Digit
 
 We use the original 32 × 32 bitmaps, combining tra and wdep for training, cv for validation and windep for the independent-writer test.
 
+## UCI Pen-Based Recognition of Handwritten Digits
+
+Ethem Alpaydin and Fevzi Alimoglu (1996), [Pen-Based Recognition of Handwritten Digits](https://doi.org/10.24432/C5MG6K), UCI Machine Learning Repository. The [dataset page](https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits) specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The repository includes the two unmodified files with the raw pen strokes, pendigits-orig.tra.Z and pendigits-orig.tes.Z.
+
+44 people wrote about 250 digits each on a tablet. The 7,494 digits from 30 of them helped to fit Model Epsilon. The 3,498 from the other 14 are only used for testing. [tablet.py](../search/tablet.py) draws the strokes the way the demo does.
+
 ## USPS
 
 The [LIBSVM mirror](https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#usps) distributes 7,291 training images and 2,007 test images. Source credited by LIBSVM to J. J. Hull, *A Database for Handwritten Text Recognition Research*, 1994. The mirror does not state redistribution terms for this dataset, so the two compressed files are fetched directly from the source and ignored by Git.

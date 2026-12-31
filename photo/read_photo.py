@@ -14,23 +14,24 @@ from PIL import Image, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cleaner import find_digits
+from normalize import normalize
 from straighten import straighten
 
 ROOT = Path(__file__).resolve().parents[1]
-# Each model's file, whether it was made for straightened digits, and two numbers that turn a score gap into
+# Each model's file, the last step it expects before reading a digit, and two numbers that turn a score gap into
 # "how often were answers like this right". Those were fitted on 21,316 digits, half of them pen on paper from
 # 19 people. They mean nothing for pictures that aren't digits.
-MODELS = {'original': ('search/original.py', False, 3.38115, -.20217),
-          'beta': ('models/beta.py', False, 3.88636, -.16948),
-          'alpha': ('models/alpha.py', False, 4.21053, -.33756),
-          'gamma': ('models/gamma.py', True, 3.97338, -.1294),
-          'delta': ('models/delta.py', True, 3.74714, .04895),
-          'epsilon': ('models/epsilon.py', True, 4.20903, -.24858)}
+MODELS = {'original': ('search/original.py', None, 3.38115, -.20217),
+          'beta': ('models/beta.py', None, 3.88636, -.16948),
+          'alpha': ('models/alpha.py', None, 4.21053, -.33756),
+          'gamma': ('models/gamma.py', straighten, 3.97338, -.1294),
+          'delta': ('models/delta.py', straighten, 3.74714, .04895),
+          'epsilon': ('models/epsilon.py', normalize, 4.33668, -.05171)}
 PICTURES = {'.jpg', '.jpeg', '.png', '.webp', '.bmp'}
 
 class Reader:
-    def __init__(self, name='delta'):
-        path, self.straight, self.slope, self.offset = MODELS[name]
+    def __init__(self, name='epsilon'):
+        path, self.ready, self.slope, self.offset = MODELS[name]
         source = (ROOT / path).read_bytes()
         self.code = compile(source, path, 'exec')
         seed = np.frombuffer(source.split(b'"')[1], np.uint8).astype(np.int64)
@@ -54,7 +55,7 @@ class Reader:
 
     def __call__(self, pixels):
         """The digit and how sure to be of it, for one 28 x 28 picture, bright ink on black."""
-        x = straighten(pixels) if self.straight else np.asarray(pixels, float)
+        x = self.ready(pixels) if self.ready else np.asarray(pixels, float)
         return self.digit(x), min(.98, 1 / (1 + math.exp(-self.slope * self.gap(x) - self.offset)))
 
 def load(path):
@@ -73,7 +74,7 @@ def mark(rgb, found, answers):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('pictures', nargs='+', type=Path, help='photos, or folders of photos')
-    p.add_argument('--model', choices=MODELS, default='delta')
+    p.add_argument('--model', choices=MODELS, default='epsilon')
     p.add_argument('--save', type=Path, metavar='DIR', help='write marked-up copies here')
     a = p.parse_args()
     paths = [f for q in a.pictures for f in

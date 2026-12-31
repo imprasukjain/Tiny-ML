@@ -1,4 +1,4 @@
-"""Rebuild the fitting data behind Model Epsilon, and the checks for footed 1s and tilted 3s.
+"""Rebuild the fitting data behind Model Epsilon, and the checks for footed 1s, tilted 3s and tablet digits.
 
 Run from the repository root:  python search/epsilon/collect.py
 Needs photo/requirements.txt, scikit-learn, about 400 MB of downloads and ten minutes. Writes data/epsilon.npz.
@@ -19,8 +19,10 @@ from data import mnist, root
 from digits import measure
 from documents import enlarge, listing, read, sample
 from handwriting import prepare
+from normalize import normalize
 from pen import scans
 from straighten import straighten
+from tablet import long_tail, pictures, pointed, strokes, varied
 
 def plain(picture):
     """The photo clean-up without the straightening."""
@@ -115,7 +117,10 @@ def add_foot(x, rng):
 def upright(x):
     return np.array([straighten(a) for a in x])
 
-def numbers(x):
+def numbers(x):         # what Epsilon sees
+    return measure(normalize(x))['epsilon'].astype(np.float32)
+
+def slanted(x):         # what Gamma and Delta see
     return measure(upright(x))['epsilon'].astype(np.float32)
 
 def checker(x, y, extra):
@@ -168,7 +173,7 @@ def main():
 
         delta = np.frombuffer((ROOT / 'models/delta.py').read_bytes().split(b'"')[1], np.uint8).astype(np.int64)
         delta = (delta[:, None] ** np.arange(11, 21)).astype(float)
-        read_as = (np.concatenate(pool.map(numbers, np.array_split(threes, 16)))[:, :96] @ delta).argmin(1)
+        read_as = (np.concatenate(pool.map(slanted, np.array_split(threes, 16)))[:, :96] @ delta).argmin(1)
         some = np.concatenate([threes[rng.permutation(len(threes))[:5000]], images[images_y == 3], pen[pen_y == 3]])
         threes = np.concatenate([threes[read_as != 3], turn(some, rng.uniform(-24, 24, len(some)))])
 
@@ -176,18 +181,33 @@ def main():
         some = np.concatenate([docs[i], images[j], pen])
         tilted, tilted_y = turn(some, rng.uniform(-18, 18, len(some))), np.r_[docs_y[i], images_y[j], pen_y]
 
+        tablet, tablet_y, _ = pictures('tra')
+        tests14, tests14_y, _ = pictures('tes')
+        pens = [(p, d) for p, d, _ in strokes('tra')]
+        vary = both(varied, [(pens[i % len(pens)][0], 10**5 + i) for i in range(2 * len(pens))])
+        tails = [(p, 10**6 + 7 * i + j) for i, (p, d) in enumerate(pens) if d == 3 for j in range(3)]
+        tails = np.array([a for a in pool.map(long_tail, tails, 64) if a is not None])
+        sharp = both(pointed, range(2 * 10**6, 2 * 10**6 + 4000))
+
         test, test_y = mnist('t10k')
         people = scans(fitting=False)
         paper, paper_y = both(scan, [p for p, _, _ in people]), np.array([d for _, d, _ in people])
         tests = np.concatenate([paper[paper_y == 3], test[test_y == 3]])
         parts = {'documents': (docs, docs_y), 'pen': (pen, pen_y), 'mnist': (images, images_y), 'tilted': (tilted, tilted_y),
-                 'footed': (footed, 1), 'threes': (threes, 3),
+                 'footed': (footed, 1), 'threes': (threes, 3), 'raw': (x_train[25000:50000], y_train[25000:50000]),
+                 'tablet': (tablet, tablet_y), 'varied': (vary, np.tile(tablet_y, 2)), 'tails': (tails, 3),
+                 'pointed': (sharp[:3000], 3),
+                 'check tablet, 14 other people': (tests14, tests14_y),
+                 'check pointed 3s': (sharp[3000:], 3),
                  'check real 1s with a foot': (np.concatenate([held, keep(paper[paper_y == 1]), keep(test[test_y == 1])]), 1),
                  'check MNIST test 1s with a foot added': (add_foot(test[test_y == 1], rng), 1),
                  'check 3s tilted by 20 degrees': (np.concatenate([turn(tests, np.full(len(tests), d)) for d in (20, -20)]), 3)}
         data = {}
         for name, (x, y) in parts.items():
-            data[name + '_epsilon'] = np.concatenate(pool.map(numbers, np.array_split(x, 1 + len(x) // 2000)))
+            batches = np.array_split(x, 1 + len(x) // 500)
+            data[name + '_epsilon'] = np.concatenate(pool.map(numbers, batches))
+            if name.startswith('check'):
+                data[name + '_delta'] = np.concatenate(pool.map(slanted, batches))
             data[name + '_y'] = np.full(len(x), y) if np.isscalar(y) else y
             print(f'{name:40s} {len(x):6d}', flush=True)
     np.savez(root / 'epsilon.npz', **data)

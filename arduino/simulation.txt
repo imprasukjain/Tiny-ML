@@ -1,14 +1,14 @@
-Loaded 9558 .text at address 0x0
+Loaded 13550 .text at address 0x0
 Loaded 22 .data
-Alpha=8 Beta=9 us=248964 Gamma=2 Delta=8 us=410304
-Alpha=0 Beta=0 us=248384 Gamma=0 Delta=0 us=420556
-Alpha=1 Beta=1 us=198396 Gamma=1 Delta=1 us=327100
-Alpha=2 Beta=2 us=239372 Gamma=2 Delta=2 us=410464
-Alpha=8 Beta=8 us=256720 Gamma=9 Delta=3 us=436552
-Alpha=4 Beta=4 us=223596 Gamma=4 Delta=4 us=382304
-Alpha=5 Beta=5 us=242860 Gamma=5 Delta=5 us=405084
-Alpha=6 Beta=6 us=244708 Gamma=6 Delta=0 us=423460
-Alpha=7 Beta=7 us=221976 Gamma=7 Delta=7 us=372856
-Alpha=8 Beta=9 us=248968 Gamma=2 Delta=8 us=410296
-Alpha=9 Beta=9 us=227400 Gamma=1 Delta=1 us=377404
-Max observed stack depth 193 bytes
+Alpha=8 Beta=9 us=250872 Epsilon=8 us=835112 Gamma=2 Delta=8 us=404160
+Alpha=0 Beta=0 us=250424 Epsilon=0 us=818984 Gamma=0 Delta=0 us=412836
+Alpha=1 Beta=1 us=198812 Epsilon=1 us=738188 Gamma=1 Delta=1 us=317792
+Alpha=2 Beta=2 us=241072 Epsilon=2 us=693952 Gamma=2 Delta=2 us=402708
+Alpha=8 Beta=8 us=258972 Epsilon=9 us=848068 Gamma=9 Delta=3 us=431296
+Alpha=4 Beta=4 us=224708 Epsilon=4 us=785064 Gamma=4 Delta=4 us=373644
+Alpha=5 Beta=5 us=244672 Epsilon=5 us=755204 Gamma=5 Delta=5 us=397692
+Alpha=6 Beta=6 us=246476 Epsilon=6 us=817848 Gamma=6 Delta=0 us=415580
+Alpha=7 Beta=7 us=223044 Epsilon=7 us=674116 Gamma=7 Delta=7 us=363840
+Alpha=8 Beta=9 us=250872 Epsilon=8 us=835112 Gamma=2 Delta=8 us=404160
+Alpha=9 Beta=9 us=228620 Epsilon=9 us=816792 Gamma=1 Delta=1 us=370552
+Max observed stack depth 222 bytes

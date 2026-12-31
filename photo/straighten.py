@@ -1,6 +1,6 @@
 """Straighten a slanted digit: slide each row sideways until the ink leans neither way, then centre it by weight.
 
-Input and output are 28 x 28, bright ink on black. Models Gamma and Delta expect this step after the photo clean-up.
+Input and output are 28 x 28, bright ink on black. Models Gamma and Delta expect this step after the photo clean-up. Epsilon expects normalize.py instead.
 """
 import cv2
 import numpy as np

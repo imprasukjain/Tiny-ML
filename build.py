@@ -18,7 +18,7 @@ def seed(path,size=57):
     key=code.split(b'"')[1]
     assert len(key)==size and b'</' not in key
     return json.dumps(key.decode('ascii'))
-sources=['Pen on paper','MNIST','UCI','USPS']
+sources=['Pen on paper','Tablet','MNIST','UCI','USPS']
 for dataset in sources:
     for model in models:
         found=[r['condition'] for r in rows if r['model']==model and r['dataset']==dataset]
