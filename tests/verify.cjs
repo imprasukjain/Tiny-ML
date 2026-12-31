@@ -1,6 +1,6 @@
 const fs=require('node:fs'),html=fs.readFileSync('index.html','utf8');
 const {readDigit,models}=new Function(html.slice(html.indexOf('const makePowers='),html.indexOf('const reportData='))+';return {readDigit,models}')();
-for(const [dataset,total] of [['MNIST',9990],['USPS',2007],['UCI',1797],['Pen on paper',11317]]){
+for(const [dataset,total] of [['MNIST',9990],['USPS',2007],['UCI',1797],['Pen on paper',11317],['Tablet',3498]]){
  const base='.cache/stress-'+dataset;
  if(!fs.existsSync(base+'.raw')){console.log(dataset,'skipped, no saved input');continue}
  const rows=fs.readFileSync(base+'.raw');

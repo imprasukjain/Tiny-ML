@@ -135,7 +135,8 @@ function classify(){
  const valid=x.some(v=>v),found=valid?readDigit(input):{};
  const before=valid&&$('digitEffect').value!=='0'?readDigit(x):null;
  paint('digitInput',input,a=>[a,a,a]);
- paint('uprightInput',straighten(input),a=>[a,a,a]);
+ const seen=other==='Model Epsilon'?normalize(input):straighten(input),paper=Math.min(...seen);
+ paint('uprightInput',seen.map(v=>v-paper),a=>[a,a,a]);
  for(const [id,name] of [['originalGuess','Original'],['otherGuess',other]]){
    $(id).textContent=valid?found[name]:'—';
    $(id).parentElement.classList.toggle('wrong',!!sample&&found[name]!==sample[1]);
@@ -144,15 +145,15 @@ function classify(){
    (sample?'The right answer is '+sample[1]+'. ':'')+
    (before?'Before the change: Original '+before.Original+', '+short(other)+' '+before[other]+'.':'');
  $('undo').disabled=!strokes.length;
- $('sourceLabel').textContent=sample?sample[0]+' sample · draw to replace':valid?'Your handwriting':'Draw here';
+ $('sourceLabel').textContent=sample?sample[0]+' sample · draw to replace':valid?'':'Draw here';
  press('sets',set);
  [...$('examples').children].forEach((el,i)=>el.setAttribute('aria-pressed',!!sample&&i===sample[1]));
 }
 // The screen compares the original with one other model at a time.
 const short=name=>name.replace('Model ','');
 const about={
- 'Model Epsilon':['213 bytes',true,'Epsilon uses the same math as the original, but its string has 120 characters where the original has 57. That makes it 213 bytes of Python. It was fitted like Delta, plus 1s with a foot, slanted 3s and tilted digits, which people often draw on a screen.',
-   'Only Alpha and Beta have been run on USPS. Delta does slightly better on pen and paper, and the original on MNIST.'],
+ 'Model Epsilon':['213 bytes',true,'Epsilon uses the same math as the original, but its string has 120 characters where the original has 57. That makes it 213 bytes of Python. It was fitted like Delta, plus digits written on a tablet by 30 people, 1s with a foot and quick, pointed 3s.',
+   'Only Alpha and Beta have been run on USPS. Epsilon was picked from several equally good strings with these scores in view.'],
  'Model Delta':['189 bytes',true,'Delta uses the same math as the original, but its string has 96 characters where the original has 57. That makes it 189 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
    'Only Alpha and Beta have been run on USPS. The original does better on MNIST.'],
  'Model Gamma':['154 bytes',true,'Gamma is the original program with a different 57-character string, so it is exactly the same size, 154 bytes of Python. Its string was found by fitting real handwriting: 80,000 digits cut from documents, pen digits from ten people, and some MNIST.',
@@ -197,13 +198,15 @@ function compareWith(model){
  $('uprightFigure').hidden=!upright;
  $('inputLabel').textContent=upright?'What the original sees':'What both see';
  $('uprightLabel').textContent='What '+name+' sees';
+ $('uprightText').textContent='Before reading, the page slides each row of the image sideways until the digit no longer leans, and centers it by weight. '+
+   (name==='Epsilon'?'For Epsilon it also brings the digit to a similar height and width, and shifts the picture to an average of zero. Epsilon was made for this and does poorly without it. ':'The original does better without this step. ')+'It isn’t counted in the program’s size.';
  document.querySelectorAll('.upright').forEach(el=>el.hidden=!upright);
  $('aboutTitle').textContent='How does '+name+' work?';
  $('aboutModel').textContent=text;
  $('resultsTitle').textContent='Test results for the original and '+name;
  $('resultsNote').textContent=note;
- const sources=['Pen on paper','MNIST','UCI','USPS'];
- fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['MNIST','MNIST',true]]);
+ const sources=['Pen on paper','Tablet','MNIST','UCI','USPS'];
+ fill('summary','Accuracy',[['Pen on paper','Pen on paper',true],['Drawn on a tablet','Tablet',true],['MNIST','MNIST',true]]);
  fill('cleanTable','Source',sources.map(d=>[d,d,true]));
  fill('changedTable','Source',sources.map(d=>[d,d,false]));
  classify();

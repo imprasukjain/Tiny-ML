@@ -14,6 +14,7 @@ sys.path[:0] = ['search', 'search/alpha', 'search/gamma', 'photo']
 from cleaner import find_digits
 from data import center, mnist
 from digits import measure
+from normalize import normalize
 from pen import scans
 from read_photo import MODELS, Reader
 from straighten import straighten
@@ -35,7 +36,9 @@ if __name__ == '__main__':
     upright = np.array([straighten(x) for x in clean])
     images, labels = mnist('t10k')
     sets = [('scaled and centered', pad, y), ('cleaned up', clean, y), ('cleaned up and straightened', upright, y),
-            ('MNIST test', images, labels), ('MNIST test, straightened', np.array([straighten(x) for x in images]), labels)]
+            ('cleaned up and normalized', normalize(clean), y),
+            ('MNIST test', images, labels), ('MNIST test, straightened', np.array([straighten(x) for x in images]), labels),
+            ('MNIST test, normalized', normalize(images), labels)]
     for how, x, y in sets:
         f = measure(x)
         for name in MODELS:

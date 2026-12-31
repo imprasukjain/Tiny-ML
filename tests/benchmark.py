@@ -11,8 +11,10 @@ from project import project
 sys.path[:0]=['search','search/alpha','photo']
 from data import fmap, mnist, root, uci, usps
 from handwriting import prepare
+from normalize import normalize
 from pen import scans
 from straighten import straighten
+from tablet import pictures
 
 cache=Path('.cache')
 cache.mkdir(exist_ok=True)
@@ -31,10 +33,10 @@ def matrix(path):
     return np.array(list(seed),dtype=np.int64)**np.c_[11:21]
 weights=[matrix(p) for p in digit_models.values()]
 def predict(x):
-    """Every model on the same pictures. Models Gamma, Delta and Epsilon straighten each one first."""
+    """Every model on the same pictures. Models Gamma and Delta straighten each one first, and Epsilon normalizes it."""
     upright=np.stack([straighten(a) for a in x])
     plain=project(x)
-    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96),'Model Epsilon':project(upright,120)}
+    inputs={'Model Gamma':project(upright),'Model Delta':project(upright,96),'Model Epsilon':project(normalize(x),120)}
     return np.column_stack([(inputs.get(name,plain)@W.T).argmin(1) for name,W in zip(digit_models,weights)])
 
 def changes(x):
@@ -94,7 +96,7 @@ if __name__=='__main__':
     with Pool() as pool:
         pen=np.stack([clean for _,clean in pool.map(prepare,paths,64)])
     for dataset,source in [('MNIST',lambda:(digits,y)),('USPS',lambda:usps(True)),('UCI',lambda:uci('windep')),
-                           ('Pen on paper',lambda:(pen,np.array(target)))]:
+                           ('Pen on paper',lambda:(pen,np.array(target))),('Tablet',lambda:pictures('tes')[:2])]:
         if dataset=='USPS' and not (root/'usps.t.bz2').exists():
             print('USPS files are missing. Keeping',len(kept),'saved rows.')
             rows.extend(kept)

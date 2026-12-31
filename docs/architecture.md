@@ -101,8 +101,10 @@ Epsilon ends in `.T[:5,:4].flat)`, which adds a fifth half wave across the page.
 
 ## What the picture has to look like
 
-The classifier expects what MNIST gives it: one digit, bright on black, about 20 pixels on its long side, centered by weight in 28 × 28. How a picture gets there matters as much as the string. On pen-and-paper digits, Model Alpha scores 82.8% when the scan is only scaled and centered, and 86.3% after the [clean-up](../photo/README.md). Gamma, Delta and Epsilon also expect the digit to be [straightened](../photo/straighten.py).
+The classifier expects what MNIST gives it: one digit, bright on black, about 20 pixels on its long side, centered by weight in 28 × 28. How a picture gets there matters as much as the string. On pen-and-paper digits, Model Alpha scores 82.8% when the scan is only scaled and centered, and 86.3% after the [clean-up](../photo/README.md). Gamma and Delta also expect the digit to be [straightened](../photo/straighten.py).
+
+Epsilon expects one step more. [normalize.py](../photo/normalize.py) straightens the digit, brings its height to a fixed spread and its width three quarters of the way to one, and shifts the picture to an average of zero. A tall thin 7 and a short wide one then make similar waves, so the string has less to cover. With the same 120 characters, that is worth more than any other formula we tried.
 
 ## On a microcontroller
 
-A full transform of 3 × 2 × 28 × 54 numbers would not fit in 2 KB of memory, and isn't needed. The [Arduino version](../arduino/README.md) adds each pixel's contribution to the needed sums while it walks over the picture, and computes the weights from the strings as it goes. For Gamma and Delta it first straightens the digit inside the same 784 bytes.
+A full transform of 3 × 2 × 28 × 54 numbers would not fit in 2 KB of memory, and isn't needed. The [Arduino version](../arduino/README.md) adds each pixel's contribution to the needed sums while it walks over the picture, and computes the weights from the strings as it goes. For Gamma and Delta it first straightens the digit inside the same 784 bytes. For Epsilon it makes the rows of the resized digit when they are needed and keeps only five.
